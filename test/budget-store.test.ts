@@ -2,7 +2,11 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
+import { BudgetRateError } from "../src/budget/exchange-rate.js";
 import {
+  BUDGET_CURRENCIES,
+  budgetMoneyFields,
+  resolveBudgetCurrency,
   financialYearLabel,
   financialYearOf,
   financialYearOfMonth,
@@ -51,6 +55,32 @@ test("stored codes are narrowed to the known sets", () => {
   assert.equal(resolveBudgetExpenseSource(undefined), "manual");
   assert.equal(resolveBudgetFutureStatus("TBC"), "tbc");
   assert.equal(resolveBudgetFutureStatus("whatever"), "planned");
+});
+
+test("purchase currencies are NZD, USD, AUD in that order and anything else is NZD", () => {
+  assert.deepEqual([...BUDGET_CURRENCIES], ["NZD", "USD", "AUD"]);
+  assert.equal(resolveBudgetCurrency("usd"), "USD");
+  assert.equal(resolveBudgetCurrency("AUD"), "AUD");
+  assert.equal(resolveBudgetCurrency("EUR"), "NZD");
+  assert.equal(resolveBudgetCurrency(undefined), "NZD");
+});
+
+test("a purchase is stored in NZD: USD and AUD are converted at the rate for the date spent", async () => {
+  const asked: Array<[string, string | null]> = [];
+  const rateFor = async (currency: string, date: string | null) => {
+    asked.push([currency, date]);
+    return 1.8244;
+  };
+  // NZD is kept as typed and no rate is looked up.
+  assert.deepEqual(await budgetMoneyFields(100, "NZD", null, rateFor), { amount: 100, currency: "NZD", originalAmount: null, exchangeRate: null });
+  assert.equal(asked.length, 0);
+  assert.deepEqual(await budgetMoneyFields(100, "USD", new Date("2026-11-27T00:00:00Z"), rateFor), { amount: 182.44, currency: "USD", originalAmount: 100, exchangeRate: 1.8244 });
+  assert.deepEqual(await budgetMoneyFields(19.99, "AUD", null, rateFor), { amount: 36.47, currency: "AUD", originalAmount: 19.99, exchangeRate: 1.8244 });
+  assert.deepEqual(asked, [["USD", "2026-11-27"], ["AUD", null]]);
+  // A rate that can't be fetched saves nothing: the error reaches the route.
+  await assert.rejects(budgetMoneyFields(1, "USD", null, async () => { throw new BudgetRateError("no rate"); }), BudgetRateError);
+  const server = source("../src/server.ts");
+  assert.match(server, /error instanceof BudgetRateError[\s\S]*?Nothing was saved/);
 });
 
 test("budget schema keeps renames linked and Meta rows one per month", () => {

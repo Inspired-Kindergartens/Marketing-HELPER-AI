@@ -6,6 +6,7 @@ import {
 } from "./snippets/snippet-list-panel.js";
 import { renderSnippetEditorPanel, type SnippetEditorPanelOptions } from "./snippets/snippet-editor-panel.js";
 import { THEME_HEAD_SCRIPT } from "./theme.js";
+import { renderPromptToolsScript } from "./prompt-tools.js";
 
 const PANEL_DEFINITIONS = [
   { id: "snippet-list", title: "Code Snippets", className: "panel--snippet-list panel--scroll" },
@@ -53,7 +54,7 @@ function renderSnippetsAiChatPanel(openSnippetId: number | null): string {
       </div>
       <div class="chat-shell__composer">
         <label class="chat-shell__prompt-label text-small text-ghost label-case" for="snippets-chat-prompt">Prompt</label>
-        <textarea id="snippets-chat-prompt" class="chat-shell__prompt-input" placeholder="e.g. A Meta Pixel lead event for the enrolment form's thank-you page."></textarea>
+        <textarea id="snippets-chat-prompt" class="chat-shell__prompt-input" data-prompt-tools="snippets" placeholder="e.g. A Meta Pixel lead event for the enrolment form's thank-you page."></textarea>
         <button class="chat-shell__send inline-flex items-center justify-center gap-6" type="button" data-ai-chat-send><i class="bi bi-send ui-icon" aria-hidden="true"></i><span>Send</span></button>
       </div>
     </div>
@@ -575,9 +576,10 @@ export function renderSnippetsAppShell(options: SnippetsAppShellOptions): string
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/app" aria-label="Online Marketing dashboard" title="Online Marketing"><i class="bi bi-bar-chart-line" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/tasks" aria-label="Tasks" title="Tasks"><i class="bi bi-check2-square" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/one-pager" aria-label="Info Sheets" title="Info Sheets"><i class="bi bi-file-earmark-richtext" aria-hidden="true"></i></a>
-      <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/comms" aria-label="Online Communications dashboard" title="Online Communications"><i class="bi bi-envelope-paper" aria-hidden="true"></i></a>
+      <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/image-generator" aria-label="Image Generator" title="Image Generator"><i class="bi bi-image" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/jd" aria-label="Job Descriptions" title="Job Descriptions"><i class="bi bi-file-earmark-person" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/budget" aria-label="Budget" title="Budget"><i class="bi bi-piggy-bank" aria-hidden="true"></i></a>
+      <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/comms" aria-label="Online Communications dashboard" title="Online Communications"><i class="bi bi-envelope-paper" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted nav-rail__item--current" href="/snippets" aria-label="Code Snippets" title="Code Snippets" aria-current="page"><i class="bi bi-code-slash" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/subscriptions" aria-label="Links" title="Links"><i class="bi bi-credit-card" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/sector" aria-label="Sector Insight" title="Sector Insight"><i class="bi bi-binoculars" aria-hidden="true"></i></a>
@@ -587,6 +589,7 @@ export function renderSnippetsAppShell(options: SnippetsAppShellOptions): string
     ${renderSnippetCreateDialog(options.editor.categories)}
     ${renderSnippetsScript()}
     ${renderSnippetsChatScript()}
+    ${renderPromptToolsScript()}
   </body>
 </html>`;
 }

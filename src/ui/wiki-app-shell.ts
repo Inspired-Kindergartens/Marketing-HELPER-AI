@@ -3,6 +3,7 @@ import { renderWikiListPanel, type WikiListPanelOptions } from "./wiki/wiki-list
 import { renderWikiEditorPanel, type WikiEditorPanelOptions } from "./wiki/wiki-editor-panel.js";
 import { renderWikiArticlePanel, type WikiArticlePanelOptions } from "./wiki/wiki-article-panel.js";
 import { THEME_HEAD_SCRIPT } from "./theme.js";
+import { renderPromptToolsScript } from "./prompt-tools.js";
 
 const PANEL_DEFINITIONS = [
   { id: "wiki-list", title: "Things To Know", className: "panel--wiki-list panel--scroll" },
@@ -45,7 +46,7 @@ function renderWikiAiChatPanel(): string {
       </div>
       <div class="chat-shell__composer">
         <label class="chat-shell__prompt-label text-small text-ghost label-case" for="wiki-chat-prompt">Prompt</label>
-        <textarea id="wiki-chat-prompt" class="chat-shell__prompt-input" placeholder="Ask about a policy, process, or anything written down here."></textarea>
+        <textarea id="wiki-chat-prompt" class="chat-shell__prompt-input" data-prompt-tools="wiki" placeholder="Ask about a policy, process, or anything written down here."></textarea>
         <button class="chat-shell__send inline-flex items-center justify-center gap-6" type="button" data-ai-chat-send><i class="bi bi-send ui-icon" aria-hidden="true"></i><span>Send</span></button>
       </div>
     </div>
@@ -1020,14 +1021,16 @@ export function renderWikiAppShell(options: WikiAppShellOptions): string {
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/app" aria-label="Online Marketing dashboard" title="Online Marketing"><i class="bi bi-bar-chart-line" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/tasks" aria-label="Tasks" title="Tasks"><i class="bi bi-check2-square" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/one-pager" aria-label="Info Sheets" title="Info Sheets"><i class="bi bi-file-earmark-richtext" aria-hidden="true"></i></a>
-      <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/comms" aria-label="Online Communications dashboard" title="Online Communications"><i class="bi bi-envelope-paper" aria-hidden="true"></i></a>
+      <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/image-generator" aria-label="Image Generator" title="Image Generator"><i class="bi bi-image" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/jd" aria-label="Job Descriptions" title="Job Descriptions"><i class="bi bi-file-earmark-person" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/budget" aria-label="Budget" title="Budget"><i class="bi bi-piggy-bank" aria-hidden="true"></i></a>
+      <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/comms" aria-label="Online Communications dashboard" title="Online Communications"><i class="bi bi-envelope-paper" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted nav-rail__item--current" href="/wiki" aria-label="Things To Know" title="Things To Know" aria-current="page"><i class="bi bi-journal-bookmark" aria-hidden="true"></i></a>
     </aside>
     ${layout}
     ${renderWikiScript()}
     ${renderWikiChatScript()}
+    ${renderPromptToolsScript()}
   </body>
 </html>`;
 }

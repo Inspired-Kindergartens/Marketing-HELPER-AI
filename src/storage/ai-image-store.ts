@@ -9,6 +9,13 @@ export type AiImageRecord = {
   model: string;
   size: string;
   quality: string;
+  // The Image Generator's style key and the file's dpi; "" and 0 otherwise.
+  style: string;
+  dpi: number;
+  // The file name it is downloaded under, without the extension; "" for none.
+  name: string;
+  // Shared by pictures made together from one prompt; "" for one alone.
+  groupId: string;
   storedName: string;
   storagePath: string;
   mimeType: string;

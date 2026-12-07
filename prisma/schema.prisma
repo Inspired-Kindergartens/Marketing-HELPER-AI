@@ -1247,14 +1247,25 @@ model BudgetAdditional {
 }
 
 // An image made with the OpenAI image model (AI_IMAGE_MODEL) from a typed or
-// spoken description. The picture is a file under uploads/ai-images.
+// spoken description, or (the Image Generator) from an uploaded photo. The
+// picture is a file under uploads/ai-images.
 model AiImage {
   id          Int      @id @default(autoincrement())
   prompt      String
-  source      String   @default("typed") // "typed" or "spoken"
+  source      String   @default("typed") // "typed", "spoken" or "photo"
   model       String
   size        String
   quality     String
+  // The Image Generator's style key and the resolution recorded in the file;
+  // "" and 0 for a picture made through the plain API.
+  style       String   @default("")
+  dpi         Int      @default(0)
+  // The Image Generator's file name for the picture, without its extension
+  // ("Avenues Kindergarten 2"); "" when it was given none.
+  name        String   @default("")
+  // Pictures made together from one prompt (the Image Generator's "3
+  // pictures") share a group id and are previewed side by side; "" for one alone.
+  groupId     String   @default("")
   storedName  String   @unique
   storagePath String
   mimeType    String
@@ -1262,6 +1273,24 @@ model AiImage {
   createdAt   DateTime @default(now())
 
   @@index([createdAt(sort: Desc)])
+}
+
+// Image Generator: a named set of the form's fields the user saved, to pick
+// again from the Template list. `settings` is every field as text.
+model ImageGeneratorTemplate {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  settings  Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Image Generator: the form as it was last left, put back the next time the
+// page is opened. One row.
+model ImageGeneratorLastSetting {
+  id        Int      @id @default(1)
+  settings  Json
+  updatedAt DateTime @updatedAt
 }
 
 // A purchase category the user ticked "In predictions": its purchases carry
@@ -1313,12 +1342,17 @@ model BudgetSubscriptionYear {
 // per month (sourceMonth YYYY-MM), so a Meta refresh updates rather than
 // duplicates; sourceMonth is null for manual and imported rows.
 // The landing reminder reads createdAt (when the expense was added).
+// amount is always NZD. A purchase typed in USD or AUD also keeps what was
+// typed (originalAmount) and the rate it was converted at (exchangeRate).
 model BudgetExpense {
   id           Int                @id @default(autoincrement())
   budgetYearId Int
   supplier     String
   group        String             @default("")
   amount       Decimal            @db.Decimal(12, 2)
+  currency       String           @default("NZD") // NZD | USD | AUD
+  originalAmount Decimal?         @db.Decimal(12, 2)
+  exchangeRate   Decimal?         @db.Decimal(12, 6)
   note         String             @default("")
   spentOn      DateTime?          @db.Date
   source       String             @default("manual") // manual | import | meta

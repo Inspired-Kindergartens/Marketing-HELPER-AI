@@ -383,6 +383,11 @@ test("centre activity alignment excludes Formstack submission counts", () => {
   });
 
   assert.match(html, /Centre activity alignment/);
+  // The same email window filter as Webmail, staying on this panel.
+  assert.match(html, /analytics-toolbar__window analytics-toolbar__window--active" href="\/comms\?window=3M&panel=comms-funnel">3M<\/a>/);
+  assert.match(html, /href="\/comms\?window=6M&panel=comms-funnel"[^>]*>6M<\/a>/);
+  assert.match(html, /href="\/comms\?window=3M&panel=comms-funnel&metaAdsFilter=active-recent">Meta active\/recent<\/a>/);
+  assert.doesNotMatch(html, /check-postmark/);
   assert.doesNotMatch(html, /Form submissions/);
   assert.doesNotMatch(html, /Online Forms submissions/);
   assert.match(html, /Webmail delivered/);

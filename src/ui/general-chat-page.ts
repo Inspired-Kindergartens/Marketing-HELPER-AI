@@ -1,6 +1,7 @@
 import { marked } from "marked";
 import type { GeneralChatPageData } from "../storage/general-chat-store.js";
 import { THEME_HEAD_SCRIPT } from "./theme.js";
+import { renderPromptToolsScript } from "./prompt-tools.js";
 
 marked.setOptions({ gfm: true, breaks: true });
 
@@ -111,9 +112,10 @@ export function renderGeneralChatPage(data: GeneralChatPageData) {
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/app" aria-label="Online Marketing dashboard" title="Online Marketing"><i class="bi bi-bar-chart-line" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/tasks" aria-label="Tasks" title="Tasks"><i class="bi bi-check2-square" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/one-pager" aria-label="Info Sheets" title="Info Sheets"><i class="bi bi-file-earmark-richtext" aria-hidden="true"></i></a>
-      <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/comms" aria-label="Online Communications dashboard" title="Online Communications"><i class="bi bi-envelope-paper" aria-hidden="true"></i></a>
+      <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/image-generator" aria-label="Image Generator" title="Image Generator"><i class="bi bi-image" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/jd" aria-label="Job Descriptions" title="Job Descriptions"><i class="bi bi-file-earmark-person" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/budget" aria-label="Budget" title="Budget"><i class="bi bi-piggy-bank" aria-hidden="true"></i></a>
+      <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/comms" aria-label="Online Communications dashboard" title="Online Communications"><i class="bi bi-envelope-paper" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted nav-rail__item--current" href="/chat" aria-label="General Chat" title="General Chat" aria-current="page"><i class="bi bi-chat-dots" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/wiki" aria-label="Things To Know" title="Things To Know"><i class="bi bi-journal-bookmark" aria-hidden="true"></i></a>
     </aside>
@@ -148,7 +150,7 @@ export function renderGeneralChatPage(data: GeneralChatPageData) {
         </header>
         <div class="general-chat-messages flex flex-col gap-12" data-chat-messages>${renderMessages(data)}</div>
         <form class="general-chat-composer grid gap-10" data-chat-composer>
-          <textarea name="prompt" placeholder="Ask for help with anything..." ${selectedId == null ? "disabled" : ""}></textarea>
+          <textarea name="prompt" data-prompt-tools="general" placeholder="Ask for help with anything..." ${selectedId == null ? "disabled" : ""}></textarea>
           <label class="general-chat-file-button inline-flex items-center justify-center" title="Attach document" aria-label="Attach document">
             <i class="bi bi-paperclip" aria-hidden="true"></i>
             <input type="file" name="document" accept=".pdf,.txt,.md,.csv,.json,.xml,.yml,.yaml,.log,.rtf,application/pdf,text/*,application/json,application/xml" ${selectedId == null ? "disabled" : ""} />
@@ -488,6 +490,7 @@ export function renderGeneralChatPage(data: GeneralChatPageData) {
         });
       })();
     </script>
+    ${renderPromptToolsScript()}
   </body>
 </html>`;
 }

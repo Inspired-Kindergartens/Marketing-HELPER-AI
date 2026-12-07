@@ -315,6 +315,7 @@ import {
   type HelpKbConfig,
 } from "./storage/help-kb-store.js";
 import { renderSectorAppShell } from "./ui/sector-app-shell.js";
+import { BudgetRateError } from "./budget/exchange-rate.js";
 import { syncBudgetMetaSpend } from "./budget/meta-sync.js";
 import { readBudgetOutcomeMonths } from "./budget/outcomes.js";
 import { buildBudgetGrounding, buildBudgetReport, budgetReminderMonth, financialYearOf, isBudgetPrompt, monthName, nzMonthOf } from "./analytics/budget.js";
@@ -378,12 +379,15 @@ import {
 } from "./ai/sector-context.js";
 import { THEME_HEAD_SCRIPT } from "./ui/theme.js";
 import { registerImageAiRoutes } from "./image-ai/routes.js";
+import { registerImageGeneratorRoutes } from "./image-ai/generator-routes.js";
+import { registerPromptToolsRoutes } from "./prompt-tools/routes.js";
 import { createSlotImageGenerator, createSlotImageRegenerator } from "./image-ai/photo-slot.js";
 import { aiImageStore } from "./storage/ai-image-store.js";
+import { imageGeneratorSettingsStore } from "./storage/image-generator-store.js";
 import { registerOnePagerRoutes } from "./one-pager/routes.js";
 import { onePagerStore } from "./storage/one-pager-store.js";
 import { checkStaffPhotos, raiseMissingTeamPhotoTask } from "./one-pager/staff-photo.js";
-import { readOpenStaffPhotoTasks, staffPhotoStore } from "./storage/staff-photo-store.js";
+import { completeStaffPhotoTask, readOpenStaffPhotoTasks, staffPhotoStore } from "./storage/staff-photo-store.js";
 
 const envSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
@@ -458,10 +462,29 @@ await app.register(multipart, {
 });
 
 registerImageAiRoutes(app, { env, store: aiImageStore });
+// The Image Generator page: the same image feature and the same stored pictures.
+registerImageGeneratorRoutes(app, {
+  env,
+  store: aiImageStore,
+  settings: imageGeneratorSettingsStore,
+  // The same kindergartens as the Info Sheets list.
+  centres: async () => (await onePagerStore.listCentres()).map((centre) => centre.name),
+});
 
 // Info Sheets. The About us draft runs on the app's one chat model, called
 // the way the Job Description intro is: thinking off, a longer wait.
 const ONE_PAGER_AI_TIMEOUT_MS = 120000;
+
+// The "Improve prompt" button on every AI input: the same one chat model,
+// called the same way. Only the words in the input are sent to it.
+registerPromptToolsRoutes(app, {
+  runChat: async (messages) => {
+    if (!(await ensureAiRunning(aiConfig, app.log))) {
+      throw new AiClientError("The local AI server isn't running and couldn't be started.", 503);
+    }
+    return runLocalChat({ ...aiConfig, AI_TIMEOUT_MS: ONE_PAGER_AI_TIMEOUT_MS }, messages, { think: false });
+  },
+});
 registerOnePagerRoutes(app, {
   store: onePagerStore,
   warmAi: () => void ensureAiRunning(aiConfig, app.log),
@@ -475,7 +498,7 @@ registerOnePagerRoutes(app, {
   // only code that talks to OpenAI; the info sheet code is just handed this.
   generateImage: createSlotImageGenerator(env),
   regenerateImage: createSlotImageRegenerator(env),
-  staffPhoto: { check: () => checkStaffPhotos(staffPhotoStore), openTasks: readOpenStaffPhotoTasks, photoRemoved: (centreKey) => raiseMissingTeamPhotoTask(staffPhotoStore, centreKey) },
+  staffPhoto: { check: () => checkStaffPhotos(staffPhotoStore), openTasks: readOpenStaffPhotoTasks, photoRemoved: (centreKey) => raiseMissingTeamPhotoTask(staffPhotoStore, centreKey), photoAdded: completeStaffPhotoTask },
   // Greeting names are the same people as the Marketing page's emails greet:
   // Infocare's head teacher and administrator. A kindergarten with no
   // administrator in Infocare is greeted by its head teacher alone.
@@ -3334,18 +3357,30 @@ app.post<{ Params: { id: string }; Body: Record<string, unknown> }>("/api/budget
 app.post<{ Body: Record<string, unknown> }>("/api/budget/expenses", async (request, reply) => {
   const body = request.body ?? {};
   const year = parseBudgetYear(body.year) ?? financialYearOf(new Date());
-  if (!(await createBudgetExpense(year, body))) {
-    reply.code(400);
-    return { ok: false, error: "Enter the supplier and amount." };
+  try {
+    if (!(await createBudgetExpense(year, body))) {
+      reply.code(400);
+      return { ok: false, error: "Enter the supplier and amount." };
+    }
+  } catch (error) {
+    if (!(error instanceof BudgetRateError)) throw error;
+    reply.code(502);
+    return { ok: false, error: `${error.message} Nothing was saved. Try again, or enter the amount in NZD.` };
   }
   return budgetFragmentsReply(body);
 });
 
 app.post<{ Params: { id: string }; Body: Record<string, unknown> }>("/api/budget/expenses/:id", async (request, reply) => {
   const id = parsePositiveInt(request.params.id);
-  if (id == null || !(await updateBudgetExpense(id, request.body ?? {}))) {
-    reply.code(400);
-    return { ok: false, error: "That purchase could not be saved." };
+  try {
+    if (id == null || !(await updateBudgetExpense(id, request.body ?? {}))) {
+      reply.code(400);
+      return { ok: false, error: "That purchase could not be saved." };
+    }
+  } catch (error) {
+    if (!(error instanceof BudgetRateError)) throw error;
+    reply.code(502);
+    return { ok: false, error: `${error.message} Nothing was saved. Try again, or enter the amount in NZD.` };
   }
   return budgetFragmentsReply(request.body);
 });

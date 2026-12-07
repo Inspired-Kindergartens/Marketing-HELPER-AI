@@ -151,17 +151,21 @@ function renderPostmarkAlert(alert: PostmarkAlert | null | undefined): string {
   `;
 }
 
+export const LANDING_REMINDER_TASKS = 5;
+
 export function renderReminders(
   reminders: TaskReminderFeed | undefined,
   ktcaReminder?: KtcaReminder | null,
   aiModelReminder?: AiModelReminder | null,
   budgetReminder?: BudgetReminder | null,
 ): string {
+  // Only the oldest few tasks (earliest due date first) are shown, so the
+  // strip never needs its own scroll bar. The heading still counts them all.
   const taskItems = reminders
     ? [
         ...reminders.overdue.map((reminder) => renderReminderItem(reminder, true)),
         ...reminders.dueSoon.map((reminder) => renderReminderItem(reminder, false)),
-      ]
+      ].slice(0, LANDING_REMINDER_TASKS)
     : [];
   const items = [
     ...(aiModelReminder ? [renderAiModelReminderItem(aiModelReminder)] : []),
@@ -346,12 +350,13 @@ export function renderLandingPage(options: LandingPageOptions = {}) {
     { label: "Marketing", description: "Infocare, Meta Ads & Google Analytics", href: "/app", primary: true },
     { label: "Tasks", description: "Tasks, projects & reminders", href: "/tasks", primary: true },
     { label: "Info Sheets", description: "A one-page PDF for each kindergarten", href: "/one-pager", primary: true },
-    { label: "Communications", description: "Postmark, Mailchimp & Formstack", href: "/comms", primary: false },
+    { label: "Image Generator", description: "AI pictures for print & screen", href: "/image-generator", primary: false },
     { label: "Job Descriptions", description: "AI blurbs & PDF job descriptions", href: "/jd", primary: false },
     { label: "Budget", description: "Subscriptions, purchases & desire spends", href: "/budget", primary: false },
   ];
 
   const secondaryTiles = [
+    { label: "Communications", href: "/comms", external: false },
     { label: "Read Me", href: "/readme", external: false },
     { label: "Upscalar", href: "upscalar://open", external: false },
     { label: "SharePoint", href: "https://ikindergartens.sharepoint.com/", external: true },

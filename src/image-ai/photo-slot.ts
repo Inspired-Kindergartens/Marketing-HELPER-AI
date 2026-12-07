@@ -32,12 +32,17 @@ export function createSlotImageGenerator(env: ImageAiEnv, fetchImpl: FetchLike =
 // image model (its record says aiGenerated) skips the question: any children
 // in it are not real.
 export const REAL_CHILDREN_QUESTION = "Does this image contain real children?";
+// The same question for a group of pictures uploaded together (an Image
+// Generator batch): asked once, and one "yes" stops every picture in the group.
+export const REAL_CHILDREN_GROUP_QUESTION = "Do any of these images contain real children?";
+export const REAL_CHILDREN_GROUP_REFUSAL = "None of these images were sent. An image with real children in it is never uploaded.";
+export const REAL_CHILDREN_REFUSAL = "This image was not sent. An image with real children in it is never uploaded.";
 
 export function assertNoRealChildren(image: { aiGenerated?: boolean | null } | null | undefined, answer: unknown): void {
   if (image?.aiGenerated === true) return;
   if (answer === "no") return;
   if (answer === "yes") {
-    throw new ImageAiError("This image was not sent. An image with real children in it is never uploaded.", 403);
+    throw new ImageAiError(REAL_CHILDREN_REFUSAL, 403);
   }
   throw new ImageAiError(`Answer first: ${REAL_CHILDREN_QUESTION}`, 400);
 }
@@ -62,6 +67,58 @@ export const REGENERATION_OPTIONS = [
 const REPLACE_GUIDANCE =
   "None of the people in the original photograph may remain in the result: every child or adult shown is a new, different person with a different face, hair and clothes. Where the request above does not say how many children to show, show exactly as many as the original photograph has. Where it does not say what they are doing, each child keeps the position, pose and activity of the child they replace.";
 
+// Who is replaced. "people" (the default, and what the Info Sheets always
+// ask for) replaces everyone; "children" leaves the adults as they are.
+export const REPLACE_OPTIONS = [
+  { key: "people", label: "All people" },
+  { key: "children", label: "Children only" },
+] as const;
+
+// The Image Generator's "If left empty" list: the ready-made requests, then
+// who is replaced (the user, 2026-11-25: the two Replace choices moved into
+// this list). The Info Sheets show REGENERATION_OPTIONS alone.
+// Then the three that keep the picture as it is (the user, 2026-11-25): more
+// realistic, or the same picture two or four times the size.
+export const PHOTO_REQUEST_OPTIONS: ReadonlyArray<{ key: string; label: string; scale?: number }> = [
+  ...REGENERATION_OPTIONS.map((option) => ({ key: option.key as string, label: option.label as string })),
+  ...REPLACE_OPTIONS.map((option) => ({ key: `replace-${option.key}`, label: `Replace ${option.label.toLowerCase()}` })),
+  { key: "improve-realism", label: "Keep the image as it is, improve realism" },
+  { key: "upscale-2", label: "Upscale ×2", scale: 2 },
+  { key: "upscale-4", label: "Upscale ×4", scale: 4 },
+];
+
+// "Keep the image as it is, improve realism": nothing in the picture changes
+// but how real it looks. Nobody is replaced and no children are described.
+export const REALISM_PROMPT =
+  "Reproduce this picture exactly as it is, and make it look like a real photograph. Keep everything in it unchanged: the same framing and composition, the same people with the same faces, expressions, poses, hair and clothes, the same objects, buildings, plants and colours. Do not add, remove, move or replace anything. Only improve its realism: natural light and shadows, true-to-life skin, hair, fabric and material textures, correct anatomy, hands and proportions, and none of the smooth, plastic, painted or artificial look of a generated image. The result must look like the same scene, photographed with a good camera. Do not add text, logos or signs.";
+
+// What a choice from that list asks for. A ready-made request replaces
+// everyone. A Replace choice asks for the first ready-made request (the same
+// number of children, doing the same things) and says who is replaced; it
+// says so with a typed request too. `replace` is the older separate field,
+// still honoured when posted.
+// The keep-as-it-is choices apply only when nothing is typed, like the
+// ready-made requests: `prompt` is then the whole request, ready written
+// (REALISM_PROMPT), and `scale` the times the photo's own size, drawn with
+// UPSCALE_PROMPT. Both are null for every other choice.
+export function photoRequestChoice(
+  option: unknown,
+  replace?: unknown,
+): { option: string; replace: "people" | "children"; label: string; prompt: string | null; scale: number | null } {
+  const chosen = PHOTO_REQUEST_OPTIONS.find((entry) => entry.key === option) ?? PHOTO_REQUEST_OPTIONS[0];
+  const children = chosen.key === "replace-children" || replace === "children";
+  return {
+    option: REGENERATION_OPTIONS.find((entry) => entry.key === chosen.key)?.key ?? REGENERATION_OPTIONS[0].key,
+    replace: children ? "children" : "people",
+    label: chosen.label,
+    prompt: chosen.key === "improve-realism" ? REALISM_PROMPT : null,
+    scale: chosen.scale ?? null,
+  };
+}
+
+const REPLACE_CHILDREN_GUIDANCE =
+  "None of the children in the original photograph may remain in the result: every child shown is a new, different child with a different face, hair and clothes. The adults in the photograph stay exactly as they are, unchanged and in the same place. Where the request above does not say how many children to show, show exactly as many as the original photograph has. Where it does not say what they are doing, each child keeps the position, pose and activity of the child they replace.";
+
 const SCENE_GUIDANCE =
   "Keep this photograph's place exactly as it is: the same buildings, play equipment, plants, ground, camera angle, light and colours. The result must look like a real, unposed documentary photograph taken at a New Zealand kindergarten. Do not add text, logos or signs.";
 
@@ -77,10 +134,11 @@ function everydayWords(request: string): string {
 // The description sent with the picture: the user's request, or the chosen
 // option when they typed nothing, between the fixed scene guidance and the
 // fixed replace and children guidance.
-export function buildRegenerationPrompt(input: { request?: string; option?: string }): string {
+export function buildRegenerationPrompt(input: { request?: string; option?: string; replace?: string }): string {
   const request = everydayWords(String(input.request ?? "").trim());
   const option = REGENERATION_OPTIONS.find((entry) => entry.key === input.option) ?? REGENERATION_OPTIONS[0];
-  return [SCENE_GUIDANCE, request || option.text, REPLACE_GUIDANCE, CHILDREN_GUIDANCE].join("\n\n");
+  const replace = input.replace === "children" ? REPLACE_CHILDREN_GUIDANCE : REPLACE_GUIDANCE;
+  return [SCENE_GUIDANCE, request || option.text, replace, CHILDREN_GUIDANCE].join("\n\n");
 }
 
 // ---- Upscaling -----------------------------------------------------------------
@@ -101,6 +159,18 @@ export type SlotImageRegenerator = (input: {
   option?: string;
   // The same picture at full size (UPSCALE_PROMPT) rather than a new one.
   upscale?: boolean;
+  // Who is replaced: a REPLACE_OPTIONS key. Everyone, when left out.
+  replace?: string;
+  // The Image Generator's own picture size, quality and format. The Info
+  // Sheets leave these out and get the slot's.
+  size?: string;
+  quality?: string;
+  format?: string;
+  background?: string;
+  // The whole request, ready written and used as it is: the Image Generator's
+  // "Use this" (a new version of a picture the app itself generated) and its
+  // REALISM_PROMPT.
+  prompt?: string;
 }) => Promise<GeneratedImage & { prompt: string }>;
 
 // Makes a new picture from the one in a slot, or (upscale) the same picture
@@ -112,8 +182,9 @@ export function createSlotImageRegenerator(env: ImageAiEnv, fetchImpl: FetchLike
   const config = getImageAiConfig(env);
   return async (input) => {
     assertNoRealChildren(input.image, input.containsRealChildren);
-    const prompt = input.upscale ? UPSCALE_PROMPT : buildRegenerationPrompt(input);
-    const options = parseImageOptions({ prompt, size: SLOT_IMAGE_SIZE, quality: input.upscale ? UPSCALE_QUALITY : SLOT_IMAGE_QUALITY, format: "jpeg" });
+    const prompt = input.prompt ?? (input.upscale ? UPSCALE_PROMPT : buildRegenerationPrompt(input));
+    const quality = input.quality ?? (input.upscale ? UPSCALE_QUALITY : SLOT_IMAGE_QUALITY);
+    const options = parseImageOptions({ prompt, size: input.size ?? SLOT_IMAGE_SIZE, quality, format: input.format ?? "jpeg", background: input.background });
     return { ...(await editImage(config, input.image, options, fetchImpl)), prompt };
   };
 }

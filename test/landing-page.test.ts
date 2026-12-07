@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFileSync } from "node:fs";
 
 import type { LandingIntelligenceFeed } from "../src/landing-intelligence.js";
 import { renderLandingPage } from "../src/ui/landing-page.js";
@@ -63,6 +64,20 @@ test("landing page renders overdue reminders emphasised ahead of due-soon ones",
   assert.doesNotMatch(html, /landing-reminder[^"]*landing-reminder--overdue" href="\/tasks\?task=2"/);
   assert.match(html, /Due in 2 days/);
   assert.ok(html.indexOf("Overdue task") < html.indexOf("Due soon task"));
+});
+
+test("landing page shows only the oldest five tasks, with no scroll bar of its own, and still counts them all", () => {
+  const feed: TaskReminderFeed = {
+    overdue: [1, 2, 3].map((id) => buildReminder({ id, title: `Task ${id}`, daysUntilDue: id - 10 })),
+    dueSoon: [4, 5, 6, 7].map((id) => buildReminder({ id, title: `Task ${id}`, daysUntilDue: id })),
+    total: 7,
+  };
+  const html = renderLandingPage({ reminders: feed });
+
+  assert.deepEqual([...html.matchAll(/href="\/tasks\?task=(\d+)"/g)].map((match) => match[1]), ["1", "2", "3", "4", "5"]);
+  assert.match(html, /3 overdue · 7 need attention/);
+  const css = readFileSync("src/ui/app.css", "utf8");
+  assert.doesNotMatch(css.slice(css.indexOf(".landing__reminders {"), css.indexOf(".landing-reminders__heading")), /overflow|max-height/);
 });
 
 test("landing page reminder heading reads 'due soon' only when nothing is overdue", () => {

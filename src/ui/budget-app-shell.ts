@@ -16,7 +16,7 @@ import {
   type BudgetYearData,
   type YearComparison,
 } from "../analytics/budget.js";
-import { BUDGET_FREQUENCIES, financialYearLabel, type BudgetYearView } from "../storage/budget-store.js";
+import { BUDGET_CURRENCIES, BUDGET_FREQUENCIES, financialYearLabel, type BudgetYearView } from "../storage/budget-store.js";
 
 // Budget: replaces the yearly Budget Calculator workbooks. Totals stay in the
 // right-hand column; subscriptions, purchases, desire spends and the
@@ -165,14 +165,18 @@ function purchaseParts(data: BudgetYearData) {
     byGroup.set(key, [...(byGroup.get(key) ?? []), expense]);
   }
   // Notes show in the full list on the right only, not on the cards.
+  // The amount is NZD; a purchase typed in USD or AUD shows what was typed
+  // under it, and its edit opens with that amount and currency.
+  const typed = (expense: BudgetYearData["expenses"][number]) =>
+    expense.currency && expense.currency !== "NZD" && expense.originalAmount != null ? { amount: expense.originalAmount, currency: expense.currency } : { amount: expense.amount, currency: "NZD" };
   const row = (expense: BudgetYearData["expenses"][number], withNote: boolean) => `<tr>
               <td>${escapeHtml(expense.supplier)}${withNote && expense.note ? `<div class="text-muted text-small">${escapeHtml(expense.note)}</div>` : ""}</td>
               <td class="nowrap">${escapeHtml(formatDate(expense.spentOn))}</td>
-              <td class="${NUMERIC}">${formatMoney(expense.amount)}</td>
+              <td class="${NUMERIC}">${formatMoney(expense.amount)}${typed(expense).currency === "NZD" ? "" : `<div class="text-muted text-small nowrap">${typed(expense).currency} ${formatMoney(typed(expense).amount)}</div>`}</td>
               <td class="nowrap">${
                 expense.source === "meta"
                   ? ""
-                  : `${editButton("expense", expense.id, { supplier: expense.supplier, group: expenseGroup(expense), amount: expense.amount, spentOn: expense.spentOn ?? "", note: expense.note }, expense.supplier)}${deleteButton("expense", expense.id, `${expense.supplier} ${formatMoney(expense.amount)}`)}`
+                  : `${editButton("expense", expense.id, { supplier: expense.supplier, group: expenseGroup(expense), ...typed(expense), spentOn: expense.spentOn ?? "", note: expense.note }, expense.supplier)}${deleteButton("expense", expense.id, `${expense.supplier} ${formatMoney(expense.amount)}`)}`
               }</td>
             </tr>`;
   const table = (items: BudgetYearData["expenses"], withNote = false) =>
@@ -287,7 +291,12 @@ ${dateField("endedOn", "Ended")}
 
 const PURCHASE_DIALOG_FIELDS = `
         <label class="wiki-modal__field field-label"><span>Supplier</span><input class="form-control" type="text" name="supplier" maxlength="200" required autocomplete="off" /></label>
-        <label class="wiki-modal__field field-label"><span>Amount</span><input class="form-control" type="text" inputmode="decimal" name="amount" required autocomplete="off" /></label>
+        <div class="wiki-modal__field field-label"><span>Amount</span>
+          <span class="money-combo">
+            <input class="form-control min-w-0" type="text" inputmode="decimal" name="amount" required autocomplete="off" aria-label="Amount" />
+            <select class="form-control" name="currency" aria-label="Currency">${BUDGET_CURRENCIES.map((currency) => `<option value="${currency}">${currency}</option>`).join("")}</select>
+          </span>
+        </div>
 ${DATE_FIELD}
         <label class="wiki-modal__field field-label"><span>Category</span><select class="form-control" name="group" required data-budget-categories></select></label>
         <label class="wiki-modal__field field-label"><span>Note</span><input class="form-control" type="text" name="note" maxlength="2000" autocomplete="off" /></label>`;
@@ -978,9 +987,10 @@ export function renderBudgetAppShell(data: BudgetPageData, openPanelId: string |
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/app" aria-label="Online Marketing dashboard" title="Online Marketing"><i class="bi bi-bar-chart-line" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/tasks" aria-label="Tasks" title="Tasks"><i class="bi bi-check2-square" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/one-pager" aria-label="Info Sheets" title="Info Sheets"><i class="bi bi-file-earmark-richtext" aria-hidden="true"></i></a>
-      <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/comms" aria-label="Online Communications dashboard" title="Online Communications"><i class="bi bi-envelope-paper" aria-hidden="true"></i></a>
+      <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/image-generator" aria-label="Image Generator" title="Image Generator"><i class="bi bi-image" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/jd" aria-label="Job Descriptions" title="Job Descriptions"><i class="bi bi-file-earmark-person" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted nav-rail__item--current" href="/budget" aria-label="Budget" title="Budget" aria-current="page"><i class="bi bi-piggy-bank" aria-hidden="true"></i></a>
+      <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/comms" aria-label="Online Communications dashboard" title="Online Communications"><i class="bi bi-envelope-paper" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/wiki" aria-label="Things To Know" title="Things To Know"><i class="bi bi-journal-bookmark" aria-hidden="true"></i></a>
     </aside>
     ${layout}

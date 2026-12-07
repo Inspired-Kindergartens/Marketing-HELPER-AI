@@ -3,7 +3,7 @@
 // (ExternalApiCapture, get_staff_list); Infocare itself is not called.
 import { prisma } from "../db.js";
 import type { NamedStaff, StaffPhotoDeps, StaffRow } from "../one-pager/staff-photo.js";
-import { createTask } from "./task-store.js";
+import { createTask, setTaskStatus } from "./task-store.js";
 
 export const staffPhotoStore: StaffPhotoDeps = {
   async listCentres() {
@@ -70,6 +70,17 @@ export async function readNamedStaff(centreKey: number): Promise<NamedStaff[]> {
     job: String(row.job ?? ""),
     leavingDate: String(row.leaving_date ?? ""),
   }));
+}
+
+// A new team photo was put on a kindergarten's info sheet: its open team
+// photo task, when it has one, is done. Returns that task's id, or null.
+export async function completeStaffPhotoTask(centreKey: number): Promise<number | null> {
+  const row = await prisma.onePager.findUnique({ where: { centreKey }, select: { staffPhotoTaskId: true } });
+  if (row?.staffPhotoTaskId == null) return null;
+  const task = await prisma.task.findUnique({ where: { id: row.staffPhotoTaskId }, select: { status: true } });
+  if (!task || task.status === "done") return null;
+  await setTaskStatus(row.staffPhotoTaskId, "done");
+  return row.staffPhotoTaskId;
 }
 
 // The open team photo task of each kindergarten that has one, by centreKey.

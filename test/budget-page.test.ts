@@ -118,6 +118,24 @@ test("budget page: Meta rows are read-only; others can be edited and deleted", (
   assert.match(signsRow, /data-budget-delete="expense"/);
 });
 
+test("budget page: a purchase has a currency beside its amount (NZD, USD, AUD); totals use the NZD amount", () => {
+  const data = pageData();
+  const html = renderBudgetAppShell(data);
+  const dialog = html.split('data-budget-dialog="expense"')[1].split("</dialog>")[0];
+  assert.match(dialog, /name="amount"[^>]*\/>\s*<select class="form-control" name="currency" aria-label="Currency"><option value="NZD">NZD<\/option><option value="USD">USD<\/option><option value="AUD">AUD<\/option><\/select>/);
+
+  data.selected.expenses.push({ id: 950, budgetYearId: 2026, supplier: "Canva", group: "Design", amount: 182.44, currency: "USD", originalAmount: 100, note: "", spentOn: "2026-11-27", source: "manual", sourceMonth: null, createdAt: created });
+  const { purchases } = renderBudgetFragments(data);
+  const card = purchases.split("<section").find((section) => section.includes('data-budget-card="Design"'))!;
+  // The card total and the row are NZD; what was typed shows under it and is what Edit opens with.
+  assert.match(card, /<strong>\$182\.44<\/strong>/);
+  assert.match(card, /\$182\.44<div class="text-muted text-small nowrap">USD \$100\.00<\/div>/);
+  assert.match(card, /&quot;amount&quot;:100,&quot;currency&quot;:&quot;USD&quot;/);
+  const signsRow = purchases.split("<tr>").find((row) => row.includes("CS Signs"))!;
+  assert.match(signsRow, /&quot;amount&quot;:12032\.9,&quot;currency&quot;:&quot;NZD&quot;/);
+  assert.doesNotMatch(signsRow, /NZD \$/);
+});
+
 test("budget page: purchases are one card per category with the last three, a total and its own add form", () => {
   const data = pageData();
   for (let index = 0; index < 4; index += 1) {

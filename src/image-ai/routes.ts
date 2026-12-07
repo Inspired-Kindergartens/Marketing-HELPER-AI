@@ -6,6 +6,7 @@
 //   GET  /api/image-ai/images              the stored images, newest first
 //   GET  /api/image-ai/images/:id          one image's details
 //   GET  /api/image-ai/images/:id/file     the picture (?download=1 to save it)
+//   GET  /api/image-ai/images/:id/thumbnail  its small copy, or the picture when it has none
 //   POST /api/image-ai/images/:id/delete   remove it
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, unlink, writeFile } from "node:fs/promises";
@@ -13,7 +14,7 @@ import { join } from "node:path";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import type {} from "@fastify/multipart";
 
-import type { AiImageRecord, AiImageStore } from "../storage/ai-image-store.js";
+import type { AiImageInput, AiImageRecord, AiImageStore } from "../storage/ai-image-store.js";
 import { getImageAiConfig, readImageAiConfigStatus, type ImageAiEnv } from "./config.js";
 import {
   AUDIO_EXTENSIONS,
@@ -75,7 +76,7 @@ async function readInput(request: FastifyRequest): Promise<Input> {
   return { fields, audio };
 }
 
-function toJson(image: AiImageRecord) {
+export function aiImageJson(image: AiImageRecord) {
   return {
     id: image.id,
     prompt: image.prompt,
@@ -83,16 +84,63 @@ function toJson(image: AiImageRecord) {
     model: image.model,
     size: image.size,
     quality: image.quality,
+    style: image.style,
+    dpi: image.dpi,
+    name: image.name,
+    groupId: image.groupId,
     mimeType: image.mimeType,
     sizeBytes: image.sizeBytes,
     createdAt: image.createdAt.toISOString(),
     url: `/api/image-ai/images/${image.id}/file`,
+    thumbnailUrl: `/api/image-ai/images/${image.id}/thumbnail`,
     downloadUrl: `/api/image-ai/images/${image.id}/file?download=1`,
   };
 }
 
 function extensionOf(mimeType: string): string {
   return mimeType === "image/jpeg" ? "jpg" : mimeType === "image/webp" ? "webp" : "png";
+}
+
+// Where a picture's small copy is kept, when it has one: beside the picture.
+function thumbnailPathOf(storagePath: string): string {
+  return `${storagePath}.thumb.png`;
+}
+
+// Keeps a picture: the file (and its small copy, when given) under
+// uploads/ai-images, then its row. A failed row insert removes the files again.
+export async function storeAiImage(
+  rootDir: string,
+  store: AiImageStore,
+  details: Omit<AiImageInput, "storedName" | "storagePath" | "sizeBytes">,
+  bytes: Buffer,
+  thumbnail?: Buffer,
+): Promise<AiImageRecord> {
+  const storedName = `${randomUUID()}.${extensionOf(details.mimeType)}`;
+  const storagePath = join(AI_IMAGE_DIR, storedName);
+  const absolutePath = join(rootDir, storagePath);
+  await mkdir(join(rootDir, AI_IMAGE_DIR), { recursive: true });
+  await writeFile(absolutePath, bytes, { flag: "wx" });
+
+  try {
+    if (thumbnail) await writeFile(join(rootDir, thumbnailPathOf(storagePath)), thumbnail);
+    return await store.create({ ...details, storedName, storagePath, sizeBytes: bytes.length });
+  } catch (error) {
+    await unlink(absolutePath).catch(() => undefined);
+    await unlink(join(rootDir, thumbnailPathOf(storagePath))).catch(() => undefined);
+    throw error;
+  }
+}
+
+// Removes a picture's row, its file and its small copy. True when there was one.
+export async function deleteAiImage(rootDir: string, store: AiImageStore, id: number): Promise<boolean> {
+  const image = await store.delete(id);
+  if (!image) return false;
+  for (const path of [image.storagePath, thumbnailPathOf(image.storagePath)]) {
+    await unlink(join(rootDir, path)).catch((error: NodeJS.ErrnoException) => {
+      if (error.code !== "ENOENT") throw error;
+    });
+  }
+  return true;
 }
 
 export function registerImageAiRoutes(app: FastifyInstance, options: ImageAiRouteOptions): void {
@@ -165,29 +213,24 @@ export function registerImageAiRoutes(app: FastifyInstance, options: ImageAiRout
       const imageOptions = parseImageOptions({ ...fields, prompt: [typed, transcript].filter(Boolean).join("\n") });
       const generated = await generateImage(config, imageOptions, fetchImpl);
 
-      const storedName = `${randomUUID()}.${extensionOf(generated.mimeType)}`;
-      const storagePath = join(AI_IMAGE_DIR, storedName);
-      const absolutePath = join(rootDir, storagePath);
-      await mkdir(join(rootDir, AI_IMAGE_DIR), { recursive: true });
-      await writeFile(absolutePath, generated.bytes, { flag: "wx" });
-
-      try {
-        const image = await store.create({
+      const image = await storeAiImage(
+        rootDir,
+        store,
+        {
           prompt: imageOptions.prompt,
           source: transcript ? "spoken" : "typed",
           model: config.imageModel,
           size: imageOptions.size,
           quality: imageOptions.quality,
-          storedName,
-          storagePath,
+          style: "",
+          dpi: 0,
+          name: "",
+          groupId: "",
           mimeType: generated.mimeType,
-          sizeBytes: generated.bytes.length,
-        });
-        return reply.code(201).send({ image: toJson(image), transcript });
-      } catch (error) {
-        await unlink(absolutePath).catch(() => undefined);
-        throw error;
-      }
+        },
+        generated.bytes,
+      );
+      return reply.code(201).send({ image: aiImageJson(image), transcript });
     } catch (error) {
       return fail(reply, error);
     }
@@ -195,14 +238,31 @@ export function registerImageAiRoutes(app: FastifyInstance, options: ImageAiRout
 
   app.get<{ Querystring: { limit?: string } }>("/api/image-ai/images", async (request) => {
     const limit = Math.min(parseId(request.query?.limit) ?? LIST_DEFAULT, LIST_MAX);
-    return { images: (await store.list(limit)).map(toJson) };
+    return { images: (await store.list(limit)).map(aiImageJson) };
   });
 
   app.get<{ Params: { id: string } }>("/api/image-ai/images/:id", async (request, reply) => {
     const id = parseId(request.params.id);
     const image = id == null ? null : await store.get(id);
     if (!image) return reply.code(404).send({ error: "Image not found." });
-    return { image: toJson(image) };
+    return { image: aiImageJson(image) };
+  });
+
+  // The small copy the Image Generator keeps for its Images panel; a picture
+  // without one (made through the plain API) answers with the picture itself.
+  app.get<{ Params: { id: string } }>("/api/image-ai/images/:id/thumbnail", async (request, reply) => {
+    const id = parseId(request.params.id);
+    const image = id == null ? null : await store.get(id);
+    if (!image) return reply.code(404).send({ error: "Image not found." });
+
+    const thumbnail = await readFile(join(rootDir, thumbnailPathOf(image.storagePath))).catch(() => null);
+    const file = thumbnail ?? (await readFile(join(rootDir, image.storagePath)).catch(() => null));
+    if (!file) return reply.code(404).send({ error: "The image file is missing." });
+    return reply
+      .type(thumbnail ? "image/png" : image.mimeType)
+      .header("Content-Length", String(file.length))
+      .header("Cache-Control", "private, max-age=86400")
+      .send(file);
   });
 
   app.get<{ Params: { id: string }; Querystring: { download?: string } }>("/api/image-ai/images/:id/file", async (request, reply) => {
@@ -216,12 +276,15 @@ export function registerImageAiRoutes(app: FastifyInstance, options: ImageAiRout
     });
     if (!file) return reply.code(404).send({ error: "The image file is missing." });
 
-    const filename = `ai-image-${image.id}.${extensionOf(image.mimeType)}`;
+    // A picture with a name of its own (an Image Generator batch) is saved under it.
+    const filename = `${image.name || `ai-image-${image.id}`}.${extensionOf(image.mimeType)}`;
+    const plain = filename.replace(/[^\x20-\x7e]/g, "_").replace(/["\\]/g, "_");
+    const named = plain === filename ? "" : `; filename*=UTF-8''${encodeURIComponent(filename)}`;
     return reply
       .type(image.mimeType)
       .header("Content-Length", String(file.length))
       .header("Cache-Control", "private, max-age=86400")
-      .header("Content-Disposition", `${request.query?.download ? "attachment" : "inline"}; filename="${filename}"`)
+      .header("Content-Disposition", `${request.query?.download ? "attachment" : "inline"}; filename="${plain}"${named}`)
       .send(file);
   });
 
@@ -229,12 +292,7 @@ export function registerImageAiRoutes(app: FastifyInstance, options: ImageAiRout
     const id = parseId(request.params.id);
     if (id == null) return reply.code(400).send({ error: "Valid image id is required." });
 
-    const image = await store.delete(id);
-    if (image) {
-      await unlink(join(rootDir, image.storagePath)).catch((error: NodeJS.ErrnoException) => {
-        if (error.code !== "ENOENT") throw error;
-      });
-    }
+    await deleteAiImage(rootDir, store, id);
     return { ok: true };
   });
 }

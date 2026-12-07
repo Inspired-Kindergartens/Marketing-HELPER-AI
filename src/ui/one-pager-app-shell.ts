@@ -1,6 +1,7 @@
 import { renderLayout } from "./layout.js";
 import { renderPrintAction, SPINNER_CLASS } from "./action-buttons.js";
 import { THEME_HEAD_SCRIPT } from "./theme.js";
+import { renderPromptToolsScript } from "./prompt-tools.js";
 import {
   ONE_PAGER_FIELD_MAX,
   ONE_PAGER_SERVICE_MODELS,
@@ -162,7 +163,6 @@ export function renderOnePagerText(data: OnePagerPageData): string {
       ${sharedArea("costOverride", shared.cost, "How much does it cost?", onePager.costOverride, template[shared.cost], 6)}
       ${sharedArea("teachersOverride", "teachersText", "Are the teachers trained?", onePager.teachersOverride, template.teachersText, 3)}
       ${sharedArea("enrolOverride", shared.enrol, "How do I enrol my child?", onePager.enrolOverride, template[shared.enrol], 5)}
-      <div class="one-pager-form__save flex justify-end"><button type="submit" class="button-md">Save</button></div>
     </form>
   `;
 }
@@ -257,7 +257,6 @@ export function renderOnePagerShared(template: OnePagerTemplateText): string {
       ${area("enrolText", "How do I enrol my child?", 5)}
       ${area("allDayCostText", "How much does it cost? (All Day)", 6)}
       ${area("allDayEnrolText", "How do I enrol my child? (All Day)", 5)}
-      <div class="flex justify-end"><button type="submit" class="button-md">Save</button></div>
     </form>
   `;
 }
@@ -289,8 +288,9 @@ function renderOnePagerScript(centreKey: number | null): string {
           if (!response.ok || result.ok === false) throw new Error(result.error || "Request failed.");
           return result;
         }
-        function post(url, payload) {
-          return fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload || {}) }).then(read);
+        // keepalive lets a save that was just sent finish when the page is left.
+        function post(url, payload, keepalive) {
+          return fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload || {}), keepalive: keepalive === true }).then(read);
         }
         // The words under the team photo, when they have been changed and not yet saved.
         function captionBox() { return document.querySelector('[data-one-pager-form="caption"] textarea'); }
@@ -407,30 +407,52 @@ function renderOnePagerScript(centreKey: number | null): string {
           if (event.target instanceof Element && event.target.closest("[data-one-pager-note-edit]")) event.preventDefault();
         });
 
-        document.addEventListener("submit", function(event) {
-          var form = event.target instanceof Element ? event.target.closest("[data-one-pager-form]") : null;
-          if (!form) return;
-          event.preventDefault();
-          var kind = form.getAttribute("data-one-pager-form");
+        // The Text and Shared Text panels have no Save button: a box saves
+        // itself a moment after the typing stops, and at once when it is left.
+        // Only the boxes that changed are sent, and the panel is not redrawn,
+        // so the box being typed in keeps its place. A save that lands while
+        // more is being typed leaves that box changed, and it is saved next.
+        var AUTOSAVED = '[data-one-pager-form="text"], [data-one-pager-form="shared"]';
+        var saveTimers = {};
+        var saving = {};
+        function fieldChanged(field) {
+          if (field.tagName === "SELECT") return Array.prototype.some.call(field.options, function(option) { return option.selected !== option.defaultSelected; });
+          return field.value !== field.defaultValue;
+        }
+        function fieldSaved(field) {
+          if (field.tagName === "SELECT") Array.prototype.forEach.call(field.options, function(option) { option.defaultSelected = option.selected; });
+          else field.defaultValue = field.value;
+        }
+        function saveForm(kind) {
+          clearTimeout(saveTimers[kind]);
+          var form = document.querySelector('[data-one-pager-form="' + kind + '"]');
+          if (!form || saving[kind]) return;
+          var fields = Array.prototype.filter.call(form.elements, function(field) {
+            // Shared text is never saved empty: every kindergarten without its own text uses it.
+            return field.name && fieldChanged(field) && (kind !== "shared" || field.value.trim() !== "");
+          });
+          if (!fields.length) return;
           var payload = {};
-          new FormData(form).forEach(function(value, key) { payload[key] = value; });
-          var button = form.querySelector("[type=submit]");
-          if (button) button.disabled = true;
-          post(kind === "shared" ? "/api/one-pager/template" : kind === "note" ? BASE + "/notes" : BASE, payload).then(function(result) {
-            if (kind === "note") {
-              // A note is not on the sheet: the Notes panel is redrawn, the preview is left alone.
-              swap(result);
-              return;
-            }
-            if (kind === "caption") {
-              // Only the caption was saved: the Text panel keeps whatever is being typed in it.
-              if (button) button.disabled = false;
-              // What was sent is now what is saved.
-              var savedBox = captionBox();
-              if (savedBox && savedBox.value === payload.teamCaption) savedBox.defaultValue = savedBox.value;
-              if (result.fragments) swap({ fragments: { list: result.fragments.list } });
-            } else {
-              swap(result);
+          fields.forEach(function(field) { payload[field.name] = field.value; });
+          saving[kind] = true;
+          post(kind === "shared" ? "/api/one-pager/template" : BASE, payload, true).then(function(result) {
+            saving[kind] = false;
+            // What was sent is now what is saved.
+            fields.forEach(function(field) { if (field.value === payload[field.name]) fieldSaved(field); });
+            if (kind === "text" && result.fragments) {
+              // Only the list is redrawn (its Last edited time).
+              swap({ fragments: { list: result.fragments.list } });
+              if (payload.serviceModel !== undefined && result.fragments.text) {
+                // The service type decides which shared wording shows in the empty boxes.
+                var fresh = document.createElement("div");
+                fresh.innerHTML = result.fragments.text;
+                fresh.querySelectorAll("[data-one-pager-shared-placeholder]").forEach(function(box) {
+                  var mine = form.querySelector('[name="' + box.getAttribute("name") + '"]');
+                  if (!mine) return;
+                  mine.setAttribute("placeholder", box.getAttribute("placeholder") || "");
+                  mine.setAttribute("data-one-pager-shared-placeholder", box.getAttribute("data-one-pager-shared-placeholder"));
+                });
+              }
             }
             if (kind === "shared" && result.template) {
               // The shared text shows as the placeholder of each kindergarten's own box.
@@ -438,6 +460,50 @@ function renderOnePagerScript(centreKey: number | null): string {
                 box.setAttribute("placeholder", result.template[box.getAttribute("data-one-pager-shared-placeholder")] || "");
               });
             }
+            refreshPreview();
+            // Anything typed while that save was on its way.
+            saveForm(kind);
+          }).catch(function(error) { saving[kind] = false; fail(error); });
+        }
+        document.addEventListener("input", function(event) {
+          var form = event.target instanceof Element ? event.target.closest(AUTOSAVED) : null;
+          if (!form) return;
+          var kind = form.getAttribute("data-one-pager-form");
+          clearTimeout(saveTimers[kind]);
+          saveTimers[kind] = setTimeout(function() { saveForm(kind); }, 800);
+        });
+        document.addEventListener("change", function(event) {
+          var form = event.target instanceof Element ? event.target.closest(AUTOSAVED) : null;
+          if (!form) return;
+          var kind = form.getAttribute("data-one-pager-form");
+          // An emptied shared box gets its saved words back.
+          if (kind === "shared" && event.target.value.trim() === "") event.target.value = event.target.defaultValue;
+          saveForm(kind);
+        });
+
+        document.addEventListener("submit", function(event) {
+          var form = event.target instanceof Element ? event.target.closest("[data-one-pager-form]") : null;
+          if (!form) return;
+          event.preventDefault();
+          var kind = form.getAttribute("data-one-pager-form");
+          // Enter in a Text or Shared Text box saves it like any other change.
+          if (kind === "text" || kind === "shared") { saveForm(kind); return; }
+          var payload = {};
+          new FormData(form).forEach(function(value, key) { payload[key] = value; });
+          var button = form.querySelector("[type=submit]");
+          if (button) button.disabled = true;
+          post(kind === "note" ? BASE + "/notes" : BASE, payload).then(function(result) {
+            if (kind === "note") {
+              // A note is not on the sheet: the Notes panel is redrawn, the preview is left alone.
+              swap(result);
+              return;
+            }
+            // Only the caption was saved: the Text panel keeps whatever is being typed in it.
+            if (button) button.disabled = false;
+            // What was sent is now what is saved.
+            var savedBox = captionBox();
+            if (savedBox && savedBox.value === payload.teamCaption) savedBox.defaultValue = savedBox.value;
+            if (result.fragments) swap({ fragments: { list: result.fragments.list } });
             refreshPreview();
           }).catch(function(error) { if (button) button.disabled = false; fail(error); });
         });
@@ -1045,6 +1111,7 @@ function renderOnePagerScript(centreKey: number | null): string {
           } else if ((button = target.closest("[data-one-pager-use-shared]"))) {
             var box = document.querySelector('[data-one-pager-form="text"] [name="' + button.getAttribute("data-one-pager-use-shared") + '"]');
             if (box) box.value = "";
+            saveForm("text");
           } else if ((button = target.closest("[data-one-pager-prefill]"))) {
             var prefillButton = button;
             busy(prefillButton, true);
@@ -1054,6 +1121,7 @@ function renderOnePagerScript(centreKey: number | null): string {
                 var field = document.querySelector('[data-one-pager-form="text"] [name="' + name + '"]');
                 if (field && result.contact[name]) field.value = result.contact[name];
               });
+              saveForm("text");
             }).catch(function(error) { busy(prefillButton, false); fail(error); });
           } else if ((button = target.closest("[data-one-pager-draft]"))) {
             var about = document.querySelector('[data-one-pager-form="text"] [name="aboutUs"]');
@@ -1065,6 +1133,7 @@ function renderOnePagerScript(centreKey: number | null): string {
               busy(draftButton, false);
               about.value = result.text || "";
               about.focus();
+              saveForm("text");
             }).catch(function(error) { busy(draftButton, false); fail(error); });
           } else if ((button = target.closest("[data-one-pager-email]"))) {
             emailKindergarten(button);
@@ -1082,9 +1151,10 @@ export function renderOnePagerNavRail(): string {
     ["/app", "Online Marketing dashboard", "Online Marketing", "bi-bar-chart-line"],
     ["/tasks", "Tasks", "Tasks", "bi-check2-square"],
     ["/one-pager", "Info Sheets", "Info Sheets", "bi-file-earmark-richtext"],
-    ["/comms", "Online Communications dashboard", "Online Communications", "bi-envelope-paper"],
+    ["/image-generator", "Image Generator", "Image Generator", "bi-image"],
     ["/jd", "Job Descriptions", "Job Descriptions", "bi-file-earmark-person"],
     ["/budget", "Budget", "Budget", "bi-piggy-bank"],
+    ["/comms", "Online Communications dashboard", "Online Communications", "bi-envelope-paper"],
     ["/wiki", "Things To Know", "Things To Know", "bi-journal-bookmark"],
   ];
   return `
@@ -1166,7 +1236,7 @@ export function renderOnePagerAppShell(data: OnePagerPageData, openPanelId: stri
       <form class="wiki-modal__form flex flex-col gap-12">
         <input type="hidden" name="slot" value="" />
         <h2 class="wiki-modal__title text-strong" data-one-pager-generate-title>Generate with AI</h2>
-        <label class="field-label"><span>Describe the picture</span><textarea class="form-control" name="prompt" rows="8" maxlength="4000" required></textarea></label>
+        <label class="field-label"><span>Describe the picture</span><textarea class="form-control" name="prompt" data-prompt-tools="image" rows="8" maxlength="4000" required></textarea></label>
         <div class="wiki-modal__actions flex justify-end gap-8">
           <button type="button" class="wiki-modal__cancel button-md" data-one-pager-generate-cancel><span>Cancel</span></button>
           <button type="submit" class="wiki-modal__submit button-md"><i class="bi bi-stars" aria-hidden="true"></i>Generate</button>
@@ -1198,7 +1268,7 @@ export function renderOnePagerAppShell(data: OnePagerPageData, openPanelId: stri
           </div>
         </div>
         <div class="one-pager-regenerate__step flex flex-col gap-12" data-one-pager-regenerate-step="request" hidden>
-          <label class="field-label"><span>What would you like to see?</span><textarea class="form-control" name="request" rows="5" maxlength="4000"></textarea></label>
+          <label class="field-label"><span>What would you like to see?</span><textarea class="form-control" name="request" data-prompt-tools="image-people" rows="5" maxlength="4000"></textarea></label>
           <label class="field-label"><span>If left empty</span><select class="form-control" name="option">${REGENERATION_OPTIONS.map((option) => `<option value="${option.key}">${escapeHtml(option.label)}</option>`).join("")}</select></label>
           <div class="wiki-modal__actions flex justify-end gap-8">
             <button type="button" class="wiki-modal__cancel button-md" data-one-pager-regenerate-cancel><span>Cancel</span></button>
@@ -1208,6 +1278,7 @@ export function renderOnePagerAppShell(data: OnePagerPageData, openPanelId: stri
       </form>
     </dialog>
     ${renderOnePagerScript(key)}
+    ${renderPromptToolsScript()}
   </body>
 </html>`;
 }

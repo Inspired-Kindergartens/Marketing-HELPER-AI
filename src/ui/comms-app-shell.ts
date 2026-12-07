@@ -12,6 +12,7 @@ import { renderFormstackPanel } from "./comms/formstack-panel.js";
 import { renderMailchimpPanel } from "./comms/mailchimp-panel.js";
 import { renderPostmarkPanel } from "./comms/postmark-panel.js";
 import { THEME_HEAD_SCRIPT } from "./theme.js";
+import { renderPromptToolsScript } from "./prompt-tools.js";
 
 const PANEL_DEFINITIONS = [
   { id: "comms-postmark", title: "Webmail", className: "panel--comms-postmark" },
@@ -80,15 +81,19 @@ function resolveCommsMetaAdsFilter(input?: string | null) {
   return input === "active-recent" ? "active-recent" : "all";
 }
 
+// The email window filter, shared by the Webmail and Centre Activity panels:
+// both show the same Webmail events, so both carry the same window and Meta
+// advert filter. Only Webmail has the webhook check.
 function renderWebmailWindowActions(
+  panel: "comms-postmark" | "comms-funnel",
   selectedWindowKey: WindowKey,
   metaAdsFilter: string,
   metaAdvertCentreCount: number | null | undefined,
 ) {
-  const resetHref = `/comms?${buildCommsQueryString("3M", { panel: "comms-postmark", metaAdsFilter })}`;
+  const resetHref = `/comms?${buildCommsQueryString("3M", { panel, metaAdsFilter })}`;
   const checkHref = `/actions/check-postmark?${buildCommsQueryString(selectedWindowKey, { metaAdsFilter })}`;
-  const allHref = `/comms?${buildCommsQueryString(selectedWindowKey, { panel: "comms-postmark" })}`;
-  const activeRecentHref = `/comms?${buildCommsQueryString(selectedWindowKey, { panel: "comms-postmark", metaAdsFilter: "active-recent" })}`;
+  const allHref = `/comms?${buildCommsQueryString(selectedWindowKey, { panel })}`;
+  const activeRecentHref = `/comms?${buildCommsQueryString(selectedWindowKey, { panel, metaAdsFilter: "active-recent" })}`;
   const activeRecentLabel = metaAdsFilter === "active-recent" && metaAdvertCentreCount != null
     ? `Meta active/recent (${metaAdvertCentreCount})`
     : "Meta active/recent";
@@ -107,11 +112,11 @@ function renderWebmailWindowActions(
             ? "analytics-toolbar__window analytics-toolbar__window--active"
             : "analytics-toolbar__window";
 
-        return `<a class="${className}" href="/comms?${buildCommsQueryString(option.key, { panel: "comms-postmark", metaAdsFilter })}">${option.label}</a>`;
+        return `<a class="${className}" href="/comms?${buildCommsQueryString(option.key, { panel, metaAdsFilter })}">${option.label}</a>`;
       }).join("")}
       <a class="analytics-toolbar__window${metaAdsFilter === "all" ? " analytics-toolbar__window--active" : ""}" href="${allHref}">All emails</a>
       <a class="analytics-toolbar__window${metaAdsFilter === "active-recent" ? " analytics-toolbar__window--active" : ""}" href="${activeRecentHref}">${activeRecentLabel}</a>
-      ${renderRefreshAction({ label: "Check latest Webmail webhook activity", href: checkHref })}
+      ${panel === "comms-postmark" ? renderRefreshAction({ label: "Check latest Webmail webhook activity", href: checkHref }) : ""}
     </div>
   `;
 }
@@ -127,7 +132,7 @@ function renderCommsAiChatPanel() {
       </div>
       <div class="chat-shell__composer">
         <label class="chat-shell__prompt-label text-small text-ghost label-case" for="comms-chat-prompt">Prompt</label>
-        <textarea id="comms-chat-prompt" class="chat-shell__prompt-input" placeholder="Ask about email opens, form submissions, or campaign performance."></textarea>
+        <textarea id="comms-chat-prompt" class="chat-shell__prompt-input" data-prompt-tools="comms" placeholder="Ask about email opens, form submissions, or campaign performance."></textarea>
         <button class="chat-shell__send inline-flex items-center justify-center gap-6" type="button" data-ai-chat-send><i class="bi bi-send ui-icon" aria-hidden="true"></i><span>Send</span></button>
       </div>
     </div>
@@ -435,8 +440,8 @@ export function renderCommsAppShell(options: CommsAppShellOptions = {}) {
         : panel.id === "comms-funnel"
           ? `<span class="comms-panel-source nowrap">Sources: Postmark + Formstack | Latest activity: ${escapeHtml(combinedPulledAt)}</span>`
           : undefined,
-    actions: panel.id === "comms-postmark"
-      ? renderWebmailWindowActions(selectedWindowKey, metaAdsFilter, options.metaAdvertCentreCount)
+    actions: panel.id === "comms-postmark" || panel.id === "comms-funnel"
+      ? renderWebmailWindowActions(panel.id, selectedWindowKey, metaAdsFilter, options.metaAdvertCentreCount)
       : undefined,
     children: renderPanelContent(panel.id, options),
   }));
@@ -460,15 +465,17 @@ export function renderCommsAppShell(options: CommsAppShellOptions = {}) {
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/app" aria-label="Online Marketing dashboard" title="Online Marketing"><i class="bi bi-bar-chart-line" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/tasks" aria-label="Tasks" title="Tasks"><i class="bi bi-check2-square" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/one-pager" aria-label="Info Sheets" title="Info Sheets"><i class="bi bi-file-earmark-richtext" aria-hidden="true"></i></a>
-      <a class="nav-rail__item inline-flex items-center justify-center text-muted nav-rail__item--current" href="/comms" aria-label="Online Communications dashboard" title="Online Communications" aria-current="page"><i class="bi bi-envelope-paper" aria-hidden="true"></i></a>
+      <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/image-generator" aria-label="Image Generator" title="Image Generator"><i class="bi bi-image" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/jd" aria-label="Job Descriptions" title="Job Descriptions"><i class="bi bi-file-earmark-person" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/budget" aria-label="Budget" title="Budget"><i class="bi bi-piggy-bank" aria-hidden="true"></i></a>
+      <a class="nav-rail__item inline-flex items-center justify-center text-muted nav-rail__item--current" href="/comms" aria-label="Online Communications dashboard" title="Online Communications" aria-current="page"><i class="bi bi-envelope-paper" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/wiki" aria-label="Things To Know" title="Things To Know"><i class="bi bi-journal-bookmark" aria-hidden="true"></i></a>
     </aside>
     ${renderRefreshOutcome(options)}
     ${layout}
     ${renderPostmarkRefreshScript()}
     ${renderCommsChatScript()}
+    ${renderPromptToolsScript()}
   </body>
 </html>`;
 }

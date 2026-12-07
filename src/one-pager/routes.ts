@@ -95,7 +95,7 @@ export type OnePagerRouteOptions = {
   // teaching team has changed (run when the page opens); `openTasks` gives the
   // open task of each kindergarten that has one, by centreKey.
   // `photoRemoved` raises the kindergarten's team photo task when its team photo is removed.
-  staffPhoto?: { check(): Promise<unknown>; openTasks(): Promise<Map<number, number>>; photoRemoved?(centreKey: number): Promise<unknown> };
+  staffPhoto?: { check(): Promise<unknown>; openTasks(): Promise<Map<number, number>>; photoRemoved?(centreKey: number): Promise<unknown>; photoAdded?(centreKey: number): Promise<unknown> };
   // Emailing the kindergarten: `contactNames` gives who to greet (the head
   // teacher and administrator in Infocare's staff list).
   contactNames?: (centre: OnePagerCentre) => Promise<string[]>;
@@ -497,6 +497,10 @@ export function registerOnePagerRoutes(app: FastifyInstance, options: OnePagerRo
       await unlink(join(rootDir, storagePath)).catch(() => undefined);
       throw error;
     }
+    // A new team photo is what its task asked for: the task is done, so the
+    // list, the card and the preview drop their photo due badges. A failure
+    // never stops the upload.
+    if (slot === "team") await options.staffPhoto?.photoAdded?.(centre.centreKey).catch((error) => app.log.warn({ error }, "Info sheet team photo task not completed"));
     // A photo with too few pixels for its place on the page (a tight crop)
     // can be upscaled by the AI: the page then asks the real children
     // question. Never the team photo, which is of real staff.

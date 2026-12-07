@@ -11,6 +11,7 @@ import { renderTaskDetailPanel, renderTaskDetailActions } from "./tasks/task-det
 import { renderProjectsPanel } from "./tasks/projects-panel.js";
 import { renderMembersPanel } from "./tasks/members-panel.js";
 import { THEME_HEAD_SCRIPT } from "./theme.js";
+import { renderPromptToolsScript } from "./prompt-tools.js";
 
 const PANEL_DEFINITIONS = [
   { id: "task-board", title: "Task Board", className: "panel--task-board" },
@@ -90,7 +91,7 @@ function renderTasksAiChatPanel(): string {
       <div class="chat-shell__messages"></div>
       <div class="chat-shell__composer">
         <label class="chat-shell__prompt-label text-small text-ghost label-case" for="tasks-chat-prompt">Prompt</label>
-        <textarea id="tasks-chat-prompt" class="chat-shell__prompt-input" placeholder="Ask about overdue tasks, project progress, or team workload."></textarea>
+        <textarea id="tasks-chat-prompt" class="chat-shell__prompt-input" data-prompt-tools="tasks" placeholder="Ask about overdue tasks, project progress, or team workload."></textarea>
         <button class="chat-shell__send inline-flex items-center justify-center gap-6" type="button" data-ai-chat-send><i class="bi bi-send ui-icon" aria-hidden="true"></i><span>Send</span></button>
       </div>
     </div>
@@ -833,14 +834,16 @@ export function renderTasksAppShell(options: TasksAppShellOptions): string {
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/app" aria-label="Online Marketing dashboard" title="Online Marketing"><i class="bi bi-bar-chart-line" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted nav-rail__item--current" href="/tasks" aria-label="Tasks" title="Tasks" aria-current="page"><i class="bi bi-check2-square" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/one-pager" aria-label="Info Sheets" title="Info Sheets"><i class="bi bi-file-earmark-richtext" aria-hidden="true"></i></a>
-      <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/comms" aria-label="Online Communications dashboard" title="Online Communications"><i class="bi bi-envelope-paper" aria-hidden="true"></i></a>
+      <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/image-generator" aria-label="Image Generator" title="Image Generator"><i class="bi bi-image" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/jd" aria-label="Job Descriptions" title="Job Descriptions"><i class="bi bi-file-earmark-person" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/budget" aria-label="Budget" title="Budget"><i class="bi bi-piggy-bank" aria-hidden="true"></i></a>
+      <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/comms" aria-label="Online Communications dashboard" title="Online Communications"><i class="bi bi-envelope-paper" aria-hidden="true"></i></a>
       <a class="nav-rail__item inline-flex items-center justify-center text-muted" href="/wiki" aria-label="Things To Know" title="Things To Know"><i class="bi bi-journal-bookmark" aria-hidden="true"></i></a>
     </aside>
     ${layout}
     ${renderTasksScript()}
     ${renderTasksChatScript()}
+    ${renderPromptToolsScript()}
   </body>
 </html>`;
 }

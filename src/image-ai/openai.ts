@@ -10,6 +10,9 @@ export const IMAGE_BACKGROUNDS = ["auto", "opaque", "transparent"] as const;
 // made for print, so every size this app picks itself is the largest one of
 // its shape that fits under this.
 export const IMAGE_MAX_PIXELS = 8_294_400;
+// The fewest pixels it makes, and its longest edge.
+export const IMAGE_MIN_PIXELS = 655_360;
+export const IMAGE_MAX_EDGE = 3840;
 // The largest square: 2880 x 2880 is exactly IMAGE_MAX_PIXELS.
 export const IMAGE_DEFAULT_SIZE = "2880x2880";
 // Recordings the transcription model accepts, by file extension.
@@ -70,10 +73,10 @@ export function isValidImageSize(size: string): boolean {
   const width = Number(match[1]);
   const height = Number(match[2]);
   if (width % 16 !== 0 || height % 16 !== 0) return false;
-  if (Math.max(width, height) > 3840) return false;
+  if (Math.max(width, height) > IMAGE_MAX_EDGE) return false;
   if (Math.max(width, height) > Math.min(width, height) * 3) return false;
   const pixels = width * height;
-  return pixels >= 655_360 && pixels <= IMAGE_MAX_PIXELS;
+  return pixels >= IMAGE_MIN_PIXELS && pixels <= IMAGE_MAX_PIXELS;
 }
 
 function pick<T extends string>(value: unknown, allowed: readonly T[], fallback: T, label: string): T {
@@ -198,6 +201,7 @@ export async function editImage(
   form.append("output_format", options.format);
   if (options.size !== "auto") form.append("size", options.size);
   if (options.quality !== "auto") form.append("quality", options.quality);
+  if (options.background !== "auto") form.append("background", options.background);
   const extension = image.mimeType === "image/png" ? "png" : "jpg";
   form.append("image", new Blob([new Uint8Array(image.bytes)], { type: image.mimeType }), `photo.${extension}`);
 

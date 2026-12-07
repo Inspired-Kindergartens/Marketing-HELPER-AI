@@ -1,3 +1,4 @@
+import { fetchNzdRate } from "../budget/exchange-rate.js";
 import { prisma as db } from "../db.js";
 
 // Budget storage. A financial year runs 1 July - 30 June and is keyed by the
@@ -19,6 +20,11 @@ export type BudgetFutureStatus = (typeof BUDGET_FUTURE_STATUSES)[number];
 // The type of financial year, chosen by the user ("" = not set).
 export const BUDGET_OUTLOOKS = ["", "bullish", "bearish"] as const;
 export type BudgetOutlook = (typeof BUDGET_OUTLOOKS)[number];
+
+// The currencies a purchase can be typed in, in the order the drop-down
+// shows them. NZD is the default; everything is calculated in NZD.
+export const BUDGET_CURRENCIES = ["NZD", "USD", "AUD"] as const;
+export type BudgetCurrency = (typeof BUDGET_CURRENCIES)[number];
 
 export const BUDGET_DEFAULT_THRESHOLD_PERCENT = 2;
 export const META_EXPENSE_SUPPLIER = "Meta";
@@ -48,6 +54,10 @@ export const resolveBudgetSubscriptionStatus = (value: unknown) => pick(BUDGET_S
 export const resolveBudgetExpenseSource = (value: unknown) => pick(BUDGET_EXPENSE_SOURCES, value, "manual");
 export const resolveBudgetFutureStatus = (value: unknown) => pick(BUDGET_FUTURE_STATUSES, value, "planned");
 export const resolveBudgetOutlook = (value: unknown) => pick(BUDGET_OUTLOOKS, value, "");
+export function resolveBudgetCurrency(value: unknown): BudgetCurrency {
+  const text = String(value ?? "").trim().toUpperCase();
+  return (BUDGET_CURRENCIES as readonly string[]).includes(text) ? (text as BudgetCurrency) : "NZD";
+}
 
 // "$1,234.50", "1234.5" and 1234.5 all read as 1234.5. Blank or unreadable is null.
 export function parseBudgetMoney(value: unknown): number | null {
@@ -139,7 +149,12 @@ export type BudgetExpenseView = {
   budgetYearId: number;
   supplier: string;
   group: string;
+  // Always NZD: the figure every calculation uses.
   amount: number;
+  // The currency it was typed in (absent = NZD) and, for USD or AUD, the
+  // amount as typed.
+  currency?: BudgetCurrency;
+  originalAmount?: number | null;
   note: string;
   spentOn: string | null;
   source: BudgetExpenseSource;
@@ -220,6 +235,8 @@ function expenseView(record: {
   supplier: string;
   group: string;
   amount: DecimalLike;
+  currency: string;
+  originalAmount: DecimalLike | null;
   note: string;
   spentOn: Date | null;
   source: string;
@@ -232,6 +249,8 @@ function expenseView(record: {
     supplier: record.supplier,
     group: record.group,
     amount: toNumber(record.amount),
+    currency: resolveBudgetCurrency(record.currency),
+    originalAmount: record.originalAmount ? toNumber(record.originalAmount) : null,
     note: record.note,
     spentOn: toDateText(record.spentOn),
     source: resolveBudgetExpenseSource(record.source),
@@ -476,10 +495,23 @@ export async function readAllBudgetExpenses(): Promise<BudgetExpenseView[]> {
 export type BudgetExpenseInput = {
   supplier?: unknown;
   group?: unknown;
+  // The amount as typed, in `currency` (NZD when not given).
   amount?: unknown;
+  currency?: unknown;
   note?: unknown;
   spentOn?: unknown;
 };
+
+// How many NZD one unit of a currency was worth on a date (null = latest).
+export type NzdRateLookup = (currency: BudgetCurrency, date: string | null) => Promise<number>;
+
+// The stored money fields for an amount typed in a currency: `amount` is
+// always NZD, converted at the rate for the date spent.
+export async function budgetMoneyFields(typed: number, currency: BudgetCurrency, spentOn: Date | null, rateFor: NzdRateLookup) {
+  if (currency === "NZD") return { amount: typed, currency, originalAmount: null, exchangeRate: null };
+  const rate = await rateFor(currency, toDateText(spentOn));
+  return { amount: Math.round(typed * rate * 100) / 100, currency, originalAmount: typed, exchangeRate: rate };
+}
 
 function expenseData(input: BudgetExpenseInput) {
   const data: { supplier?: string; group?: string; amount?: number; note?: string; spentOn?: Date | null } = {};
@@ -501,25 +533,37 @@ async function expenseYearId(spentOn: Date | null | undefined, fallbackStartYear
   return (await ensureBudgetYear(startYear)).id;
 }
 
-export async function createBudgetExpense(startYear: number, input: BudgetExpenseInput): Promise<BudgetExpenseView | null> {
+// A USD or AUD amount is converted to NZD here (rateFor throws BudgetRateError
+// when the rate can't be fetched, and nothing is saved).
+export async function createBudgetExpense(startYear: number, input: BudgetExpenseInput, rateFor: NzdRateLookup = fetchNzdRate): Promise<BudgetExpenseView | null> {
   const data = expenseData(input);
   if (!data.supplier || data.amount === undefined) return null;
+  const money = await budgetMoneyFields(data.amount, resolveBudgetCurrency(input.currency), data.spentOn ?? null, rateFor);
   const budgetYearId = await expenseYearId(data.spentOn, startYear);
   const record = await db.budgetExpense.create({
-    data: { budgetYearId, supplier: data.supplier, group: data.group || data.supplier, amount: data.amount, note: data.note ?? "", spentOn: data.spentOn ?? null, source: "manual" },
+    data: { budgetYearId, supplier: data.supplier, group: data.group || data.supplier, ...money, note: data.note ?? "", spentOn: data.spentOn ?? null, source: "manual" },
   });
   return expenseView(record);
 }
 
 // Meta rows come from the Meta results and are read-only here. A new date
-// spent moves the purchase to that date's financial year.
-export async function updateBudgetExpense(id: number, input: BudgetExpenseInput): Promise<boolean> {
+// spent moves the purchase to that date's financial year. The NZD amount is
+// only worked out again when the typed amount, the currency or (for USD and
+// AUD) the date changes, so editing a note never moves a converted figure.
+export async function updateBudgetExpense(id: number, input: BudgetExpenseInput, rateFor: NzdRateLookup = fetchNzdRate): Promise<boolean> {
   const existing = await db.budgetExpense.findUnique({ where: { id }, include: { budgetYear: { select: { startYear: true } } } });
   if (!existing || existing.source === "meta") return false;
-  const data = expenseData(input);
+  const { amount: typedInput, ...data } = expenseData(input);
   if (data.supplier === "") delete data.supplier;
+  const existingCurrency = resolveBudgetCurrency(existing.currency);
+  const existingTyped = toNumber(existing.originalAmount ?? existing.amount);
+  const typed = typedInput ?? existingTyped;
+  const currency = input.currency !== undefined ? resolveBudgetCurrency(input.currency) : existingCurrency;
+  const spentOn = data.spentOn !== undefined ? data.spentOn : existing.spentOn;
+  const changed = typed !== existingTyped || currency !== existingCurrency || (currency !== "NZD" && toDateText(spentOn) !== toDateText(existing.spentOn));
+  const money = changed ? await budgetMoneyFields(typed, currency, spentOn, rateFor) : {};
   const budgetYearId = data.spentOn ? await expenseYearId(data.spentOn, existing.budgetYear.startYear) : undefined;
-  const result = await db.budgetExpense.updateMany({ where: { id, source: { not: "meta" } }, data: { ...data, ...(budgetYearId ? { budgetYearId } : {}) } });
+  const result = await db.budgetExpense.updateMany({ where: { id, source: { not: "meta" } }, data: { ...data, ...money, ...(budgetYearId ? { budgetYearId } : {}) } });
   return result.count > 0;
 }
 

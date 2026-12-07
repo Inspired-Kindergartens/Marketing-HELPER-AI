@@ -33,6 +33,7 @@ import {
 import type { OnePagerCentre, OnePagerImageRecord, OnePagerRecord, OnePagerStore } from "../src/storage/one-pager-store.js";
 import { renderLandingPage } from "../src/ui/landing-page.js";
 import { renderOnePagerAppShell, renderOnePagerFragments, type OnePagerPageData } from "../src/ui/one-pager-app-shell.js";
+import { renderImageGeneratorAppShell } from "../src/ui/image-generator-app-shell.js";
 import { ONE_PAGER_PRINT_DPI, describeOnePagerFit, onePagerPhotoDpi, renderOnePagerPdf } from "../src/ui/one-pager-pdf.js";
 import { ONE_PAGER_REFERENCES } from "../scripts/one-pager-reference.js";
 import {
@@ -433,6 +434,47 @@ test("team photo: removing the team photo raises its task as In progress, unless
     rmSync(rootDir, { recursive: true, force: true });
   }
   assert.match(source("../src/server.ts"), /photoRemoved: \(centreKey\) => raiseMissingTeamPhotoTask\(staffPhotoStore, centreKey\)/);
+});
+
+test("team photo: putting a team photo in completes its open task, so Staff photo needed goes", async () => {
+  const rootDir = mkdtempSync(join(tmpdir(), "one-pager-test-"));
+  const open = new Map([[108, 7], [109, 8]]);
+  const app = Fastify();
+  await app.register(multipart);
+  registerOnePagerRoutes(app, {
+    store: memoryStore().store,
+    rootDir,
+    staffPhoto: {
+      check: async () => undefined,
+      openTasks: async () => new Map(open),
+      photoAdded: async (centreKey) => {
+        if (centreKey === 109) throw new Error("no tasks storage");
+        open.delete(centreKey);
+      },
+    },
+  });
+  const size = async (url: string) => (await app.inject({ method: "GET", url })).rawPayload.length;
+  try {
+    // Another photo leaves the task open.
+    await app.inject({ method: "POST", url: "/api/one-pager/108/images/photo1", ...upload(png()) });
+    assert.deepEqual([...open.keys()], [108, 109]);
+
+    const added = await app.inject({ method: "POST", url: "/api/one-pager/108/images/team", ...upload(png()) });
+    assert.equal(added.statusCode, 200);
+    assert.deepEqual([...open.keys()], [109]);
+    // The list, the card and the preview drop their badges; the other kindergarten keeps its own.
+    assert.doesNotMatch(added.json().fragments.list, /Avenues Kindergarten<span class="badge/);
+    assert.match(added.json().fragments.list, /Brookfield Kindergarten<span class="badge badge--warning" data-one-pager-photo-due>/);
+    assert.doesNotMatch(added.json().fragments.photos, /Team photo due/);
+    assert.equal(await size("/api/one-pager/108/pdf?inline=1&badges=1"), await size("/api/one-pager/108/pdf?inline=1"));
+
+    // A failure never stops the upload.
+    assert.equal((await app.inject({ method: "POST", url: "/api/one-pager/109/images/team", ...upload(png()) })).statusCode, 200);
+  } finally {
+    await app.close();
+    rmSync(rootDir, { recursive: true, force: true });
+  }
+  assert.match(source("../src/server.ts"), /photoAdded: completeStaffPhotoTask/);
 });
 
 test("team photo: the list marks a kindergarten whose photo is due, and its Team photo card opens the task", () => {
@@ -1454,6 +1496,26 @@ test("caption: the photo caption saves itself as it is typed, with no Save butto
   assert.match(html, /if \(caption && typed !== null && result\.fragments\.photos !== undefined\) \{\s*caption\.value = typed;\s*saveCaptionIfChanged\(\);/);
 });
 
+test("Text and Shared Text: no Save button, each box saves itself as it is typed", () => {
+  const html = renderOnePagerAppShell(pageData(true));
+  for (const kind of ["text", "shared"]) {
+    const start = html.indexOf(`data-one-pager-form="${kind}">`);
+    assert.ok(start > 0, `${kind} form is on the page`);
+    assert.doesNotMatch(html.slice(start, html.indexOf("</form>", start)), /type="submit"|>Save</);
+  }
+  assert.doesNotMatch(source("../src/ui/app.css"), /one-pager-form__save/);
+  // Saved a moment after the typing stops, and at once when the box is left.
+  assert.match(html, /saveTimers\[kind\] = setTimeout\(function\(\) \{ saveForm\(kind\); \}, 800\);/);
+  assert.match(html, /document\.addEventListener\("change", function\(event\) \{\s*var form = event\.target instanceof Element \? event\.target\.closest\(AUTOSAVED\) : null;[\s\S]{0,400}saveForm\(kind\);/);
+  // Only the changed boxes are sent, and shared text is never sent empty.
+  assert.match(html, /return field\.name && fieldChanged\(field\) && \(kind !== "shared" \|\| field\.value\.trim\(\) !== ""\);/);
+  assert.match(html, /if \(kind === "shared" && event\.target\.value\.trim\(\) === ""\) event\.target\.value = event\.target\.defaultValue;/);
+  // The panel is not redrawn under the typing: only the list is.
+  assert.match(html, /if \(kind === "text" && result\.fragments\) \{\s*\/\/[^\n]*\n\s*swap\(\{ fragments: \{ list: result\.fragments\.list \} \}\);/);
+  // What the buttons put in the boxes is saved too.
+  assert.equal(html.match(/saveForm\("text"\);/g)?.length, 3);
+});
+
 test("Crop: the whole photo with a crop box, fixed to the PDF's shape while the tick box is on, for all four photos", () => {
   const html = renderOnePagerAppShell(pageData(true));
   assert.match(html, /<dialog class="wiki-modal one-pager-crop text-body" data-one-pager-crop aria-label="Crop the photo">/);
@@ -1575,8 +1637,12 @@ test("every page's nav rail links to Info Sheets", () => {
 test("every page's nav rail runs in the landing page's order: big buttons, then small buttons", () => {
   const landing = renderLandingPage();
   const landingOrder = [...landing.matchAll(/class="landing-(?:button|tile) [^"]*" href="(\/[^"]*)"/g)].map((match) => match[1]);
-  assert.deepEqual(landingOrder.slice(0, 6), ["/app", "/tasks", "/one-pager", "/comms", "/jd", "/budget"]);
-  const rails: Record<string, string> = { "one-pager-app-shell": renderOnePagerAppShell(pageData(false)) };
+  // Image Generator took Communications' big button on 2026-11-25; Communications is the first small one.
+  assert.deepEqual(landingOrder.slice(0, 7), ["/app", "/tasks", "/one-pager", "/image-generator", "/jd", "/budget", "/comms"]);
+  const rails: Record<string, string> = {
+    "one-pager-app-shell": renderOnePagerAppShell(pageData(false)),
+    "image-generator-app-shell": renderImageGeneratorAppShell({ images: [], isConfigured: true }),
+  };
   for (const file of ["app-shell", "budget-app-shell", "comms-app-shell", "general-chat-page", "jd-app-shell", "sector-app-shell", "snippets-app-shell", "subscriptions-app-shell", "tasks-app-shell", "wiki-app-shell"]) {
     rails[file] = source(`../src/ui/${file}.ts`);
   }
