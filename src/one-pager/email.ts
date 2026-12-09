@@ -94,7 +94,7 @@ const STAFF_PHOTO_EMAIL_NOTE = /^(Email sent for staff photo update|Info sheet e
 export const TEAM_PHOTO_NEEDED_BADGE = "Staff photo needed";
 export const TEAM_PHOTO_EMAIL_SENT_BADGE = "Email sent";
 
-// The badges shown over the team photo in the preview: a new photo is needed
+// The badges the page shows above the preview (never in the PDF): a new photo is needed
 // (the team photo task is open), and the kindergarten has been emailed for
 // one since the photo in the slot was put there.
 export function teamPhotoBadges(input: { photoDue: boolean; teamPhotoAt: Date | null; notes: ReadonlyArray<{ text: string; at: string }> }): string[] {

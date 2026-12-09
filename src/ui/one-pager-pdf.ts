@@ -10,7 +10,7 @@
 import PdfPrinter from "pdfmake";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { createCanvas, loadImage } from "@napi-rs/canvas";
+import { loadImage } from "@napi-rs/canvas";
 
 import type { OnePagerContent, OnePagerSlot } from "../one-pager/template.js";
 import { ensureFontsConfigured, getLogoDataUri } from "./jd/jd-pdf.js";
@@ -115,42 +115,7 @@ function dataUri(image: { bytes: Buffer; mimeType: string }): string {
 
 // ---- The two columns --------------------------------------------------------
 
-// The preview's badges ("Staff photo needed", "Email sent"), one under the
-// other from (x, y) measured from where the column has got to. They are
-// placed apart from the column's flow, so they take no room in it.
-// They look like the app's own controls (its Default look): a black box with
-// a green border and green text.
-const BADGE = { fontSize: 15, height: 23, pitch: 28, padding: 8, radius: 3, fill: "#040404", green: "#7fbe6f" };
-
-// How wide a badge's words are, in points, in the bold text font.
-function badgeTextWidth(text: string): number {
-  const context = createCanvas(1, 1).getContext("2d");
-  context.font = `bold ${BADGE.fontSize}px Calibri`;
-  return context.measureText(text).width;
-}
-
-function badgeStack(badges: string[], x: number, y: number): PdfContent[] {
-  // Each badge is a drawn box with its words placed on it. Both are drawn
-  // after the photo, so they are on top of it (a table's fill would be drawn
-  // under it).
-  return badges.flatMap((text, index) => badgeBox({
-    text: `  ${text}  `,
-    fontSize: BADGE.fontSize,
-    bold: true,
-    color: BADGE.green,
-  }, x, y + index * BADGE.pitch));
-}
-
-function badgeBox(label: PdfContent & { text: string }, x: number, y: number): PdfContent[] {
-  const words = label.text.trim();
-  const box = { type: "rect", x: 0.5, y: 0.5, w: Math.ceil(badgeTextWidth(words)) + 2 * BADGE.padding, h: BADGE.height, r: BADGE.radius, color: BADGE.fill, lineColor: BADGE.green, lineWidth: 1 };
-  return [
-    { canvas: [box], relativePosition: { x, y } },
-    { ...label, text: words, relativePosition: { x: x + 0.5 + BADGE.padding, y: y + (BADGE.height - BADGE.fontSize) / 2 } },
-  ];
-}
-
-function leftColumn(content: OnePagerContent, level: LeftLevel, team: string | "placeholder" | null, teamRatio = TEAM_RATIO, badges: string[] = []): PdfContent[] {
+function leftColumn(content: OnePagerContent, level: LeftLevel, team: string | "placeholder" | null, teamRatio = TEAM_RATIO): PdfContent[] {
   const stack: PdfContent[] = [{ text: "About us", font: HEADING_FONT, fontSize: 16, bold: true, color: TEAL, margin: [0, 0, 0, content.about.length ? 5.5 : 8] }];
   // A blank line between paragraphs; a little less before the team photo.
   const gap = level.fontSize * LEFT_LEADING;
@@ -169,25 +134,10 @@ function leftColumn(content: OnePagerContent, level: LeftLevel, team: string | "
     const width = Math.min(LEFT.width, level.photoHeight * teamRatio);
     const height = width / teamRatio;
     const margin = [(LEFT.width - width) / 2, 0, 0, 5];
-    if (team === "placeholder" || badges.length === 0) {
-      stack.push({ image: team === "placeholder" ? PLACEHOLDER_IMAGE : team, width, height, margin });
-    } else {
-      // With badges the photo is placed apart from the column's flow, the
-      // badges are drawn after it (so they sit on top of it, in its top left
-      // corner), and then its room is taken. pdfmake leaves a drawn box out
-      // when less than its height is left in the column, which is the case
-      // under the photo of a full sheet (Tai o Fenua's): drawn before the
-      // room is taken, the box always has the photo's height to go in.
-      stack.push({ image: team, width, height, relativePosition: { x: margin[0], y: 0 } });
-      stack.push(...badgeStack(badges, margin[0] + 6, 6));
-      stack.push({ stack: [], margin: [0, height, 0, margin[3]] });
-    }
+    stack.push({ image: team === "placeholder" ? PLACEHOLDER_IMAGE : team, width, height, margin });
     if (content.teamCaption) {
       stack.push({ text: content.teamCaption, fontSize: 7.6, alignment: "center", lineHeight: CAPTION_LEADING });
     }
-  } else {
-    // No team photo yet: the badges go where it would start.
-    stack.push(...badgeStack(badges, 0, 0));
   }
   return stack;
 }
@@ -324,9 +274,10 @@ async function background(content: OnePagerContent, images: OnePagerImages): Pro
   return layer;
 }
 
-// `teamBadges` are drawn over the team photo. They are for the preview on the
-// page only: the PDF that is downloaded is made without them.
-export async function renderOnePagerPdf(content: OnePagerContent, images: OnePagerImages = {}, options: { teamBadges?: string[] } = {}): Promise<OnePagerPdf> {
+// The PDF never carries the page's badges ("Staff photo needed", "Email
+// sent"): the preview and a download are the same sheet, so whatever is
+// printed is clean. The page shows the badges itself, above the preview.
+export async function renderOnePagerPdf(content: OnePagerContent, images: OnePagerImages = {}): Promise<OnePagerPdf> {
   ensureFontsConfigured();
 
   const team = images.team ? dataUri(images.team) : null;
@@ -352,7 +303,7 @@ export async function renderOnePagerPdf(content: OnePagerContent, images: OnePag
     content: [
       {
         columns: [
-          { width: LEFT.width, stack: leftColumn(content, left.level, team, teamRatio, options.teamBadges ?? []) },
+          { width: LEFT.width, stack: leftColumn(content, left.level, team, teamRatio) },
           { width: RIGHT.width, stack: rightColumn(content, right.level) },
         ],
         columnGap: RIGHT.x - LEFT.x - LEFT.width,

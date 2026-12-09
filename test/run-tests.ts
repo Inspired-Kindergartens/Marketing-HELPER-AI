@@ -15,6 +15,7 @@ import "./formstack-centre-match.test.js";
 import "./jd-app-shell.test.js";
 import "./jd-store.test.js";
 import "./landing-intelligence.test.js";
+import "./landing-news-cache.test.js";
 import "./landing-page.test.js";
 import "./help-kb.test.js";
 import "./image-ai.test.js";

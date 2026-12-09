@@ -27,9 +27,10 @@
 //   POST /api/one-pager/:centreKey/images/:slot/revert put back the photo it replaced
 //   POST /api/one-pager/:centreKey/images/:slot/delete remove it
 //   GET  /api/one-pager/images/:id/file                the photo
-//   GET  /api/one-pager/:centreKey/pdf[?inline=1]      the PDF as it stands now; with &badges=1 (the
-//                                                      preview) "Staff photo needed" and "Email sent"
-//                                                      are drawn over the team photo when they apply
+//   GET  /api/one-pager/:centreKey/pdf[?inline=1]      the PDF as it stands now, never with badges in it;
+//                                                      with &badges=1 (the preview) the X-One-Pager-Badges
+//                                                      header lists "Staff photo needed" and "Email sent"
+//                                                      when they apply, for the page to show above it
 //
 // A change answers with the panel bodies it touched (fragments), which the
 // page swaps in place.
@@ -224,13 +225,13 @@ export function registerOnePagerRoutes(app: FastifyInstance, options: OnePagerRo
     return images;
   }
 
-  async function buildPdf(centre: OnePagerCentre, onePager: OnePagerRecord, teamBadges: string[] = []): Promise<OnePagerPdf> {
+  async function buildPdf(centre: OnePagerCentre, onePager: OnePagerRecord): Promise<OnePagerPdf> {
     const template = await store.getTemplate();
     const content = resolveOnePagerContent(centre.name, fieldsOf(onePager), template, resolveOnePagerServiceModel(onePager.serviceModel));
-    return renderOnePagerPdf(content, await readImages(onePager), { teamBadges });
+    return renderOnePagerPdf(content, await readImages(onePager));
   }
 
-  // The preview's badges over the team photo: a photo is needed (the task is
+  // The badges the page shows above its preview: a photo is needed (the task is
   // open, or the sheet has no team photo), and the
   // kindergarten has been emailed for one. Fails soft: no badges.
   async function previewBadges(centre: OnePagerCentre, onePager: OnePagerRecord): Promise<string[]> {
@@ -694,8 +695,10 @@ export function registerOnePagerRoutes(app: FastifyInstance, options: OnePagerRo
     const centre = await findCentre(request.params.centreKey);
     if (!centre) return reply.code(404).send(notFound);
     const onePager = await open(centre);
-    // Only the page's preview asks for the badges; a download never has them.
-    const pdf = await buildPdf(centre, onePager, request.query?.badges ? await previewBadges(centre, onePager) : []);
+    // The badges are never in the PDF, so nothing printed has them. The page's
+    // preview asks for them in a header and shows them itself.
+    const pdf = await buildPdf(centre, onePager);
+    if (request.query?.badges) reply.header("X-One-Pager-Badges", encodeURIComponent(JSON.stringify(await previewBadges(centre, onePager))));
     return reply
       .type("application/pdf")
       .header("Cache-Control", "no-store")

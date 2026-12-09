@@ -20,6 +20,9 @@ import {
   parseStuffListing,
   parseSunLiveListing,
   stripPublisherSuffix,
+  FEED_ITEM_LIMIT,
+  mergeFeedItems,
+  type LandingIntelligenceItem,
 } from "../src/landing-intelligence.js";
 
 const NOW = new Date("2026-07-31T00:00:00.000Z").getTime();
@@ -620,4 +623,79 @@ test("Google News headlines drop the trailing publisher name", () => {
   );
   assert.equal(stripPublisherSuffix("Teachers strike - what parents need to know", "RNZ"), "Teachers strike - what parents need to know");
   assert.equal(stripPublisherSuffix(` - ${source}`, source), ` - ${source}`);
+});
+
+function feedNews(title: string, daysOld: number, extra: Partial<LandingIntelligenceItem> = {}): LandingIntelligenceItem {
+  return {
+    id: `news-${title}`,
+    kind: "news",
+    title,
+    brief: "Kindergarten story from New Zealand.",
+    href: `https://www.rnz.co.nz/news/national/${encodeURIComponent(title)}`,
+    source: "RNZ",
+    publishedAt: new Date(NOW - daysOld * 24 * 60 * 60 * 1000).toISOString(),
+    urgent: false,
+    ...extra,
+  };
+}
+
+const feedWeather: LandingIntelligenceItem = {
+  id: "weather-forecast-Bay of Plenty",
+  kind: "weather",
+  title: "Bay of Plenty: weather check",
+  brief: "settled conditions",
+  href: "https://www.metservice.com/",
+  source: "Open-Meteo forecast",
+  publishedAt: new Date(NOW).toISOString(),
+  urgent: false,
+};
+
+test("Feed: a refresh that finds no news keeps the stories found before", () => {
+  const kept = [feedNews("Kindergarten opens in Tauranga", 2, { score: 150 }), feedNews("ECE funding changes", 5, { score: 60 })];
+  const merged = mergeFeedItems([feedWeather], [...kept, { ...feedWeather, id: "old-weather", brief: "old" }], NOW);
+
+  assert.deepEqual(
+    merged.map((item) => item.title),
+    ["Bay of Plenty: weather check", "Kindergarten opens in Tauranga", "ECE funding changes"],
+  );
+  assert.equal(merged[0].brief, "settled conditions");
+});
+
+test("Feed: kept stories age out, 14 days for news and 30 for a mention of us", () => {
+  const merged = mergeFeedItems(
+    [],
+    [
+      feedNews("Kindergarten story day 13", 13),
+      feedNews("Kindergarten story day 15", 15),
+      feedNews("Inspired Kindergartens day 29", 29, { urgent: true }),
+      feedNews("Inspired Kindergartens day 31", 31, { urgent: true }),
+    ],
+    NOW,
+  );
+
+  assert.deepEqual(merged.map((item) => item.title), ["Inspired Kindergartens day 29", "Kindergarten story day 13"]);
+});
+
+test("Feed: the most relevant stories win the places, whether found now or kept", () => {
+  const kept = Array.from({ length: 12 }, (_, index) => feedNews(`Kept kindergarten story ${index}`, 3, { score: 50 + index }));
+  const found = [feedNews("New Tauranga kindergarten story", 0, { score: 170 }), feedNews("New weak kindergarten story", 0, { score: 10 })];
+  const merged = mergeFeedItems(found, kept, NOW);
+
+  assert.equal(merged.length, FEED_ITEM_LIMIT);
+  assert.equal(merged[0].title, "New Tauranga kindergarten story");
+  assert.ok(!merged.some((item) => item.title === "New weak kindergarten story"));
+  assert.ok(!merged.some((item) => item.title === "Kept kindergarten story 0"));
+  assert.ok(merged.some((item) => item.title === "Kept kindergarten story 11"));
+});
+
+test("Feed: a story found again replaces its kept copy, and a mention of us stays urgent", () => {
+  const merged = mergeFeedItems(
+    [feedNews("Kindergarten opens in Tauranga", 1, { brief: "new copy", urgent: true }), feedNews("Kindergarten opens in Tauranga", 1, { brief: "newest copy" })],
+    [feedNews("Kindergarten opens in Tauranga", 1, { brief: "old copy" })],
+    NOW,
+  );
+
+  assert.equal(merged.length, 1);
+  assert.equal(merged[0].brief, "newest copy");
+  assert.equal(merged[0].urgent, true);
 });

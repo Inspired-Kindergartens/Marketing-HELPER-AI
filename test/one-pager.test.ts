@@ -453,7 +453,7 @@ test("team photo: putting a team photo in completes its open task, so Staff phot
       },
     },
   });
-  const size = async (url: string) => (await app.inject({ method: "GET", url })).rawPayload.length;
+  const badges = async (url: string) => String((await app.inject({ method: "GET", url })).headers["x-one-pager-badges"] ?? "");
   try {
     // Another photo leaves the task open.
     await app.inject({ method: "POST", url: "/api/one-pager/108/images/photo1", ...upload(png()) });
@@ -466,7 +466,7 @@ test("team photo: putting a team photo in completes its open task, so Staff phot
     assert.doesNotMatch(added.json().fragments.list, /Avenues Kindergarten<span class="badge/);
     assert.match(added.json().fragments.list, /Brookfield Kindergarten<span class="badge badge--warning" data-one-pager-photo-due>/);
     assert.doesNotMatch(added.json().fragments.photos, /Team photo due/);
-    assert.equal(await size("/api/one-pager/108/pdf?inline=1&badges=1"), await size("/api/one-pager/108/pdf?inline=1"));
+    assert.equal(await badges("/api/one-pager/108/pdf?inline=1&badges=1"), encodeURIComponent("[]"));
 
     // A failure never stops the upload.
     assert.equal((await app.inject({ method: "POST", url: "/api/one-pager/109/images/team", ...upload(png()) })).statusCode, 200);
@@ -517,22 +517,24 @@ test("team photo: a sheet with no team photo (removed, or its file gone) gets th
   assert.doesNotMatch(renderOnePagerAppShell({ ...data, photoMissing: { 108: true } }), /data-one-pager-photo-due/);
 
   const { app, rows, rootDir, close } = await buildApp();
-  const size = async (url: string) => (await app.inject({ method: "GET", url })).rawPayload.length;
+  const badges = async (url: string) => String((await app.inject({ method: "GET", url })).headers["x-one-pager-badges"] ?? "");
+  const needed = encodeURIComponent(JSON.stringify(["Staff photo needed"]));
   try {
-    // No team photo yet: due in the list, Staff photo needed in the preview only.
+    // No team photo yet: due in the list, Staff photo needed above the preview only.
     assert.match((await app.inject({ method: "GET", url: "/one-pager?centre=108" })).body, /Avenues Kindergarten<span class="badge badge--warning" data-one-pager-photo-due>/);
-    assert.ok((await size("/api/one-pager/108/pdf?inline=1&badges=1")) > (await size("/api/one-pager/108/pdf")));
+    assert.equal(await badges("/api/one-pager/108/pdf?inline=1&badges=1"), needed);
+    assert.equal(await badges("/api/one-pager/108/pdf"), "");
 
     // A team photo put in: no badge.
     const added = await app.inject({ method: "POST", url: "/api/one-pager/108/images/team", ...upload(png()) });
     assert.doesNotMatch(added.json().fragments.list, /data-one-pager-photo-due/);
-    assert.equal(await size("/api/one-pager/108/pdf?inline=1&badges=1"), await size("/api/one-pager/108/pdf?inline=1"));
+    assert.equal(await badges("/api/one-pager/108/pdf?inline=1&badges=1"), encodeURIComponent("[]"));
 
     // Its file gone: missing again.
     const stored = rows[0].images.find((image) => image.slot === "team")!;
     rmSync(join(rootDir, stored.storagePath));
     assert.match((await app.inject({ method: "GET", url: "/one-pager?centre=108" })).body, /data-one-pager-photo-due/);
-    assert.ok((await size("/api/one-pager/108/pdf?inline=1&badges=1")) > (await size("/api/one-pager/108/pdf?inline=1")));
+    assert.equal(await badges("/api/one-pager/108/pdf?inline=1&badges=1"), needed);
 
     // Put in again, then removed: the badge comes back at once.
     await app.inject({ method: "POST", url: "/api/one-pager/108/images/team", ...upload(png()) });
@@ -599,7 +601,8 @@ test("in use: the list's tick box asks for a reason, keeps it as a note, and a k
     assert.doesNotMatch(unticked.json().fragments.photos, /Team photo due/);
     // The preview loses Staff photo needed.
     const after = await app.inject({ method: "GET", url: "/api/one-pager/108/pdf?inline=1&badges=1" });
-    assert.ok(after.rawPayload.length < before.rawPayload.length);
+    assert.equal(before.headers["x-one-pager-badges"], encodeURIComponent(JSON.stringify(["Staff photo needed"])));
+    assert.equal(after.headers["x-one-pager-badges"], encodeURIComponent("[]"));
 
     // Ticked again, the photo is asked for again.
     const ticked = await app.inject({ method: "POST", url: "/api/one-pager/108/in-use", payload: { inUse: true, reason: "They are back", selected: 108 } });
@@ -671,7 +674,7 @@ test("email: the two ready-made emails greet by first name and give three workin
   assert.equal(onePagerEmailNote(approve), `Info sheet email sent: ${approve.subject}\n\n${approve.body}`);
 });
 
-test("preview badges: staff photo needed, and email sent, over the team photo in the preview only", async () => {
+test("preview badges: staff photo needed, and email sent, above the preview and never in the PDF", async () => {
   const photo = buildOnePagerEmail("staff-photo", { centreName: "Avenues Kindergarten", greeting: "Paula" });
   // A Staff photo email is kept as one short line, whatever was written in it.
   assert.equal(onePagerEmailNote({ subject: "Photo please", body: "x" }, "staff-photo"), "Email sent for staff photo update");
@@ -688,23 +691,18 @@ test("preview badges: staff photo needed, and email sent, over the team photo in
   assert.deepEqual(teamPhotoBadges({ photoDue: false, teamPhotoAt: before, notes: [{ ...sent, text: onePagerEmailNote(photo) }] }), ["Email sent"]);
   assert.deepEqual(teamPhotoBadges({ photoDue: false, teamPhotoAt: before, notes: [{ ...sent, text: onePagerEmailNote(buildOnePagerEmail("approve", { centreName: "Avenues Kindergarten", greeting: "Paula" })) }, { ...sent, text: "Rang about the email sent for staff photo update" }] }), []);
 
-  // The badges take no room: the sheet is still one page, with or without a team photo.
-  const content = resolveOnePagerContent("Avenues Kindergarten", AVENUES_FIELDS, DEFAULT_ONE_PAGER_TEMPLATE);
-  const plain = await renderOnePagerPdf(content, { team: { bytes: png(), mimeType: "image/png" } });
-  const badged = await renderOnePagerPdf(content, { team: { bytes: png(), mimeType: "image/png" } }, { teamBadges: ["Staff photo needed", "Email sent"] });
-  assert.equal(pageCount(badged.buffer), 1);
-  assert.deepEqual(badged.fit, plain.fit);
-  assert.ok(badged.buffer.length > plain.buffer.length);
-  assert.equal(pageCount((await renderOnePagerPdf(content, {}, { teamBadges: ["Staff photo needed"] })).buffer), 1);
-  // The badges are drawn before the photo's room is taken: on a full sheet
-  // (Tai o Fenua's) pdfmake dropped a box drawn with no room left under the photo.
-  assert.match(source("../src/ui/one-pager-pdf.ts"), /relativePosition: \{ x: margin\[0\], y: 0 \} \}\);\s*stack\.push\(\.\.\.badgeStack\(badges, margin\[0\] \+ 6, 6\)\);\s*stack\.push\(\{ stack: \[\], margin: \[0, height, 0, margin\[3\]\] \}\);/);
+  // The PDF cannot draw a badge: whatever is printed, from the print button
+  // or from the preview itself, is the clean sheet.
+  assert.doesNotMatch(source("../src/ui/one-pager-pdf.ts"), /teamBadges|badgeStack|badgeBox/);
+  assert.doesNotMatch(source("../src/one-pager/routes.ts"), /renderOnePagerPdf\([^)]*[bB]adges/);
 
-  // Only the preview asks for them: the page's preview does, the download link does not.
+  // The page shows them above the preview, as its own badges, from a header.
   const page = renderOnePagerAppShell(pageData(true));
   assert.match(page, /fetch\(BASE \+ "\/pdf\?inline=1&badges=1"\)/);
+  assert.match(page, /<div class="one-pager-preview__badges" data-one-pager-badges hidden><\/div>\s*<iframe class="one-pager-preview__frame"/);
+  assert.match(page, /response\.headers\.get\("x-one-pager-badges"\)/);
+  assert.match(page, /badge\.className = "badge badge--warning"/);
   assert.match(page, /class="panel-action-button action-print" href="\/api\/one-pager\/108\/pdf" download/);
-  assert.match(source("../src/one-pager/routes.ts"), /request\.query\?\.badges \? await previewBadges\(centre, onePager\) : \[\]/);
 
   const rootDir = mkdtempSync(join(tmpdir(), "one-pager-test-"));
   const app = Fastify();
@@ -718,7 +716,10 @@ test("preview badges: staff photo needed, and email sent, over the team photo in
     const download = await app.inject({ method: "GET", url: "/api/one-pager/108/pdf" });
     const preview = await app.inject({ method: "GET", url: "/api/one-pager/108/pdf?inline=1&badges=1" });
     assert.equal(preview.statusCode, 200);
-    assert.ok(preview.rawPayload.length > download.rawPayload.length);
+    // The preview names its badges in a header; the PDF is the same sheet as the download.
+    assert.equal(preview.headers["x-one-pager-badges"], encodeURIComponent(JSON.stringify(["Staff photo needed", "Email sent"])));
+    assert.equal(download.headers["x-one-pager-badges"], undefined);
+    assert.equal(preview.rawPayload.length, download.rawPayload.length);
     assert.equal((await app.inject({ method: "GET", url: "/api/one-pager/109/pdf?inline=1&badges=1" })).rawPayload.length > 0, true);
   } finally {
     rmSync(rootDir, { recursive: true, force: true });

@@ -1005,7 +1005,16 @@ button:focus-visible {
   align-self: flex-start;
 }
 
-.one-pager-preview__fit[hidden] {
+/* The preview's badges ("Staff photo needed", "Email sent"): a row above the
+   PDF. Layout only; they are the standard badge. */
+.one-pager-preview__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.one-pager-preview__fit[hidden],
+.one-pager-preview__badges[hidden] {
   display: none;
 }
 

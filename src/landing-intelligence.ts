@@ -11,6 +11,7 @@ import {
   type AiConfig,
 } from "./ai/config.js";
 import { prisma } from "./db.js";
+import { createNewsRssCache, type NewsRssCacheState } from "./landing-news-cache.js";
 import { normalizeCentreContactName, readSeniorTeacherList } from "./storage/centre-contact-store.js";
 
 export type LandingIntelligenceItem = {
@@ -24,6 +25,8 @@ export type LandingIntelligenceItem = {
   urgent: boolean;
   // Publisher homepage from Google News' <source url>; href is a news.google.com redirect.
   sourceUrl?: string | null;
+  // Relevance when the story was found (assessNewsCandidate); ranks it against kept stories.
+  score?: number;
 };
 
 export type LandingAiModelRecommendation = {
@@ -410,6 +413,36 @@ async function fetchText(url: string) {
   } finally {
     clearTimeout(timeout);
   }
+}
+
+const NEWS_RSS_CACHE_PATH = join(process.cwd(), ".local", "landing-news-rss-cache.json");
+
+// Every Google News search goes through this: kept for hours, asked one at a time.
+const newsRssCache = createNewsRssCache({
+  fetcher: async (url) => {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+    try {
+      const response = await fetch(url, {
+        headers: { "User-Agent": "Marketing Helper AI local dashboard" },
+        signal: controller.signal,
+      });
+
+      return { status: response.status, text: response.ok ? await response.text() : "" };
+    } finally {
+      clearTimeout(timeout);
+    }
+  },
+  load: async () => JSON.parse(await readFile(NEWS_RSS_CACHE_PATH, "utf8")) as NewsRssCacheState,
+  save: async (state) => {
+    await mkdir(join(process.cwd(), ".local"), { recursive: true });
+    await writeFile(NEWS_RSS_CACHE_PATH, JSON.stringify(state), "utf8");
+  },
+});
+
+function fetchNewsRss(query: string) {
+  return newsRssCache.get(rssUrl(query));
 }
 
 // Google News appends " - <publisher>" to every headline; the publisher is shown separately.
@@ -912,6 +945,110 @@ function sanitizeFeed(feed: LandingIntelligenceFeed): LandingIntelligenceFeed {
   };
 }
 
+export const FEED_ITEM_LIMIT = 12;
+
+function feedItemKey(item: LandingIntelligenceItem) {
+  return `${item.kind}-${normalizeCentreContactName(item.title)}`;
+}
+
+function feedItemScore(item: LandingIntelligenceItem, now: number) {
+  if (typeof item.score === "number") return item.score;
+
+  return assessNewsCandidate(
+    {
+      title: item.title,
+      link: item.href,
+      source: item.source,
+      description: item.brief,
+      publishedAt: item.publishedAt,
+      sourceUrl: item.sourceUrl,
+    },
+    now,
+    BRAND_NEWS_MAX_AGE_MS,
+    [],
+    { requireEceRelevance: false },
+  ).score;
+}
+
+// A story found earlier stays in the running for as long as it would be accepted new:
+// 14 days, or 30 for a mention of us.
+function isRetainableNewsItem(item: LandingIntelligenceItem, now: number) {
+  if (item.kind !== "news" || !item.publishedAt || !isAllowedFeedItem(item, now)) return false;
+
+  const age = now - new Date(item.publishedAt).getTime();
+
+  return age <= (item.urgent ? BRAND_NEWS_MAX_AGE_MS : GENERAL_NEWS_MAX_AGE_MS);
+}
+
+// The user's rule (2026-12-08): "show the most relevant feed and retain those that are
+// relevant during a given time period". A refresh that finds less (a source down, Google
+// refusing) must not empty the feed: stories found before stay until they age out or more
+// relevant ones take their place. Weather is always the newest forecast only.
+export function mergeFeedItems(
+  found: readonly LandingIntelligenceItem[],
+  kept: readonly LandingIntelligenceItem[],
+  now: number = Date.now(),
+  limit: number = FEED_ITEM_LIMIT,
+): LandingIntelligenceItem[] {
+  const merged = new Map<string, LandingIntelligenceItem>();
+  const foundKeys = new Set<string>();
+
+  for (const item of kept) {
+    if (isRetainableNewsItem(item, now)) merged.set(feedItemKey(item), item);
+  }
+
+  for (const item of found) {
+    if (!isAllowedFeedItem(item, now)) continue;
+
+    const key = feedItemKey(item);
+    const earlier = foundKeys.has(key) ? merged.get(key) : undefined;
+
+    foundKeys.add(key);
+    merged.set(key, earlier ? { ...item, urgent: item.urgent || earlier.urgent } : item);
+  }
+
+  const kindRank = (item: LandingIntelligenceItem) => (item.kind === "news" ? 1 : 0);
+
+  return [...merged.values()]
+    .map((item) => ({ item, score: item.kind === "news" ? feedItemScore(item, now) : 0 }))
+    .sort(
+      (left, right) =>
+        Number(right.item.urgent) - Number(left.item.urgent) ||
+        kindRank(left.item) - kindRank(right.item) ||
+        right.score - left.score ||
+        (right.item.publishedAt ?? "").localeCompare(left.item.publishedAt ?? ""),
+    )
+    .slice(0, limit)
+    .map(({ item }) => item);
+}
+
+const FEED_LOG_PATH = join(process.cwd(), "logs", "landing-intelligence-feed.jsonl");
+const FEED_LOG_LINES_READ = 400;
+
+// News stories from the recent feed history, so a restart starts from everything found
+// lately and not only from the last refresh.
+async function readLoggedNewsItems(): Promise<LandingIntelligenceItem[]> {
+  const raw = await readFile(FEED_LOG_PATH, "utf8").catch(() => "");
+  const items: LandingIntelligenceItem[] = [];
+
+  for (const line of raw.split("\n").slice(-FEED_LOG_LINES_READ)) {
+    if (!line.trim()) continue;
+
+    try {
+      const feed = JSON.parse(line) as LandingIntelligenceFeed;
+
+      for (const item of Array.isArray(feed.items) ? feed.items : []) {
+        if (item && item.kind === "news" && typeof item.title === "string") items.push(item);
+      }
+    } catch {
+      // A half-written line is skipped.
+    }
+  }
+
+  // Newest first, so the latest copy of a story is the one kept.
+  return items.reverse();
+}
+
 async function readOwnedKindergartenReferences(): Promise<OwnedKindergartenReference[]> {
   const [contacts, centres] = await Promise.all([
     readSeniorTeacherList(),
@@ -978,7 +1115,7 @@ async function fetchNewsItems() {
     // The user's own search texts are wanted whether or not the headline names the sector.
     // ECE-term queries are NOT trusted the same way: Google matches them on page chrome, so
     // they let through cricket and election stories.
-    const xml = await fetchText(rssUrl(query)).catch(() => "");
+    const xml = await fetchNewsRss(query).catch(() => "");
     const tierItems = parseRss(xml)
       .map((item) => (isCustomQuery ? { ...item, eceConfirmed: true, fromSearchText: true } : item))
       .filter((item) => isQualityNewsCandidate(item, now, GENERAL_NEWS_MAX_AGE_MS, references))
@@ -1009,7 +1146,10 @@ async function fetchNewsItems() {
     }
   }
 
-  return verified.map(({ item }, index) => toNewsFeedItem(item, index, references, "news"));
+  return verified.map(({ item, assessment }, index) => ({
+    ...toNewsFeedItem(item, index, references, "news"),
+    score: assessment.score,
+  }));
 }
 
 async function fetchBrandMentionItems(): Promise<LandingIntelligenceItem[]> {
@@ -1024,7 +1164,7 @@ async function fetchBrandMentionItems(): Promise<LandingIntelligenceItem[]> {
     ...SECTOR_WATCH_QUERIES,
   ];
   const now = Date.now();
-  const results = await Promise.allSettled(queries.map(({ query }) => fetchText(rssUrl(query))));
+  const results = await Promise.allSettled(queries.map(({ query }) => fetchNewsRss(query)));
   const seen = new Set<string>();
   const items: LandingIntelligenceItem[] = [];
 
@@ -1046,7 +1186,9 @@ async function fetchBrandMentionItems(): Promise<LandingIntelligenceItem[]> {
       if (!(await hasVerifiablePublicContent(item))) continue;
 
       const feedItem = toNewsFeedItem(item, items.length, references, "news");
-      items.push({ ...feedItem, urgent: isBrandQuery });
+      const { score } = assessNewsCandidate(item, now, BRAND_NEWS_MAX_AGE_MS, references, { requireEceRelevance: false });
+
+      items.push({ ...feedItem, urgent: isBrandQuery, score });
     }
   }
 
@@ -1530,16 +1672,7 @@ export async function refreshLandingIntelligenceFeed(
         return result;
       }),
     ]);
-    const unique = new Map<string, LandingIntelligenceItem>();
-
-    for (const item of [...brandMentions, ...weather, ...news]) {
-      unique.set(`${item.title}-${item.href ?? ""}`, item);
-    }
-
-    const ranked = [...unique.values()]
-      .filter(isAllowedFeedItem)
-      .sort((left, right) => Number(right.urgent) - Number(left.urgent));
-    const items = ranked.slice(0, 12);
+    const items = mergeFeedItems([...news, ...weather, ...brandMentions], latestFeed.items, generatedAt.getTime());
 
     return {
       generatedAt: generatedAt.toISOString(),
@@ -1581,6 +1714,7 @@ export async function refreshLandingIntelligenceFeed(
     })
     .finally(() => {
       clearTimeout(deadlineTimer);
+      void newsRssCache.flush();
       // A forced refresh may have replaced us; only clear the slot if it is still ours.
       if (refreshInFlight === run) refreshInFlight = null;
     });
@@ -1596,13 +1730,15 @@ export async function startLandingIntelligenceFeedLoop(config: AiConfig, logger?
 
   intervalStarted = true;
 
-  const [snapshot, searchTexts] = await Promise.all([
+  const [snapshot, searchTexts, logged] = await Promise.all([
     loadFeedSnapshot(),
     readLandingIntelligenceSearchTexts(),
+    readLoggedNewsItems(),
   ]);
 
   latestFeed = {
     ...(snapshot ?? latestFeed),
+    items: mergeFeedItems(snapshot?.items ?? [], logged),
     aiModel: buildAiModelRecommendation(config.AI_CHAT_MODEL),
     searchTexts,
   };

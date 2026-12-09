@@ -361,9 +361,12 @@ function renderOnePagerScript(centreKey: number | null): string {
         }
 
         // The preview is the PDF itself. The server says in a header when a
-        // column is too long to fit on the page.
+        // column is too long to fit on the page, and in another which badges
+        // ("Staff photo needed", "Email sent") apply. The badges are shown
+        // above the preview, never in the PDF, so they are never printed.
         var frame = document.querySelector("[data-one-pager-preview]");
         var fitNote = document.querySelector("[data-one-pager-fit]");
+        var badgeRow = document.querySelector("[data-one-pager-badges]");
         var previewUrl = null;
         var previewRun = 0;
         function refreshPreview() {
@@ -372,8 +375,19 @@ function renderOnePagerScript(centreKey: number | null): string {
           fetch(BASE + "/pdf?inline=1&badges=1").then(function(response) {
             if (!response.ok) throw new Error("The preview could not be made.");
             var message = decodeURIComponent(response.headers.get("x-one-pager-fit") || "");
+            var badges = [];
+            try { badges = JSON.parse(decodeURIComponent(response.headers.get("x-one-pager-badges") || "[]")); } catch (error) { badges = []; }
             return response.blob().then(function(blob) {
               if (run !== previewRun) return;
+              if (badgeRow) {
+                badgeRow.replaceChildren.apply(badgeRow, badges.map(function(text) {
+                  var badge = document.createElement("span");
+                  badge.className = "badge badge--warning";
+                  badge.textContent = text;
+                  return badge;
+                }));
+                badgeRow.hidden = !badges.length;
+              }
               if (previewUrl) URL.revokeObjectURL(previewUrl);
               previewUrl = URL.createObjectURL(blob);
               frame.src = previewUrl + "#toolbar=0&navpanes=0&view=Fit";
@@ -840,7 +854,7 @@ function renderOnePagerScript(centreKey: number | null): string {
             swap(result);
             draft = document.querySelector('[data-one-pager-form="note"] textarea');
             if (draft) draft.value = typed;
-            // A Staff photo email shows as "Email sent" over the team photo.
+            // A Staff photo email shows as "Email sent" above the preview.
             refreshPreview();
           }).catch(fail);
         }
@@ -1187,6 +1201,7 @@ export function renderOnePagerAppShell(data: OnePagerPageData, openPanelId: stri
   const previewActions = selected ? `${emailAction}${renderPrintAction({ label: `Download the ${name} info sheet as a PDF to print`, href: `/api/one-pager/${key}/pdf` })}` : "";
   const preview = selected
     ? `<div class="one-pager-preview__fit badge badge--warning" data-one-pager-fit hidden></div>
+       <div class="one-pager-preview__badges" data-one-pager-badges hidden></div>
        <iframe class="one-pager-preview__frame" data-one-pager-preview title="${escapeHtml(name)} info sheet preview"></iframe>`
     : `<span class="text-empty">Choose a kindergarten.</span>`;
 
