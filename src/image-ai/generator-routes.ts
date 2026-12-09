@@ -57,7 +57,7 @@ import {
   type ImagePlan,
 } from "./generator.js";
 import { ImageAiError, generateImage, parseImageOptions, type FetchLike } from "./openai.js";
-import { AI_IMAGES_NOT_SET_UP, assertNoRealChildren, createSlotImageRegenerator, photoRequestChoice } from "./photo-slot.js";
+import { AI_IMAGES_NOT_SET_UP, NO_PHOTO_REQUEST, NO_PHOTO_REQUEST_OPTION, assertNoRealChildren, createSlotImageRegenerator, photoRequestChoice } from "./photo-slot.js";
 import { photoSize } from "./raster.js";
 import { aiImageJson, storeAiImage } from "./routes.js";
 
@@ -194,8 +194,11 @@ export function registerImageGeneratorRoutes(app: FastifyInstance, options: Imag
         const size = photo ? photoSize(photo) : null;
         if (!photo || !mimeType || !size) throw new ImageAiError("Choose a JPEG or PNG photo first.", 400);
         const requestText = (fields.request ?? "").trim().slice(0, IMAGE_GENERATOR_TEXT_MAX);
-        // The "If left empty" choice: a ready-made request, who is replaced,
-        // or the picture kept as it is (more realistic, or upscaled). The
+        // "(No Option)" with nothing typed: there is nothing to ask for.
+        if (!requestText && fields.option === NO_PHOTO_REQUEST_OPTION.key) throw new ImageAiError(NO_PHOTO_REQUEST, 400);
+        // The "If no Prompt Above then use this option instead" choice: a
+        // ready-made request, who is replaced or removed, or the picture kept
+        // as it is (more realistic, or upscaled). The remove and
         // keep-as-it-is choices apply only when nothing is typed.
         const choice = photoRequestChoice(fields.option, fields.replace);
         const scale = requestText ? null : choice.scale;

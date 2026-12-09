@@ -27,8 +27,13 @@ import type { ImageGeneratorSettingsStore, ImageGeneratorTemplateRecord } from "
 import { registerImageGeneratorRoutes } from "../src/image-ai/generator-routes.js";
 import { IMAGE_MAX_PIXELS, ImageAiError, isValidImageSize } from "../src/image-ai/openai.js";
 import {
+  NO_PHOTO_REQUEST,
+  NO_PHOTO_REQUEST_OPTION,
   PHOTO_REQUEST_OPTIONS,
   REALISM_PROMPT,
+  REMOVE_ADULTS_PROMPT,
+  REMOVE_CHILDREN_PROMPT,
+  REMOVE_PEOPLE_PROMPT,
   REAL_CHILDREN_GROUP_QUESTION,
   REAL_CHILDREN_QUESTION,
   REAL_CHILDREN_REFUSAL,
@@ -299,7 +304,22 @@ test("settings: anything stored or posted comes back as a full, valid set", () =
   assert.deepEqual(cleaned, { ...IMAGE_GENERATOR_DEFAULTS, prompt: "a kite", output: "screen", width: "1080", units: "cm", option: "replace-children" });
   assert.equal(cleanImageGeneratorSettings({ replace: "people", option: "one-child" }).option, "one-child");
   // If left empty: the five ready-made requests, then who is replaced.
-  assert.deepEqual(PHOTO_REQUEST_OPTIONS.map((option) => option.key), ["same-children", "small-group", "one-child", "busy-group", "with-teacher", "replace-people", "replace-children", "improve-realism", "upscale-2", "upscale-4"]);
+  assert.deepEqual(PHOTO_REQUEST_OPTIONS.map((option) => option.key), ["same-children", "small-group", "one-child", "busy-group", "with-teacher", "replace-people", "replace-children", "remove-people", "remove-children", "remove-adults", "improve-realism", "upscale-2", "upscale-4"]);
+  // "(No Option)" is the blank choice, not one of the requests and never the default.
+  assert.deepEqual(NO_PHOTO_REQUEST_OPTION, { key: "none", label: "(No Option)" });
+  assert.notEqual(IMAGE_GENERATOR_DEFAULTS.option, NO_PHOTO_REQUEST_OPTION.key);
+  assert.equal(cleanImageGeneratorSettings({ option: "none" }).option, "none");
+  // The people named are taken out and nobody is put in their place; whoever stays is unchanged.
+  assert.deepEqual(photoRequestChoice("remove-people"), { option: "same-children", replace: "people", label: "Remove all people", prompt: REMOVE_PEOPLE_PROMPT, scale: null });
+  assert.equal(photoRequestChoice("remove-children").prompt, REMOVE_CHILDREN_PROMPT);
+  assert.equal(photoRequestChoice("remove-adults").prompt, REMOVE_ADULTS_PROMPT);
+  assert.match(REMOVE_PEOPLE_PROMPT, /^Remove every person from this photograph: every child and every adult/);
+  assert.match(REMOVE_CHILDREN_PROMPT, /^Remove every child[\s\S]*Every adult in the photograph stays exactly as they are/);
+  assert.match(REMOVE_ADULTS_PROMPT, /^Remove every adult[\s\S]*Every child in the photograph stays exactly as they are/);
+  for (const ready of [REMOVE_PEOPLE_PROMPT, REMOVE_CHILDREN_PROMPT, REMOVE_ADULTS_PROMPT]) {
+    assert.match(ready, /Do not add any new people/);
+    assert.doesNotMatch(ready, /m[aā]ori/i);
+  }
   const none = { prompt: null, scale: null };
   assert.deepEqual(photoRequestChoice("busy-group"), { option: "busy-group", replace: "people", label: "A busy group of children", ...none });
   assert.deepEqual(photoRequestChoice("replace-people"), { option: "same-children", replace: "people", label: "Replace all people", ...none });
@@ -578,6 +598,33 @@ test("Image Generator: a photo of real children can NEVER be sent to OpenAI", as
     assert.equal(asked.json().image.size, "320x240");
     assert.match(String(openAi.calls[before + 6].form!.get("prompt")), /Two children painting/);
 
+    // Remove: the ready-written request, nobody added or replaced. Still only on "no".
+    const removing = openAi.calls.length;
+    assert.equal((await post({ option: "remove-children" })).statusCode, 400);
+    assert.equal((await post({ containsRealChildren: "yes", option: "remove-adults" })).statusCode, 403);
+    assert.equal(openAi.calls.length, removing);
+    const removals: Array<[string, string, string]> = [
+      ["remove-people", REMOVE_PEOPLE_PROMPT, "Remove all people"],
+      ["remove-children", REMOVE_CHILDREN_PROMPT, "Remove all children"],
+      ["remove-adults", REMOVE_ADULTS_PROMPT, "Remove all adults"],
+    ];
+    for (const [option, ready, label] of removals) {
+      const removed = await post({ containsRealChildren: "no", replace: "", option });
+      assert.equal(removed.statusCode, 201);
+      assert.equal(String(openAi.calls[openAi.calls.length - 1].form!.get("prompt")), ready);
+      assert.equal(removed.json().image.prompt, label);
+    }
+    assert.equal(openAi.calls.length, removing + 3);
+    // "(No Option)": the typed request is what is asked for; with nothing typed, nothing is sent.
+    const blank = await post({ containsRealChildren: "no", replace: "", option: "none" });
+    assert.equal(blank.statusCode, 400);
+    assert.equal(blank.json().error, NO_PHOTO_REQUEST);
+    assert.equal(openAi.calls.length, removing + 3);
+    const own = await post({ containsRealChildren: "no", replace: "", option: "none", request: "Two children painting" });
+    assert.equal(own.statusCode, 201);
+    assert.equal(String(openAi.calls[removing + 3].form!.get("prompt")), buildRegenerationPrompt({ request: "Two children painting" }));
+    assert.equal(own.json().image.prompt, "Two children painting");
+
     // No width or height: the picture takes the photo's own shape and size.
     const wide = await encodePng(halves(160, 80), 72);
     const shaped = await post({ containsRealChildren: "no", width: "", height: "" }, wide);
@@ -746,7 +793,7 @@ test("page: prompt, style, resolution and photo controls, the question, and no e
   assert.match(html, /data-image-generator-mode="photo" hidden>/);
   assert.match(
     html,
-    /<span>If left empty<\/span><select class="form-control" name="option"><option value="same-children" selected>[\s\S]*<option value="with-teacher">Children with a teacher<\/option><option value="replace-people">Replace all people<\/option><option value="replace-children">Replace children only<\/option><option value="improve-realism">Keep the image as it is, improve realism<\/option><option value="upscale-2">Upscale ×2<\/option><option value="upscale-4">Upscale ×4<\/option><\/select>/,
+    /<span>If no Prompt Above then use this option instead<\/span><select class="form-control" name="option"><option value="none">\(No Option\)<\/option><option value="same-children" selected>[\s\S]*<option value="with-teacher">Children with a teacher<\/option><option value="replace-people">Replace all people<\/option><option value="replace-children">Replace children only<\/option><option value="remove-people">Remove all people<\/option><option value="remove-children">Remove all children<\/option><option value="remove-adults">Remove all adults<\/option><option value="improve-realism">Keep the image as it is, improve realism<\/option><option value="upscale-2">Upscale ×2<\/option><option value="upscale-4">Upscale ×4<\/option><\/select>/,
   );
   assert.ok(html.includes(REAL_CHILDREN_QUESTION));
   assert.match(html, /data-image-generator-real-children="yes">Yes</);

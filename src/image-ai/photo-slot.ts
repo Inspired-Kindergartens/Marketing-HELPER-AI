@@ -82,24 +82,72 @@ export const REPLACE_OPTIONS = [
 export const PHOTO_REQUEST_OPTIONS: ReadonlyArray<{ key: string; label: string; scale?: number }> = [
   ...REGENERATION_OPTIONS.map((option) => ({ key: option.key as string, label: option.label as string })),
   ...REPLACE_OPTIONS.map((option) => ({ key: `replace-${option.key}`, label: `Replace ${option.label.toLowerCase()}` })),
+  // The three that take people out and put nobody in their place (the user, 2026-12-10).
+  { key: "remove-people", label: "Remove all people" },
+  { key: "remove-children", label: "Remove all children" },
+  { key: "remove-adults", label: "Remove all adults" },
   { key: "improve-realism", label: "Keep the image as it is, improve realism" },
   { key: "upscale-2", label: "Upscale ×2", scale: 2 },
   { key: "upscale-4", label: "Upscale ×4", scale: 4 },
 ];
+
+// The blank choice at the top of the Image Generator's list (the user,
+// 2026-12-10): the list goes to it when a request is typed, as the typed
+// request is then what is asked for. It is never the default, and with
+// nothing typed there is nothing to ask for.
+export const NO_PHOTO_REQUEST_OPTION = { key: "none", label: "(No Option)" } as const;
+export const NO_PHOTO_REQUEST = "Type what you would like to see, or choose an option from the list.";
 
 // "Keep the image as it is, improve realism": nothing in the picture changes
 // but how real it looks. Nobody is replaced and no children are described.
 export const REALISM_PROMPT =
   "Reproduce this picture exactly as it is, and make it look like a real photograph. Keep everything in it unchanged: the same framing and composition, the same people with the same faces, expressions, poses, hair and clothes, the same objects, buildings, plants and colours. Do not add, remove, move or replace anything. Only improve its realism: natural light and shadows, true-to-life skin, hair, fabric and material textures, correct anatomy, hands and proportions, and none of the smooth, plastic, painted or artificial look of a generated image. The result must look like the same scene, photographed with a good camera. Do not add text, logos or signs.";
 
+// The Remove choices: the people named are taken out and what was behind
+// them is filled in. Nobody is added or replaced, and anyone who stays is
+// left exactly as they are, so no children are described.
+const REMOVE_FILL =
+  "Take each of them out completely, together with anything they are holding, carrying or sitting in that would not be there without them, and their shadows and reflections. Fill the space each one leaves with what would naturally be behind them, continuing the surrounding ground, play equipment, furniture, buildings, plants and sky, so that nothing shows where they were: no outlines, ghosts, smudges or blurred patches.";
+const REMOVE_KEEP =
+  "Keep everything else exactly as it is: the same framing and composition, the same objects, buildings, plants, light and colours. Do not add any new people, and do not add, move, replace or restyle anything else. The result must look like the same real photograph of the same place. Do not add text, logos or signs.";
+
+export const REMOVE_PEOPLE_PROMPT = [
+  "Remove every person from this photograph: every child and every adult, wherever they are, including anyone small, partly hidden or in the background.",
+  REMOVE_FILL,
+  "The result shows the place with nobody in it.",
+  REMOVE_KEEP,
+].join(" ");
+
+export const REMOVE_CHILDREN_PROMPT = [
+  "Remove every child from this photograph, wherever they are, including any who are small, partly hidden or in the background.",
+  REMOVE_FILL,
+  "Every adult in the photograph stays exactly as they are: the same people in the same place, with the same faces, expressions, poses, hair and clothes. Where an adult was holding or touching a child, give them a natural, relaxed pose for that arm or hand and change nothing else about them.",
+  REMOVE_KEEP,
+].join(" ");
+
+export const REMOVE_ADULTS_PROMPT = [
+  "Remove every adult from this photograph, wherever they are, including any who are partly hidden, partly out of the frame or in the background.",
+  REMOVE_FILL,
+  "Every child in the photograph stays exactly as they are: the same children in the same place, with the same faces, expressions, poses, hair and clothes. Where a child was held by or touching an adult, give them a natural pose standing or sitting on their own and change nothing else about them.",
+  REMOVE_KEEP,
+].join(" ");
+
+// The choices whose whole request is ready written.
+const READY_PROMPTS: Record<string, string> = {
+  "remove-people": REMOVE_PEOPLE_PROMPT,
+  "remove-children": REMOVE_CHILDREN_PROMPT,
+  "remove-adults": REMOVE_ADULTS_PROMPT,
+  "improve-realism": REALISM_PROMPT,
+};
+
 // What a choice from that list asks for. A ready-made request replaces
 // everyone. A Replace choice asks for the first ready-made request (the same
 // number of children, doing the same things) and says who is replaced; it
 // says so with a typed request too. `replace` is the older separate field,
 // still honoured when posted.
-// The keep-as-it-is choices apply only when nothing is typed, like the
-// ready-made requests: `prompt` is then the whole request, ready written
-// (REALISM_PROMPT), and `scale` the times the photo's own size, drawn with
+// The Remove and keep-as-it-is choices apply only when nothing is typed, like
+// the ready-made requests: `prompt` is then the whole request, ready written
+// (READY_PROMPTS), and `scale` the times the photo's own size, drawn with
 // UPSCALE_PROMPT. Both are null for every other choice.
 export function photoRequestChoice(
   option: unknown,
@@ -111,7 +159,7 @@ export function photoRequestChoice(
     option: REGENERATION_OPTIONS.find((entry) => entry.key === chosen.key)?.key ?? REGENERATION_OPTIONS[0].key,
     replace: children ? "children" : "people",
     label: chosen.label,
-    prompt: chosen.key === "improve-realism" ? REALISM_PROMPT : null,
+    prompt: READY_PROMPTS[chosen.key] ?? null,
     scale: chosen.scale ?? null,
   };
 }

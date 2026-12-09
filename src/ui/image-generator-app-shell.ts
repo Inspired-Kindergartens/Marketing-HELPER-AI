@@ -19,6 +19,8 @@ import {
   REAL_CHILDREN_GROUP_QUESTION,
   REAL_CHILDREN_GROUP_REFUSAL,
   REAL_CHILDREN_QUESTION,
+  NO_PHOTO_REQUEST,
+  NO_PHOTO_REQUEST_OPTION,
   PHOTO_REQUEST_OPTIONS,
   REAL_CHILDREN_REFUSAL,
 } from "../image-ai/photo-slot.js";
@@ -256,7 +258,7 @@ export function renderImageGeneratorForm(data: ImageGeneratorPageData): string {
           <label class="field-label"><span>Centre</span><select class="form-control" name="centre">${options([{ key: "", label: "None" }, ...centres.map((centre) => ({ key: centre, label: centre }))], now.centre)}</select></label>
         </div>
         <label class="field-label"><span>What would you like to see?</span><textarea class="form-control" name="request" data-prompt-tools="image-people" rows="5" maxlength="${PROMPT_MAX}">${escapeHtml(now.request)}</textarea></label>
-        <label class="field-label"><span>If left empty</span><select class="form-control" name="option">${options(PHOTO_REQUEST_OPTIONS, now.option)}</select></label>
+        <label class="field-label"><span>If no Prompt Above then use this option instead</span><select class="form-control" name="option">${options([NO_PHOTO_REQUEST_OPTION, ...PHOTO_REQUEST_OPTIONS], now.option)}</select></label>
       </div>
       <div class="image-generator-form__presets grid gap-12">
         <label class="field-label"><span>Resolution</span><select class="form-control" name="output">${options(IMAGE_OUTPUTS, now.output)}</select></label>
@@ -296,6 +298,11 @@ function renderImageGeneratorScript(templates: ImageGeneratorTemplate[]): string
         var PRESETS = ${json(IMAGE_SIZE_PRESETS)};
         var FIELDS = ${json(Object.keys(IMAGE_GENERATOR_DEFAULTS))};
         var SCALES = ${json(Object.fromEntries(PHOTO_REQUEST_OPTIONS.filter((option) => option.scale).map((option) => [option.key, option.scale])))};
+        var NO_OPTION = ${json(NO_PHOTO_REQUEST_OPTION.key)};
+        var NO_REQUEST = ${json(NO_PHOTO_REQUEST)};
+        // Whether a request is typed, and the choice that "(No Option)" took the place of.
+        var hadRequest = false;
+        var optionBefore = "";
         var REFUSAL =${json(REAL_CHILDREN_REFUSAL)};
         var QUESTION = ${json(REAL_CHILDREN_QUESTION)};
         var GROUP_QUESTION = ${json(REAL_CHILDREN_GROUP_QUESTION)};
@@ -398,6 +405,7 @@ function renderImageGeneratorScript(templates: ImageGeneratorTemplate[]): string
             else field(name).value = settings[name];
           });
           lastUnits = field("units").value;
+          hadRequest = !!field("request").value.trim();
           listTemplates(settings.template != null ? settings.template : field("template").value);
           showMode();
           showPixels();
@@ -571,11 +579,32 @@ function renderImageGeneratorScript(templates: ImageGeneratorTemplate[]): string
           return { output: field("output").value, width: field("width").value, height: field("height").value, units: field("units").value };
         }
 
+        // A request typed into an empty box moves the list to "(No Option)":
+        // the typed request is now what is asked for. Emptying the box again
+        // puts back the choice that was there. The list can still be changed
+        // by hand afterwards.
+        function followRequest() {
+          var has = !!field("request").value.trim();
+          var option = field("option");
+          if (has && !hadRequest) {
+            optionBefore = option.value;
+            option.value = NO_OPTION;
+          } else if (!has && hadRequest && option.value === NO_OPTION) {
+            option.value = optionBefore && optionBefore !== NO_OPTION ? optionBefore : DEFAULTS.option;
+          }
+          hadRequest = has;
+        }
+
         if (form) {
           lastUnits = field("units").value;
+          hadRequest = !!field("request").value.trim();
           showMode();
           showPixels();
-          form.addEventListener("input", function() { showPixels(); remember(); });
+          form.addEventListener("input", function(event) {
+            if (event.target === field("request")) followRequest();
+            showPixels();
+            remember();
+          });
           form.addEventListener("change", function(event) {
             if (event.target === field("units")) convertUnits();
             // Choosing a centre names the pictures after it.
@@ -640,6 +669,8 @@ function renderImageGeneratorScript(templates: ImageGeneratorTemplate[]): string
           form.addEventListener("submit", function(event) {
             event.preventDefault();
             if (chosenPhotos().length) {
+              // "(No Option)" with nothing typed: there is nothing to ask for.
+              if (!field("request").value.trim() && field("option").value === NO_OPTION) { fail(new Error(NO_REQUEST)); return; }
               // The photos would be uploaded, so the question comes first:
               // once, for the whole group when there is more than one.
               question.querySelector("[data-image-generator-question-text]").textContent = chosenPhotos().length > 1 ? GROUP_QUESTION : QUESTION;

@@ -141,8 +141,9 @@ export type ImageGeneratorSettings = {
   height: string;
   units: string;
   request: string;
-  // The "If left empty" choice: a PHOTO_REQUEST_OPTIONS key (a ready-made
-  // request, or who is replaced).
+  // The "If no Prompt Above then use this option instead" choice: a
+  // PHOTO_REQUEST_OPTIONS key (a ready-made request, or who is replaced or
+  // removed), or "none" for "(No Option)" once a request is typed.
   option: string;
   // What pictures made from uploaded photos are called: a typed file name, or
   // the centre chosen (its name fills the file name in).
