@@ -502,6 +502,27 @@ test("a description makes a picture at the size asked for, in the style chosen, 
     assert.equal((await app.inject({ method: "POST", url: "/api/image-generator/images", payload: { prompt: "a kite", baseId: "9999" } })).statusCode, 404);
     assert.equal((await app.inject({ method: "POST", url: "/api/image-generator/images", payload: { prompt: "a kite", baseId: "../1" } })).statusCode, 404);
     assert.equal(openAi.calls.length, fromPicture + 4);
+    // No description: a choice from the list is applied to the picture, as it is to an uploaded
+    // photo. The picture is one the AI made, so no question is asked.
+    const choose = (extra: Record<string, string>) => app.inject({ method: "POST", url: "/api/image-generator/images", payload: { prompt: "", baseId: String(set[1].id), output: "screen", width: "", height: "", ...extra } });
+    const applied = await choose({ option: "remove-people" });
+    assert.equal(applied.statusCode, 201);
+    assert.match(openAi.calls[fromPicture + 4].url, /\/v1\/images\/edits$/);
+    assert.equal(String(openAi.calls[fromPicture + 4].form!.get("prompt")), REMOVE_PEOPLE_PROMPT);
+    assert.equal(applied.json().image.prompt, "Remove all people");
+    assert.equal(applied.json().image.size, "320x240");
+    const doubled = await choose({ option: "upscale-2", three: "1" });
+    assert.equal(String(openAi.calls[fromPicture + 5].form!.get("prompt")), UPSCALE_PROMPT);
+    assert.equal(doubled.json().images.length, 1);
+    assert.equal(doubled.json().image.size, "640x480");
+    await choose({ option: "replace-children" });
+    assert.equal(String(openAi.calls[fromPicture + 6].form!.get("prompt")), buildRegenerationPrompt({ option: "same-children", replace: "children" }));
+    // "(No Option)", or no choice at all, with no description: nothing to ask for, nothing sent.
+    const nothing = await choose({ option: "none" });
+    assert.equal(nothing.statusCode, 400);
+    assert.equal(nothing.json().error, NO_PHOTO_REQUEST);
+    assert.equal((await choose({})).statusCode, 400);
+    assert.equal(openAi.calls.length, fromPicture + 7);
 
     // Nothing is made without a description, or with a size that is not a number.
     const calls = openAi.calls.length;

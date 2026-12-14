@@ -1,0 +1,32 @@
+[
+ {
+  "url": "https://inspiredkindergartens.nz/",
+  "strategy": "mobile",
+  "failure": "HTTP 429: \"Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service 'pagespeedonline.googleapis.com' for consumer 'project_number:583797351490'.\""
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/",
+  "strategy": "desktop",
+  "failure": "HTTP 429: \"Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service 'pagespeedonline.googleapis.com' for consumer 'project_number:583797351490'.\""
+ },
+ {
+  "url": "c:/Program%20Files/Git/find-a-service/find-a-center",
+  "strategy": "mobile",
+  "failure": "HTTP 429: \"Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service 'pagespeedonline.googleapis.com' for consumer 'project_number:583797351490'.\""
+ },
+ {
+  "url": "c:/Program%20Files/Git/find-a-service/find-a-center",
+  "strategy": "desktop",
+  "failure": "HTTP 429: \"Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service 'pagespeedonline.googleapis.com' for consumer 'project_number:583797351490'.\""
+ },
+ {
+  "url": "c:/Program%20Files/Git/contact-us/enrolment-enquiry",
+  "strategy": "mobile",
+  "failure": "HTTP 429: \"Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service 'pagespeedonline.googleapis.com' for consumer 'project_number:583797351490'.\""
+ },
+ {
+  "url": "c:/Program%20Files/Git/contact-us/enrolment-enquiry",
+  "strategy": "desktop",
+  "failure": "HTTP 429: \"Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service 'pagespeedonline.googleapis.com' for consumer 'project_number:583797351490'.\""
+ }
+]

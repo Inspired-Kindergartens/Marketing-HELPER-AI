@@ -210,7 +210,7 @@ Our team wiki: how we do things, rules to remember, brand and process notes.
 - **Categories** lets you rename, re-order or remove categories.
 - **Formatting:** the toolbar above the article does headings, bold, italic, underline, strikethrough (to cross text out), bullet and numbered lists, indents and links. Select the text first, then press the button.
 - **Paragraphs:** press **Enter** once to start a new paragraph; the gap is added for you. Pressing Enter again on an empty line does nothing, so the spacing stays even. For a new line without a gap, press **Shift+Enter**.
-- **Links:** select some text, press the link button and paste a web address or a folder on this computer (for example `D:\Apps\...\Panui`). Clicking a folder link opens it in File Explorer. While editing, hold **Ctrl** and click a link to open it.
+- **Links:** select some text, press the link button and paste a web address or a folder on this computer (for example `D:\Apps\...\Panui`). Clicking a folder link opens it in File Explorer. While editing, click a link to change its address or press **Remove link** to take the link off and keep the text. Hold **Ctrl** and click a link to open it.
 - **Archived** articles are kept but hidden, and Beep Beep stops using them.
 - Beep Beep on this page answers from the articles and says which one it used. The Marketing, Communications and General Chat helpers read them too. Every article counts: for each question Beep Beep looks up the articles that match it, so there's nothing to pin. A new or edited article is picked up a few seconds after you save it.
 
@@ -371,6 +371,7 @@ A picture starts one of two ways. There is no list to choose from: the form make
   - Tick **3 Images**, beside Transparent background, to make three pictures from the description instead of one. Three are drawn at the same time from the same words, so they take about as long as one, and OpenAI charges for each. They come out as three different pictures to choose between, shown next to each other on the right, each with its own **Use this**, **Download** and **Delete**. They stay together: **View** on any one of them in **Images** shows all three again. If one of the three fails, the others are still kept and a message says how many were made.
 - **A picture from an uploaded photo.** Press **Upload an image** and choose a JPEG or PNG, or drag the file from a folder or your desktop and drop it anywhere on the Generate form (the form gets an outline while the file is over it). A small copy of the photo shows beside the button, and the form changes to the photo's fields. **Clear** takes the photo away and brings the description back. The place in the photo is kept and the people are replaced with AI generated children. Type what you would like to see, or leave it empty and pick from **If no Prompt Above then use this option instead**.
   - **If no Prompt Above then use this option instead** has the ready-made requests (the same ones as on the Info Sheets), then two choices for who is replaced: **Replace all people**, and **Replace children only**, which leaves the adults as they are. Every other choice replaces everyone. With **Replace children only** chosen the adults stay even when you type your own request.
+  - The list shows whenever there is a picture to work on: a photo you uploaded, or a picture the generator has made. It hides only when there is no picture at all. With a generated picture on the right and **Describe the picture** left empty, **Generate** applies the chosen option to that picture: the one you picked with **Use this**, or otherwise the one showing in the preview. No question about real children is asked, because the AI made the picture. When the preview shows a set of three, press **Use this** on the one you want first. If you type a description instead, a new picture is made from your words, as before.
   - As soon as you type a request, the list moves to **(No Option)**, the blank choice at the top: your own words are now what is asked for. Empty the box again and the list goes back to the choice it had. You can still pick a choice after typing, for example **Replace children only**. With **(No Option)** chosen and nothing typed there is nothing to ask for, so **Generate** says so and sends nothing.
   - Three choices take people out and put nobody in their place: **Remove all people** leaves the place empty, **Remove all children** leaves the adults as they are, and **Remove all adults** leaves the children as they are. What was behind them is filled in. They only apply while the request box is empty.
   - The last three choices keep the picture as it is, and nobody in it is replaced. They only apply while the request box is empty. **Keep the image as it is, improve realism** draws the same picture so it looks more like a real photograph. **Upscale ×2** and **Upscale ×4** draw the same picture, sharper, at two or four times the photo's own size; Width and Height are not used, and the size it will be shows under them. The largest picture is 10,000 pixels on a side and 50 million pixels in all, so a big photo may be too big for ×4: a message says so and nothing is sent.
@@ -436,6 +437,33 @@ The app can make a picture from a description, which you either type or say into
 - **It needs an OpenAI key.** Until the key is added to the app's settings file and the app is restarted, AI images stay switched off and everything else works as normal. OpenAI charges the account for each picture and each recording.
 - **Speaking:** the first time, the browser asks for permission to use the microphone. The recording is turned into words and is not kept.
 - **Pictures are kept** in the app's own folder with the description that made them, and are included in backups.
+
+---
+
+## Website health wiki
+
+The app keeps a wiki about the public website, inspiredkindergartens.nz. It records what the site is made of, what each health check (audit) found, which areas are a concern, and where every piece of website data is kept. It is there so Beep Beep can answer website questions from facts. It does not have its own page in the app: you use it by asking Beep Beep.
+
+**Asking Beep Beep about the website.** In [General Chat](/general-chat), ask in your own words. Beep Beep reads the wiki and a copy of the words on every page of the live website. Examples:
+
+- "Show me all of the webpages that show our fees." You get every page that uses the word, with its address, the line that uses it and any dollar amounts on the page, then the pages that use a related word such as "cost" or "donation". The app writes this list itself, so no page is missed or made up. Only words on a page are checked, not words inside pictures or PDF files.
+- "Is there anything wrong with our robots.txt?", "Which pages have no main heading?", "Which findings affect every page?" Beep Beep answers from the audit and says the date it was observed.
+- "What does the website say about Te Puna Kindergarten's hours?" Beep Beep quotes the live page and gives its address.
+- "Where is the website audit data stored?"
+
+The chat on the [dashboard](/) answers website questions too, in less detail, when the question names the website. The copy of the live pages is refreshed once a week.
+
+- **Where it is**: the `website` folder inside the app's folder. Start with `website/README.md`.
+- **The wiki pages** are in `website/wiki`. They are plain text documents. The first audit, from 11 December 2026, starts at `website/wiki/audit/2026-12-11-summary.md`. The audit pages state only what was seen in the website's public code or measured from outside, with the page address. They do not say where in the CMS something is changed or who changes it, because the audit has not looked inside the CMS. What was not checked is listed in lines starting "Not verified:".
+- **The audit's raw results** are in `website/audit`, one folder per audit date. `report.txt` in that folder lists every check and every page it affects.
+- **The exact addresses behind each finding** are in the five "evidence" pages, `website/wiki/audit/2026-12-11-evidence-*.md`: every page, link and picture, by its full web address.
+- **Where each finding is in the website's CMS** is in `website/wiki/audit/2026-12-11-cms-locations.md`: the CMS page, its edit address and the field, for each finding that was found there, and a plain list of the ones that were not found. The CMS was only read; nothing on the website was changed. The CMS login is kept in the `.env` file (`WEBSITE_USER_NAME` and `WEBSITE_PASSWORD`; the password is stored encrypted).
+- **Every picture on the website and its alt text** is listed in `website/wiki/audit/2026-12-11-evidence-pictures-alt.md`, page by page, with the kind of picture (banner, photo gallery, bottom photo and so on).
+- **The copy of the live website's words** is in `website/pages`, one document per page.
+- **The search index** Beep Beep uses is one file, `website/rag/website-wiki.sqlite`. It is kept apart from the app's own database, holds only what the wiki pages say, and can be rebuilt from them at any time.
+- **Where everything is stored**, including the website's own data (its pages, its enquiry forms, its visitor tracking), is written down in `website/wiki/data/where-data-is-stored.md`.
+
+An audit only reads the public pages, the way a visitor's browser does. It never fills in a form and never logs in.
 
 ---
 

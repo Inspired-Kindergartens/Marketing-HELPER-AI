@@ -227,13 +227,16 @@ export function registerImageGeneratorRoutes(app: FastifyInstance, options: Imag
       if (prompt.length > IMAGE_GENERATOR_TEXT_MAX) {
         throw new ImageAiError(`Keep the description under ${IMAGE_GENERATOR_TEXT_MAX} characters.`, 400);
       }
-      if (!prompt) throw new ImageAiError("Describe the image you want.", 400);
+      const baseGiven = (fields.baseId ?? "").trim() !== "";
+      // No description is only allowed with a picture from Images and a
+      // choice from the list to apply to it.
+      if (!prompt && (!baseGiven || fields.option == null)) throw new ImageAiError("Describe the image you want.", 400);
       const style = findImageStyle(fields.style);
       const transparent = fields.transparent === "1";
       const count = fields.three === "1" ? 3 : 1;
 
       // "Use this": a new version drawn from a picture already in Images.
-      if ((fields.baseId ?? "").trim() !== "") {
+      if (baseGiven) {
         const baseId = parseId(fields.baseId);
         const base = baseId == null ? null : await store.get(baseId);
         const bytes = base ? await readFile(join(rootDir, base.storagePath)).catch(() => null) : null;
@@ -247,6 +250,32 @@ export function registerImageGeneratorRoutes(app: FastifyInstance, options: Imag
         const image = { bytes, mimeType, aiGenerated: true };
         // Still checked here and again by the regenerator, the only code that can send a picture.
         assertNoRealChildren(image, undefined);
+
+        // No description: the choice from the list is applied to the picture,
+        // the same way it is to an uploaded photo (the user, 2026-12-10).
+        if (!prompt) {
+          if (fields.option === NO_PHOTO_REQUEST_OPTION.key) throw new ImageAiError(NO_PHOTO_REQUEST, 400);
+          const choice = photoRequestChoice(fields.option, fields.replace);
+          const scale = choice.scale;
+          const chosenPlan = scale ? planImage({ output: fields.output, units: "px", width: size.width * scale, height: size.height * scale }) : planImage(fields, size);
+          const asked = {
+            image,
+            containsRealChildren: undefined,
+            option: choice.option,
+            replace: choice.replace,
+            ...(scale ? { upscale: true } : choice.prompt ? { prompt: choice.prompt } : {}),
+            size: chosenPlan.generationSize,
+            quality: scale ? undefined : chosenPlan.quality,
+            format: "png",
+          };
+          // An upscale is the same picture, so one is enough.
+          const wanted = scale ? 1 : count;
+          const changed = await Promise.allSettled(Array.from({ length: wanted }, () => regenerate(asked)));
+          const results = changed.flatMap((result) => (result.status === "fulfilled" ? [result.value.bytes] : []));
+          if (results.length === 0) throw (changed[0] as PromiseRejectedResult).reason;
+          return await keep(reply, results, chosenPlan, { prompt: choice.label, source: "image", style: "", name: "" }, config.imageModel, wanted - results.length);
+        }
+
         // A size left empty follows the picture's own shape.
         const plan = planImage(fields, size);
         const request = {

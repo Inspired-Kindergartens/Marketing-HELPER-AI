@@ -26,6 +26,7 @@ export const SECRET_KEYS = [
   "MAILCHIMP_API_KEY",
   "FORMSTACK_API_TOKEN",
   "OPENAI_API_KEY",
+  "WEBSITE_PASSWORD",
 ] as const;
 
 export const canSeal = process.platform === "win32";

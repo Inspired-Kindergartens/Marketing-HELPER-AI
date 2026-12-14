@@ -258,8 +258,9 @@ export function renderImageGeneratorForm(data: ImageGeneratorPageData): string {
           <label class="field-label"><span>Centre</span><select class="form-control" name="centre">${options([{ key: "", label: "None" }, ...centres.map((centre) => ({ key: centre, label: centre }))], now.centre)}</select></label>
         </div>
         <label class="field-label"><span>What would you like to see?</span><textarea class="form-control" name="request" data-prompt-tools="image-people" rows="5" maxlength="${PROMPT_MAX}">${escapeHtml(now.request)}</textarea></label>
-        <label class="field-label"><span>If no Prompt Above then use this option instead</span><select class="form-control" name="option">${options([NO_PHOTO_REQUEST_OPTION, ...PHOTO_REQUEST_OPTIONS], now.option)}</select></label>
       </div>
+      <!-- Shown whenever a picture is present (the user, 2026-12-10): an uploaded photo, or one the generator made. Hidden only when there is none. -->
+      <label class="field-label" data-image-generator-option${data.images.length > 0 ? "" : " hidden"}><span>If no Prompt Above then use this option instead</span><select class="form-control" name="option">${options([NO_PHOTO_REQUEST_OPTION, ...PHOTO_REQUEST_OPTIONS], now.option)}</select></label>
       <div class="image-generator-form__presets grid gap-12">
         <label class="field-label"><span>Resolution</span><select class="form-control" name="output">${options(IMAGE_OUTPUTS, now.output)}</select></label>
         <label class="field-label"><span>Template</span><select class="form-control" name="template">${options([{ key: "", label: "None" }], now.template)}${group(now.output === "screen" ? "Screen sizes" : "Print sizes", presets, now.template)}${group("Saved", templates, now.template)}</select></label>
@@ -301,7 +302,7 @@ function renderImageGeneratorScript(templates: ImageGeneratorTemplate[]): string
         var NO_OPTION = ${json(NO_PHOTO_REQUEST_OPTION.key)};
         var NO_REQUEST = ${json(NO_PHOTO_REQUEST)};
         // Whether a request is typed, and the choice that "(No Option)" took the place of.
-        var hadRequest = false;
+        var hadRequest = {};
         var optionBefore = "";
         var REFUSAL =${json(REAL_CHILDREN_REFUSAL)};
         var QUESTION = ${json(REAL_CHILDREN_QUESTION)};
@@ -330,6 +331,30 @@ function renderImageGeneratorScript(templates: ImageGeneratorTemplate[]): string
             var element = document.querySelector('[data-image-generator-fragment="' + key + '"]');
             if (element) element.innerHTML = result.fragments[key];
           });
+          // The picture on show may have changed, or the last one gone.
+          if (form) { showOption(); showPixels(); }
+        }
+        // The pictures in the preview that a new one can be drawn from.
+        function previewPictures() {
+          return document.querySelectorAll('[data-image-generator-fragment="preview"] [data-image-generator-use]');
+        }
+        // The generated picture a choice from the list is applied to: the one
+        // set by "Use this", or the one in the preview. A set of three has no
+        // one picture until "Use this" names it.
+        function targetPicture() {
+          if (baseId) return { id: baseId, shape: baseShape };
+          var shown = previewPictures();
+          if (shown.length !== 1) return null;
+          var match = /^(\\d+)x(\\d+)$/.exec(shown[0].getAttribute("data-size") || "");
+          return { id: shown[0].getAttribute("data-image-generator-use"), shape: match ? { width: Number(match[1]), height: Number(match[2]) } : null };
+        }
+        // The list shows whenever a picture is present: an uploaded photo, or
+        // one the generator made. It hides only when there is none.
+        function showOption() {
+          form.querySelector("[data-image-generator-option]").hidden = !(chosenPhotos().length || baseId || previewPictures().length);
+        }
+        function noteRequests() {
+          ["prompt", "request"].forEach(function(name) { hadRequest[name] = !!field(name).value.trim(); });
         }
         function refresh(selected) {
           return fetch("/api/image-generator/fragments" + (selected ? "?selected=" + encodeURIComponent(selected) : "")).then(read).then(swap);
@@ -352,12 +377,17 @@ function renderImageGeneratorScript(templates: ImageGeneratorTemplate[]): string
         function showPixels() {
           var width = toPixels(field("width").value);
           var height = toPixels(field("height").value);
-          var photo = chosenPhotos().length ? photoShape : baseShape;
-          // Upscale ×2 or ×4 (with nothing typed): the photo's own size, that many times.
-          var scale = chosenPhotos().length && !field("request").value.trim() ? SCALES[field("option").value] : 0;
+          var photos = chosenPhotos().length;
+          var typed = field(photos ? "request" : "prompt").value.trim();
+          // Nothing typed and no uploaded photo: the choice from the list is
+          // applied to the generated picture present, so its shape is followed.
+          var target = !photos && !typed ? targetPicture() : null;
+          var photo = photos ? photoShape : target ? target.shape : baseShape;
+          // Upscale ×2 or ×4 (with nothing typed): the picture's own size, that many times.
+          var scale = !typed && (photos || target) ? SCALES[field("option").value] : 0;
           if (scale) {
-            width = photoShape ? photoShape.width * scale : 0;
-            height = photoShape ? photoShape.height * scale : 0;
+            width = photo ? photo.width * scale : 0;
+            height = photo ? photo.height * scale : 0;
           } else if (!width && !height && photo) {
             var fit = Math.min(1, MAX_EDGE / Math.max(photo.width, photo.height), Math.sqrt(MAX_PIXELS / (photo.width * photo.height)));
             width = Math.round(photo.width * fit);
@@ -405,7 +435,7 @@ function renderImageGeneratorScript(templates: ImageGeneratorTemplate[]): string
             else field(name).value = settings[name];
           });
           lastUnits = field("units").value;
-          hadRequest = !!field("request").value.trim();
+          noteRequests();
           listTemplates(settings.template != null ? settings.template : field("template").value);
           showMode();
           showPixels();
@@ -454,6 +484,7 @@ function renderImageGeneratorScript(templates: ImageGeneratorTemplate[]): string
           row.hidden = !baseId;
           if (baseId) row.querySelector("img").src = "/api/image-ai/images/" + encodeURIComponent(baseId) + "/thumbnail";
           else row.querySelector("img").removeAttribute("src");
+          showOption();
           showPixels();
         }
         // The uploaded photos, shown small beside the button. One photo alone
@@ -515,6 +546,7 @@ function renderImageGeneratorScript(templates: ImageGeneratorTemplate[]): string
           form.querySelectorAll("[data-image-generator-mode]").forEach(function(part) {
             part.hidden = part.getAttribute("data-image-generator-mode") !== mode;
           });
+          showOption();
         }
         // The button turns while a picture is made; a batch says how far it is.
         function busy(on, label) {
@@ -579,29 +611,30 @@ function renderImageGeneratorScript(templates: ImageGeneratorTemplate[]): string
           return { output: field("output").value, width: field("width").value, height: field("height").value, units: field("units").value };
         }
 
-        // A request typed into an empty box moves the list to "(No Option)":
-        // the typed request is now what is asked for. Emptying the box again
-        // puts back the choice that was there. The list can still be changed
-        // by hand afterwards.
-        function followRequest() {
-          var has = !!field("request").value.trim();
+        // Words typed into an empty box (the description, or the request for
+        // an uploaded photo) move the list to "(No Option)": the typed words
+        // are now what is asked for. Emptying the box again puts back the
+        // choice that was there. The list can still be changed by hand afterwards.
+        function followRequest(name) {
+          var has = !!field(name).value.trim();
           var option = field("option");
-          if (has && !hadRequest) {
+          if (has && !hadRequest[name]) {
             optionBefore = option.value;
             option.value = NO_OPTION;
-          } else if (!has && hadRequest && option.value === NO_OPTION) {
+          } else if (!has && hadRequest[name] && option.value === NO_OPTION) {
             option.value = optionBefore && optionBefore !== NO_OPTION ? optionBefore : DEFAULTS.option;
           }
-          hadRequest = has;
+          hadRequest[name] = has;
         }
 
         if (form) {
           lastUnits = field("units").value;
-          hadRequest = !!field("request").value.trim();
+          noteRequests();
           showMode();
           showPixels();
           form.addEventListener("input", function(event) {
-            if (event.target === field("request")) followRequest();
+            if (event.target === field("request")) followRequest("request");
+            if (event.target === field("prompt")) followRequest("prompt");
             showPixels();
             remember();
           });
@@ -686,6 +719,16 @@ function renderImageGeneratorScript(templates: ImageGeneratorTemplate[]): string
             payload.three = field("three").checked ? "1" : "";
             // Use this: the picture chosen to start from. It is one the AI made, so there is no question to ask.
             if (baseId) payload.baseId = baseId;
+            // No description, and a generated picture present: the choice from
+            // the list is applied to that picture (the one set by "Use this",
+            // or the one in the preview). It too is one the AI made.
+            if (!payload.prompt.trim() && (baseId || previewPictures().length)) {
+              var target = targetPicture();
+              if (field("option").value === NO_OPTION) { fail(new Error(NO_REQUEST)); return; }
+              if (!target) { fail(new Error("Press Use this on the picture you want to change, then Generate.")); return; }
+              payload.baseId = target.id;
+              payload.option = field("option").value;
+            }
             send(JSON.stringify(payload), { "content-type": "application/json" }, payload.three ? "Generating 3 images" : "");
           });
           form.querySelector("[data-image-generator-choose]").addEventListener("click", function() { fileInput.click(); });

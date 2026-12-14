@@ -1,0 +1,1125 @@
+# Website audit 2026-12-10T22:11:34.129Z
+Origin: https://inspiredkindergartens.nz
+Addresses requested: 122; distinct pages that answered 200: 87
+Sitemap URLs: 95
+
+## Site
+{
+ "sitemap": {
+  "declaredInRobots": [
+   "https://iam.groot/sitemap.xml"
+  ],
+  "fetched": [
+   {
+    "url": "https://inspiredkindergartens.nz/sitemap.xml",
+    "status": 200,
+    "urls": 0
+   },
+   {
+    "url": "https://inspiredkindergartens.nz/sitemap.xml/sitemap/SilverStripe-CMS-Model-SiteTree/1",
+    "status": 200,
+    "urls": 95
+   }
+  ],
+  "urlCount": 95
+ },
+ "notFoundPage": {
+  "status": 404,
+  "bytes": 17125,
+  "title": "Page not found - Inspired Kindergartens",
+  "hasHomeLink": true
+ },
+ "tls": {
+  "protocol": "TLSv1.3",
+  "cipher": "TLS_AES_256_GCM_SHA384",
+  "authorized": true,
+  "authorizationError": "",
+  "subject": "inspiredkindergartens.nz",
+  "altNames": "DNS:inspiredkindergartens.nz, DNS:www.inspiredkindergartens.nz",
+  "issuer": "Let's Encrypt",
+  "validFrom": "Nov  6 20:28:49 2026 GMT",
+  "validTo": "Feb  4 20:28:48 2027 GMT",
+  "daysLeft": 56,
+  "acceptsOldTls": false,
+  "oldTlsDetail": "Error: C42B0000:error:0A000410:SSL routines:ssl3_read_bytes:sslv3 alert handshake failure:c:\\ws\\deps\\openssl\\openssl\\ssl\\record\\rec_layer_s3.c:1605:SSL alert nu"
+ },
+ "dns": {
+  "a": [
+   "203.89.183.113"
+  ],
+  "aaaa": "none (ENODATA)",
+  "wwwA": [
+   "203.89.183.113"
+  ],
+  "ns": [
+   "ns-124.awsdns-15.com",
+   "ns-1341.awsdns-39.org",
+   "ns-1933.awsdns-49.co.uk",
+   "ns-545.awsdns-04.net"
+  ],
+  "mx": [
+   {
+    "exchange": "inspiredkindergartens-nz.mail.protection.outlook.com",
+    "priority": 0
+   }
+  ],
+  "caa": "none (ENODATA)",
+  "spf": [
+   "v=spf1 include:spf.protection.outlook.com -all"
+  ],
+  "dmarc": [
+   "v=DMARC1; p=none;"
+  ],
+  "txtCount": 3
+ },
+ "homeCookies": [
+  "PHPSESSID=…; path=/"
+ ]
+}
+
+## Home headers
+{
+ "cache-control": "public, must-revalidate, max-age=300",
+ "connection": "keep-alive",
+ "content-encoding": "gzip",
+ "content-length": "4667",
+ "content-type": "text/html; charset=utf-8",
+ "date": "Thu, 10 Dec 2026 22:11:29 GMT",
+ "etag": "\"b03c444e0bc720a06b47d2f8d71336ec-gzip\"",
+ "expires": "Thu, 10 Dec 2026 22:16:29 GMT",
+ "permissions-policy": "microphone=(), browsing-topics=()",
+ "pragma": "no-cache",
+ "referrer-policy": "strict-origin-when-cross-origin",
+ "server": "nginx",
+ "set-cookie": "PHPSESSID=f93cf5de7f10cb0b8d20fd9c9c85f87a; path=/",
+ "strict-transport-security": "max-age=2592000",
+ "vary": "X-Forwarded-Protocol,Accept-Encoding",
+ "x-content-type-options": "nosniff",
+ "x-frame-options": "sameorigin",
+ "x-powered-by": "PHP/8.4.28"
+}
+
+## Redirect variants (6)
+- http://inspiredkindergartens.nz/ -> 301 -> https://inspiredkindergartens.nz/ [200] 
+- http://www.inspiredkindergartens.nz/ -> 301 -> https://inspiredkindergartens.nz/ [200] 
+- https://www.inspiredkindergartens.nz/ -> 301 -> https://inspiredkindergartens.nz/ [200] 
+- https://inspiredkindergartens.nz/index.php -> no redirect -> https://inspiredkindergartens.nz/index.php [404] 
+- https://inspiredkindergartens.nz/home -> 301 -> https://inspiredkindergartens.nz/ [200] 
+- https://inspiredkindergartens.nz/HOME/ -> 301,301 -> https://inspiredkindergartens.nz/ [200] 
+
+## Probes (15)
+- /.env [403] text/html 795b 403 Forbidden
+- /.git/HEAD [403] text/html 795b 403 Forbidden
+- /composer.json [403] text/html 795b 403 Forbidden
+- /composer.lock [403] text/html 795b 403 Forbidden
+- /dev/build [200] -> https://inspiredkindergartens.nz/Security/login?BackURL=%2Fdev%2Fbuild text/html; charset=utf-8 3671b Log in - Inspired Kindergartens
+- /dev/tasks [200] -> https://inspiredkindergartens.nz/Security/login?BackURL=%2Fdev%2Ftasks text/html; charset=utf-8 3671b Log in - Inspired Kindergartens
+- /admin [200] -> https://inspiredkindergartens.nz/Security/login?BackURL=%2Fadmin%2Fpages text/html; charset=utf-8 3673b Log in - Inspired Kindergartens
+- /Security/login [200] text/html; charset=utf-8 3553b Log in - Inspired Kindergartens
+- /_graphql [404] text/html; charset=utf-8 17125b Page not found - Inspired Kindergartens
+- /phpinfo.php [404] text/html; charset=utf-8 17125b Page not found - Inspired Kindergartens
+- /.well-known/security.txt [404] text/html; charset=utf-8 17125b Page not found - Inspired Kindergartens
+- /favicon.ico [404] text/html; charset=utf-8 17125b Page not found - Inspired Kindergartens
+- /ads.txt [404] text/html; charset=utf-8 17125b Page not found - Inspired Kindergartens
+- /humans.txt [404] text/html; charset=utf-8 17125b Page not found - Inspired Kindergartens
+- /images/favicons/site.webmanifest [200] application/manifest+json 468b 
+
+## Pages not 200 (0)
+
+## Pages reached through a redirect (38)
+- /find-a-service -> 302 -> /find-a-service/find-a-center
+- /information -> 302 -> /information/enrolment-process
+- /employment-and-careers -> 302 -> /employment-and-careers/work-with-us
+- /about-us -> 302 -> /about-us/about-us
+- /contact-us -> 302 -> /contact-us/get-in-touch
+- /find-a-service/find-a-center/ -> 301 -> /find-a-service/find-a-center
+- /information/how-much-will-it-cost/ -> 301,302 -> /information/enrolment-process
+- /information/enrolment-process/ -> 301 -> /information/enrolment-process
+- /information/faq-kindergarten/ -> 301 -> /information/faq-kindergarten
+- /find-a-service/homebasededucation -> 302 -> /find-a-service/find-a-center
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/faqs-2/ -> 301 -> /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/faqs-2
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/hoursandfees-2/ -> 301 -> /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/hoursandfees-2
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-philosophy-2/ -> 301 -> /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-philosophy-2
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes/ -> 301 -> /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes
+- /contact-us/enrolment-enquiry/?id=251 -> 301 -> /contact-us/enrolment-enquiry?id=251
+- /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/our-philosophy/ -> 301 -> /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/our-philosophy
+- /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/our-programme/ -> 301 -> /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/our-programme
+- /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/hoursandfees/ -> 301 -> /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/hoursandfees
+- /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/faqs/ -> 301 -> /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/faqs
+- /contact-us/enrolment-enquiry/?id=252 -> 301 -> /contact-us/enrolment-enquiry?id=252
+- /contact-us/enrolment-enquiry/?id=44 -> 301 -> /contact-us/enrolment-enquiry?id=44
+- /information/how-much-will-it-cost-kindergarten/ -> 301 -> /information/how-much-will-it-cost-kindergarten
+- /find-a-service/find-a-center/tauranga-central/tai-o-fenua/our-philosophy-3/ -> 301 -> /find-a-service/find-a-center/tauranga-central/tai-o-fenua/our-philosophy-3
+- /find-a-service/find-a-center/tauranga-central/tai-o-fenua/our-programmes-2/ -> 301 -> /find-a-service/find-a-center/tauranga-central/tai-o-fenua/our-programmes-2
+- /find-a-service/find-a-center/tauranga-central/tai-o-fenua/hoursandfees-3/ -> 301 -> /find-a-service/find-a-center/tauranga-central/tai-o-fenua/hoursandfees-3
+- /find-a-service/find-a-center/tauranga-central/tai-o-fenua/ -> 301 -> /find-a-service/find-a-center/tauranga-central/tai-o-fenua
+- /find-a-service/find-a-center/tauranga-west/katikati-kindergarten/katikaiway/ -> 301 -> /find-a-service/find-a-center/tauranga-west/katikati-kindergarten/katikaiway
+- /find-a-service/find-a-center/tauranga-west -> 302 -> /find-a-service/find-a-center
+- /find-a-service/find-a-center/tauranga-central -> 302 -> /find-a-service/find-a-center
+- /find-a-service/find-a-center/mount-maunganui -> 302 -> /find-a-service/find-a-center
+- /find-a-service/find-a-center/papamoa -> 302 -> /find-a-service/find-a-center
+- /about-us/table-vote -> 302 -> /about-us/about-us
+- /about-us/waiata/ -> 301 -> /about-us/waiata
+- /find-a-service/find-a-center/te-puke -> 302 -> /find-a-service/find-a-center
+- /find-a-service/find-a-center/pukehina-2 -> 302 -> /find-a-service/find-a-center
+- /find-a-service/find-a-center/murupara -> 302 -> /find-a-service/find-a-center
+- /training -> 302 -> /training/training
+- /find-a-service/find-a-center/hauraki -> 302 -> /find-a-service/find-a-center
+
+## In sitemap but not 200 (0)
+
+## Sitemap entries that redirect (14)
+- /find-a-service -> 302 -> /find-a-service/find-a-center
+- /information -> 302 -> /information/enrolment-process
+- /employment-and-careers -> 302 -> /employment-and-careers/work-with-us
+- /about-us -> 302 -> /about-us/about-us
+- /contact-us -> 302 -> /contact-us/get-in-touch
+- /find-a-service/find-a-center/tauranga-west -> 302 -> /find-a-service/find-a-center
+- /find-a-service/find-a-center/tauranga-central -> 302 -> /find-a-service/find-a-center
+- /find-a-service/find-a-center/mount-maunganui -> 302 -> /find-a-service/find-a-center
+- /find-a-service/find-a-center/papamoa -> 302 -> /find-a-service/find-a-center
+- /find-a-service/find-a-center/te-puke -> 302 -> /find-a-service/find-a-center
+- /find-a-service/find-a-center/pukehina-2 -> 302 -> /find-a-service/find-a-center
+- /find-a-service/find-a-center/murupara -> 302 -> /find-a-service/find-a-center
+- /training -> 302 -> /training/training
+- /find-a-service/find-a-center/hauraki -> 302 -> /find-a-service/find-a-center
+
+## Pages no other page links to (found only through the sitemap) (12)
+- /find-a-service/find-a-center/tauranga-central/avenues-kindergarten "Avenues Kindergarten - Inspired Kindergartens"
+- /find-a-service/find-a-center/murupara/karamuramu-kindergarten "Kāramuramu Kindergarten - Inspired Kindergartens"
+- /employment-and-careers/how-to-apply/placement-holder "Placeholder - Inspired Kindergartens"
+- /find-a-service/find-a-center/pukehina-2/otamarakau-kindergarten "Otamarakau Kindergarten - Inspired Kindergartens"
+- /training/training "Training - Inspired Kindergartens"
+- /karamuramu/survey "Kāramuramu Kindergarten Community Survey - Inspired Kindergartens"
+- /contact-us/educatorenquiry-2 "Find out more about the NZ Certificate in Early Childhood Education (Level 4) - Inspired Kindergartens"
+- /about-us/karakia "Karakia - Inspired Kindergartens"
+- /about-us/news "News and announcements - Inspired Kindergartens"
+- /about-us/policiesandprocedures "Policies and Procedures - Inspired Kindergartens"
+- /about-us/national-senior-teachers-hui-2026 "National Senior Teachers Hui 2026 - Inspired Kindergartens"
+- /information/our-new-beginnings-fundraiser-for-gwen-rogers-kindergarten-is-underway "Our 'New Beginnings' fundraiser for Gwen Rogers Kindergarten is underway! - Inspired Kindergartens"
+
+## Pages that cannot be reached by following links from the home page (26)
+- /find-a-service/find-a-center/tauranga-west/te-puna-kindergarten "Te Puna Kindergarten - Inspired Kindergartens" (linked from 1 pages)
+- /find-a-service/find-a-center/tauranga-west/whakamarama-kindergarten "Whakamārama Kindergarten - Inspired Kindergartens" (linked from 2 pages)
+- /find-a-service/find-a-center/tauranga-west/katikati-kindergarten "Katikati Kindergarten - Inspired Kindergartens" (linked from 2 pages)
+- /find-a-service/find-a-center/tauranga-west/katikati-kindergarten/katikaiway "Welcome to our Kati KaiWay - Inspired Kindergartens" (linked from 1 pages)
+- /find-a-service/find-a-center/tauranga-central/avenues-kindergarten "Avenues Kindergarten - Inspired Kindergartens" (linked from 0 pages)
+- /find-a-service/find-a-center/papamoa/papamoa-coast-kindergarten "Pāpāmoa Coast Kindergarten - Inspired Kindergartens" (linked from 1 pages)
+- /find-a-service/find-a-center/papamoa/papamoa-kindergarten "Pāpāmoa Kindergarten - Inspired Kindergartens" (linked from 2 pages)
+- /find-a-service/find-a-center/papamoa/wairakei-kindergarten "Wairakei Kindergarten - Inspired Kindergartens" (linked from 1 pages)
+- /find-a-service/find-a-center/murupara/karamuramu-kindergarten "Kāramuramu Kindergarten - Inspired Kindergartens" (linked from 0 pages)
+- /employment-and-careers/how-to-apply/placement-holder "Placeholder - Inspired Kindergartens" (linked from 0 pages)
+- /find-a-service/find-a-center/pukehina-2/otamarakau-kindergarten "Otamarakau Kindergarten - Inspired Kindergartens" (linked from 0 pages)
+- /training/training "Training - Inspired Kindergartens" (linked from 0 pages)
+- /karamuramu/survey "Kāramuramu Kindergarten Community Survey - Inspired Kindergartens" (linked from 0 pages)
+- /find-a-service/find-a-center/hauraki/thames-coast-kindergarten "Thames Coast Kindergarten - Inspired Kindergartens" (linked from 1 pages)
+- /find-a-service/find-a-center/hauraki/waihi-kindergarten "Waihi Kindergarten - Inspired Kindergartens" (linked from 2 pages)
+- /find-a-service/find-a-center/hauraki/whangamata-kindergarten "Whangamatā Kindergarten - Inspired Kindergartens" (linked from 1 pages)
+- /about-us/auaha-rere-conference-2025 "Auaha Rere Conference 2025 - Inspired Kindergartens" (linked from 4 pages)
+- /about-us/keynotes "Keynote Speakers - Inspired Kindergartens" (linked from 1 pages)
+- /about-us/directions-baypark "Directions - Inspired Kindergartens" (linked from 1 pages)
+- /about-us/waiata "Waiata - Inspired Kindergartens" (linked from 1 pages)
+- /contact-us/educatorenquiry-2 "Find out more about the NZ Certificate in Early Childhood Education (Level 4) - Inspired Kindergartens" (linked from 0 pages)
+- /about-us/karakia "Karakia - Inspired Kindergartens" (linked from 0 pages)
+- /about-us/news "News and announcements - Inspired Kindergartens" (linked from 0 pages)
+- /about-us/policiesandprocedures "Policies and Procedures - Inspired Kindergartens" (linked from 0 pages)
+- /about-us/national-senior-teachers-hui-2026 "National Senior Teachers Hui 2026 - Inspired Kindergartens" (linked from 0 pages)
+- /information/our-new-beginnings-fundraiser-for-gwen-rogers-kindergarten-is-underway "Our 'New Beginnings' fundraiser for Gwen Rogers Kindergarten is underway! - Inspired Kindergartens" (linked from 0 pages)
+
+## Pages missing from sitemap (0)
+
+## Inbound link counts (fewest first) (60)
+- 0 <- /find-a-service/find-a-center/tauranga-central/avenues-kindergarten
+- 0 <- /find-a-service/find-a-center/murupara/karamuramu-kindergarten
+- 0 <- /employment-and-careers/how-to-apply/placement-holder
+- 0 <- /find-a-service/find-a-center/pukehina-2/otamarakau-kindergarten
+- 0 <- /training/training
+- 0 <- /karamuramu/survey
+- 0 <- /contact-us/educatorenquiry-2
+- 0 <- /about-us/karakia
+- 0 <- /about-us/news
+- 0 <- /about-us/policiesandprocedures
+- 0 <- /about-us/national-senior-teachers-hui-2026
+- 0 <- /information/our-new-beginnings-fundraiser-for-gwen-rogers-kindergarten-is-underway
+- 1 <- /home/education-subpage
+- 1 <- /home/environment
+- 1 <- /home/community
+- 1 <- /home/affordability
+- 1 <- /employment-and-careers/how-to-apply/how-to-apply-kindergarten-3
+- 1 <- /employment-and-careers/how-to-apply/how-to-apply-kindergarten
+- 1 <- /employment-and-careers/how-to-apply/how-to-apply-kindergarten-2
+- 1 <- /contact-us/get-in-touch?teamMemberId=1
+- 1 <- /contact-us/get-in-touch?teamMemberId=3
+- 1 <- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-philosophy-2
+- 1 <- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes
+- 1 <- /contact-us/enrolment-enquiry?id=251
+- 1 <- /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/our-philosophy
+- 1 <- /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/our-programme
+- 1 <- /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/faqs
+- 1 <- /contact-us/enrolment-enquiry?id=252
+- 1 <- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes/patangaroa
+- 1 <- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes/terehu
+- 1 <- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes/tohora
+- 1 <- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes/wheke
+- 1 <- /contact-us/enrolment-enquiry?id=44
+- 1 <- /find-a-service/find-a-center/mount-maunganui/arataki-kindergarten
+- 1 <- /find-a-service/find-a-center/tauranga-central/tai-o-fenua/our-philosophy-3
+- 1 <- /find-a-service/find-a-center/tauranga-central/tai-o-fenua/our-programmes-2
+- 1 <- /find-a-service/find-a-center/tauranga-central/tai-o-fenua/hoursandfees-3
+- 1 <- /find-a-service/find-a-center/tauranga-central/welcome-bay-kindergarten
+- 1 <- /find-a-service/find-a-center/te-puke/te-puke-kindergarten
+- 1 <- /find-a-service/find-a-center/tauranga-west/te-puna-kindergarten
+- 1 <- /find-a-service/find-a-center/tauranga-west/katikati-kindergarten/katikaiway
+- 1 <- /find-a-service/find-a-center/papamoa/papamoa-coast-kindergarten
+- 1 <- /find-a-service/find-a-center/papamoa/wairakei-kindergarten
+- 1 <- /find-a-service/find-a-center/hauraki/thames-coast-kindergarten
+- 1 <- /find-a-service/find-a-center/hauraki/whangamata-kindergarten
+- 1 <- /about-us/keynotes
+- 1 <- /about-us/directions-baypark
+- 1 <- /about-us/waiata
+- 2 <- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/hoursandfees-2
+- 2 <- /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/hoursandfees
+- 2 <- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/faqs-2
+- 2 <- /find-a-service/find-a-center/tauranga-central/maungatapu-kindergarten
+- 2 <- /find-a-service/find-a-center/tauranga-central/otumoetai-kindergarten
+- 2 <- /find-a-service/find-a-center/mount-maunganui/gwen-rogers-mount-maunganui-kindergarten
+- 2 <- /find-a-service/find-a-center/tauranga-central/maungaarangi-kindergarten
+- 2 <- /find-a-service/find-a-center/tauranga-central/matua-kindergarten
+- 2 <- /find-a-service/find-a-center/tauranga-central/maarawaewae-kindergarten
+- 2 <- /find-a-service/find-a-center/te-puke/paengaroa-kindergarten
+- 2 <- /find-a-service/find-a-center/tauranga-central/brookfieldkindergarten
+- 2 <- /find-a-service/find-a-center/tauranga-west/whakamarama-kindergarten
+
+## Broken internal page links (0)
+
+## Internal links that redirect (38)
+- /find-a-service -> /find-a-service/find-a-center linked from: / ("Find a Service"); /find-a-service/find-a-center ("Find a Service"); /information/enrolment-process ("Find a Service"); /information/how-much-will-it-cost-kindergarten ("Find a Service")
+- /information -> /information/enrolment-process linked from: / ("Information"); /find-a-service/find-a-center ("Information"); /information/enrolment-process ("Information"); /information/how-much-will-it-cost-kindergarten ("Information")
+- /employment-and-careers -> /employment-and-careers/work-with-us linked from: / ("Careers"); /find-a-service/find-a-center ("Careers"); /information/enrolment-process ("Careers"); /information/how-much-will-it-cost-kindergarten ("Careers")
+- /about-us -> /about-us/about-us linked from: / ("About Us"); /find-a-service/find-a-center ("About Us"); /information/enrolment-process ("About Us"); /information/how-much-will-it-cost-kindergarten ("About Us")
+- /contact-us -> /contact-us/get-in-touch linked from: / ("Contact Us"); /find-a-service/find-a-center ("Contact Us"); /information/enrolment-process ("Contact Us"); /information/how-much-will-it-cost-kindergarten ("Contact Us")
+- /find-a-service/find-a-center/ -> /find-a-service/find-a-center linked from: /information/kindergarten ("Find your local kindergarten")
+- /information/how-much-will-it-cost/ -> /information/enrolment-process linked from: /information/kindergarten ("How much will it cost")
+- /information/enrolment-process/ -> /information/enrolment-process linked from: /information/kindergarten ("Enrolment process")
+- /information/faq-kindergarten/ -> /information/faq-kindergarten linked from: /information/kindergarten ("Frequently asked questions")
+- /find-a-service/homebasededucation -> /find-a-service/find-a-center linked from: /home/education-subpage ("click here"); /home/environment ("click here")
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/faqs-2/ -> /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/faqs-2 linked from: /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten ("OSCAR after school care"); /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten (""); /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten ("OSCAR Before & After School Care")
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/hoursandfees-2/ -> /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/hoursandfees-2 linked from: /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten (""); /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten ("Hours & Fees")
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-philosophy-2/ -> /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-philosophy-2 linked from: /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten (""); /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten ("Our Philosophy")
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes/ -> /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes linked from: /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten (""); /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten ("Our Programmes")
+- /contact-us/enrolment-enquiry/?id=251 -> /contact-us/enrolment-enquiry?id=251 linked from: /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten ("Enrol now"); /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten ("Join us")
+- /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/our-philosophy/ -> /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/our-philosophy linked from: /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten (""); /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten ("Our Philosophy")
+- /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/our-programme/ -> /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/our-programme linked from: /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten (""); /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten ("Our Programme")
+- /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/hoursandfees/ -> /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/hoursandfees linked from: /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten (""); /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten ("Hours & Fees")
+- /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/faqs/ -> /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/faqs linked from: /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten (""); /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten ("FAQs")
+- /contact-us/enrolment-enquiry/?id=252 -> /contact-us/enrolment-enquiry?id=252 linked from: /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten ("Enrol now"); /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten ("Join us")
+- /contact-us/enrolment-enquiry/?id=44 -> /contact-us/enrolment-enquiry?id=44 linked from: /find-a-service/find-a-center/tauranga-central/maungatapu-kindergarten ("Enrol now"); /find-a-service/find-a-center/tauranga-central/maungatapu-kindergarten ("Join us")
+- /information/how-much-will-it-cost-kindergarten/ -> /information/how-much-will-it-cost-kindergarten linked from: /find-a-service/find-a-center/mount-maunganui/gwen-rogers-mount-maunganui-kindergarten ("donations"); /find-a-service/find-a-center/mount-maunganui/gwen-rogers-mount-maunganui-kindergarten ("We are a donation-based kindergarten, click here to find out more about the average donations we rec"); /find-a-service/find-a-center/tauranga-central/maungaarangi-kindergarten ("donations"); /find-a-service/find-a-center/tauranga-central/maungaarangi-kindergarten ("We are a donation-based kindergarten, click here to find out more about the average donations we rec")
+- /find-a-service/find-a-center/tauranga-central/tai-o-fenua/our-philosophy-3/ -> /find-a-service/find-a-center/tauranga-central/tai-o-fenua/our-philosophy-3 linked from: /find-a-service/find-a-center/tauranga-central/tai-o-fenua ("Our Philosophy")
+- /find-a-service/find-a-center/tauranga-central/tai-o-fenua/our-programmes-2/ -> /find-a-service/find-a-center/tauranga-central/tai-o-fenua/our-programmes-2 linked from: /find-a-service/find-a-center/tauranga-central/tai-o-fenua ("Our Curriculum")
+- /find-a-service/find-a-center/tauranga-central/tai-o-fenua/hoursandfees-3/ -> /find-a-service/find-a-center/tauranga-central/tai-o-fenua/hoursandfees-3 linked from: /find-a-service/find-a-center/tauranga-central/tai-o-fenua ("Hours and Donations")
+- /find-a-service/find-a-center/tauranga-central/tai-o-fenua/ -> /find-a-service/find-a-center/tauranga-central/tai-o-fenua linked from: /find-a-service/find-a-center/tauranga-central/tai-o-fenua/our-philosophy-3 ("Back to main page"); /find-a-service/find-a-center/tauranga-central/tai-o-fenua/our-programmes-2 ("Back to main page"); /find-a-service/find-a-center/tauranga-central/tai-o-fenua/hoursandfees-3 ("Back to main page")
+- /find-a-service/find-a-center/tauranga-west/katikati-kindergarten/katikaiway/ -> /find-a-service/find-a-center/tauranga-west/katikati-kindergarten/katikaiway linked from: /find-a-service/find-a-center/tauranga-west/katikati-kindergarten ("> We also initiated the community project, Kati KaiWay - an edible walkway that belongs to all!")
+- /find-a-service/find-a-center/tauranga-west -> /find-a-service/find-a-center linked from: 
+- /find-a-service/find-a-center/tauranga-central -> /find-a-service/find-a-center linked from: 
+- /find-a-service/find-a-center/mount-maunganui -> /find-a-service/find-a-center linked from: 
+- /find-a-service/find-a-center/papamoa -> /find-a-service/find-a-center linked from: 
+- /about-us/table-vote -> /about-us/about-us linked from: /about-us/auaha-rere-conference-2025 ("> Table Vote")
+- /about-us/waiata/ -> /about-us/waiata linked from: /about-us/auaha-rere-conference-2025 ("> Waiata")
+- /find-a-service/find-a-center/te-puke -> /find-a-service/find-a-center linked from: 
+- /find-a-service/find-a-center/pukehina-2 -> /find-a-service/find-a-center linked from: 
+- /find-a-service/find-a-center/murupara -> /find-a-service/find-a-center linked from: 
+- /training -> /training/training linked from: 
+- /find-a-service/find-a-center/hauraki -> /find-a-service/find-a-center linked from: 
+
+## Broken internal files (0)
+
+## Outside links that failed (4)
+- http://employment-and-careers/work-with-us/ [0] Error: getaddrinfo ENOTFOUND employment-and-careers on 1: /employment-and-careers/vacancies
+- https://teachingcouncil.nz/sites/default/files/Leadership_Capability_Framework.pdf [404]  on 1: /employment-and-careers/how-to-apply/how-to-apply-kindergarten-3
+- https://inspiredkindergartens.formstack.com/forms/k_ramuramu_kindergarten_community_survey [404]  on 1: /karamuramu/survey
+- https://inspiredkindergartens.formstack.com/forms/national_senior_teachers_conference_2026 [404]  on 1: /about-us/national-senior-teachers-hui-2026
+
+## Outside links that redirect (6)
+- https://facebook.com/Inspiredkindergartens/?__tn__=CH-R -> https://www.facebook.com/Inspiredkindergartens/?__tn__=CH-R on 87
+- http://parents.education.govt.nz/early-learning/early-childhood-education/20-hours-ece-2/ -> https://www.education.govt.nz/parents-and-caregivers on 1
+- https://www.plunket.org.nz/your-child/2-5-years/health-and-daily-care/toilet-training-your-child/ -> https://www.plunket.org.nz/caring-for-your-child/hygiene-and-daily-care/poos-nappies-and-toilet/toilet-learning-and-your-child/ on 1
+- https://www.ero.govt.nz/review-reports/whakamarama-and-districts-kindergarten-31-01-2019/ -> https://www.ero.govt.nz/review-reports on 1
+- https://www.facebook.com/profile.php?id=100064362922732 -> https://www.facebook.com/people/Kati-KaiWay/100064362922732/ on 1
+- https://www.hotelarmitage.co.nz/ -> https://www.mercuretauranga.co.nz/ on 1
+
+## Missing or empty meta description (87)
+- /
+- /find-a-service/find-a-center
+- /information/enrolment-process
+- /information/how-much-will-it-cost-kindergarten
+- /information/kindergarten
+- /information/faq-kindergarten
+- /information/gosh-faq
+- /information/press-releases
+- /information/thames-coast-kindergarten-faq
+- /employment-and-careers/work-with-us
+- /employment-and-careers/how-to-apply
+- /employment-and-careers/vacancies
+- /about-us/about-us
+- /about-us/philosophy-and-values
+- /about-us/our-team
+- /about-us/annualreport2023
+- /about-us/privacy-policy
+- /contact-us/get-in-touch
+- /contact-us/enrolment-enquiry
+- /home/education-subpage
+- /home/environment
+- /home/community
+- /home/affordability
+- /contact-us/get-in-touch?teamMemberId=-1
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten
+- /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/hoursandfees-2
+- /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/hoursandfees
+- /employment-and-careers/how-to-apply/how-to-apply-kindergarten-3
+- /employment-and-careers/how-to-apply/how-to-apply-kindergarten
+- /employment-and-careers/how-to-apply/how-to-apply-kindergarten-2
+- /contact-us/get-in-touch?teamMemberId=1
+- /contact-us/get-in-touch?teamMemberId=3
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/faqs-2
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-philosophy-2
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes
+- /contact-us/enrolment-enquiry?id=251
+- /find-a-service/find-a-center/tauranga-central/maungatapu-kindergarten
+- /find-a-service/find-a-center/tauranga-central/otumoetai-kindergarten
+- /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/our-philosophy
+- /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/our-programme
+- /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/faqs
+- /contact-us/enrolment-enquiry?id=252
+- /find-a-service/find-a-center/mount-maunganui/gwen-rogers-mount-maunganui-kindergarten
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes/patangaroa
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes/terehu
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes/tohora
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes/wheke
+- /contact-us/enrolment-enquiry?id=44
+- /find-a-service/find-a-center/tauranga-central/maungaarangi-kindergarten
+- /find-a-service/find-a-center/tauranga-central/tai-o-fenua
+- /find-a-service/find-a-center/mount-maunganui/arataki-kindergarten
+- /find-a-service/find-a-center/tauranga-central/matua-kindergarten
+- /find-a-service/find-a-center/tauranga-central/tai-o-fenua/our-philosophy-3
+- /find-a-service/find-a-center/tauranga-central/tai-o-fenua/our-programmes-2
+- /find-a-service/find-a-center/tauranga-central/tai-o-fenua/hoursandfees-3
+- /find-a-service/find-a-center/tauranga-central/welcome-bay-kindergarten
+- /find-a-service/find-a-center/tauranga-central/maarawaewae-kindergarten
+- /find-a-service/find-a-center/te-puke/paengaroa-kindergarten
+- /find-a-service/find-a-center/tauranga-central/brookfieldkindergarten
+- /find-a-service/find-a-center/te-puke/te-puke-kindergarten
+- /find-a-service/find-a-center/tauranga-west/te-puna-kindergarten
+- /find-a-service/find-a-center/tauranga-west/whakamarama-kindergarten
+- /find-a-service/find-a-center/tauranga-west/katikati-kindergarten
+- /find-a-service/find-a-center/tauranga-west/katikati-kindergarten/katikaiway
+- /find-a-service/find-a-center/tauranga-central/avenues-kindergarten
+- /find-a-service/find-a-center/papamoa/papamoa-coast-kindergarten
+- /find-a-service/find-a-center/papamoa/papamoa-kindergarten
+- /find-a-service/find-a-center/papamoa/wairakei-kindergarten
+- /find-a-service/find-a-center/murupara/karamuramu-kindergarten
+- /employment-and-careers/how-to-apply/placement-holder
+- /find-a-service/find-a-center/pukehina-2/otamarakau-kindergarten
+- /training/training
+- /karamuramu/survey
+- /find-a-service/find-a-center/hauraki/thames-coast-kindergarten
+- /find-a-service/find-a-center/hauraki/waihi-kindergarten
+- /find-a-service/find-a-center/hauraki/whangamata-kindergarten
+- /about-us/auaha-rere-conference-2025
+- /about-us/keynotes
+- /about-us/directions-baypark
+- /about-us/waiata
+- /contact-us/educatorenquiry-2
+- /about-us/karakia
+- /about-us/news
+- /about-us/policiesandprocedures
+- /about-us/national-senior-teachers-hui-2026
+- /information/our-new-beginnings-fundraiser-for-gwen-rogers-kindergarten-is-underway
+
+## Meta description over 160 characters (0)
+
+## Meta description under 50 characters (0)
+
+## Duplicate meta descriptions (0)
+
+## Title missing (0)
+
+## Title over 60 characters (7)
+- /employment-and-careers/how-to-apply/how-to-apply-kindergarten-2 "How to apply > Non teaching position - Inspired Kindergartens"
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/faqs-2 "OPEYS OSCAR Before School and After School Programme - Inspired Kindergartens"
+- /find-a-service/find-a-center/mount-maunganui/gwen-rogers-mount-maunganui-kindergarten "Gwen Rogers Mount Maunganui Kindergarten - Inspired Kindergartens"
+- /find-a-service/find-a-center/tauranga-central/maungaarangi-kindergarten "Maungaarangi Kindergarten and Whānau Centre - Inspired Kindergartens"
+- /karamuramu/survey "Kāramuramu Kindergarten Community Survey - Inspired Kindergartens"
+- /contact-us/educatorenquiry-2 "Find out more about the NZ Certificate in Early Childhood Education (Level 4) - Inspired Kindergartens"
+- /information/our-new-beginnings-fundraiser-for-gwen-rogers-kindergarten-is-underway "Our 'New Beginnings' fundraiser for Gwen Rogers Kindergarten is underway! - Inspired Kindergartens"
+
+## Duplicate titles (4)
+- "Get in touch - Inspired Kindergartens": /contact-us/get-in-touch, /contact-us/get-in-touch?teamMemberId=-1, /contact-us/get-in-touch?teamMemberId=1, /contact-us/get-in-touch?teamMemberId=3
+- "Enrolment Enquiry - Inspired Kindergartens": /contact-us/enrolment-enquiry, /contact-us/enrolment-enquiry?id=251, /contact-us/enrolment-enquiry?id=252, /contact-us/enrolment-enquiry?id=44
+- "Hours and Fees - Inspired Kindergartens": /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/hoursandfees-2, /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/hoursandfees
+- "Our Philosophy - Inspired Kindergartens": /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-philosophy-2, /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/our-philosophy, /find-a-service/find-a-center/tauranga-central/tai-o-fenua/our-philosophy-3
+
+## Duplicate main content (2)
+- "fe52ece8c23c": /contact-us/get-in-touch, /contact-us/get-in-touch?teamMemberId=-1, /contact-us/get-in-touch?teamMemberId=1, /contact-us/get-in-touch?teamMemberId=3
+- "e5546bc92066": /contact-us/enrolment-enquiry, /contact-us/enrolment-enquiry?id=251, /contact-us/enrolment-enquiry?id=252, /contact-us/enrolment-enquiry?id=44
+
+## No h1 (45)
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten
+- /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/hoursandfees-2
+- /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/hoursandfees
+- /employment-and-careers/how-to-apply/how-to-apply-kindergarten-3
+- /employment-and-careers/how-to-apply/how-to-apply-kindergarten
+- /employment-and-careers/how-to-apply/how-to-apply-kindergarten-2
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/faqs-2
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-philosophy-2
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes
+- /find-a-service/find-a-center/tauranga-central/maungatapu-kindergarten
+- /find-a-service/find-a-center/tauranga-central/otumoetai-kindergarten
+- /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/our-philosophy
+- /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/our-programme
+- /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/faqs
+- /find-a-service/find-a-center/mount-maunganui/gwen-rogers-mount-maunganui-kindergarten
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes/patangaroa
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes/terehu
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes/tohora
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes/wheke
+- /find-a-service/find-a-center/tauranga-central/maungaarangi-kindergarten
+- /find-a-service/find-a-center/tauranga-central/tai-o-fenua
+- /find-a-service/find-a-center/mount-maunganui/arataki-kindergarten
+- /find-a-service/find-a-center/tauranga-central/matua-kindergarten
+- /find-a-service/find-a-center/tauranga-central/tai-o-fenua/our-philosophy-3
+- /find-a-service/find-a-center/tauranga-central/tai-o-fenua/our-programmes-2
+- /find-a-service/find-a-center/tauranga-central/tai-o-fenua/hoursandfees-3
+- /find-a-service/find-a-center/tauranga-central/welcome-bay-kindergarten
+- /find-a-service/find-a-center/tauranga-central/maarawaewae-kindergarten
+- /find-a-service/find-a-center/te-puke/paengaroa-kindergarten
+- /find-a-service/find-a-center/tauranga-central/brookfieldkindergarten
+- /find-a-service/find-a-center/te-puke/te-puke-kindergarten
+- /find-a-service/find-a-center/tauranga-west/te-puna-kindergarten
+- /find-a-service/find-a-center/tauranga-west/whakamarama-kindergarten
+- /find-a-service/find-a-center/tauranga-west/katikati-kindergarten
+- /find-a-service/find-a-center/tauranga-central/avenues-kindergarten
+- /find-a-service/find-a-center/papamoa/papamoa-coast-kindergarten
+- /find-a-service/find-a-center/papamoa/papamoa-kindergarten
+- /find-a-service/find-a-center/papamoa/wairakei-kindergarten
+- /find-a-service/find-a-center/murupara/karamuramu-kindergarten
+- /find-a-service/find-a-center/pukehina-2/otamarakau-kindergarten
+- /find-a-service/find-a-center/hauraki/thames-coast-kindergarten
+- /find-a-service/find-a-center/hauraki/waihi-kindergarten
+- /find-a-service/find-a-center/hauraki/whangamata-kindergarten
+- /about-us/national-senior-teachers-hui-2026
+
+## More than one h1 (9)
+- /: "Making the Early Years Count" | "Making the Early Years Count"
+- /information/enrolment-process: "Enrolment Process" | "What to do"
+- /information/how-much-will-it-cost-kindergarten: "How much will it cost?" | "Kindergarten" | "All Day Kindergartens"
+- /information/thames-coast-kindergarten-faq: "Thames Coast Kindergarten FAQ" | "ABOUT US"
+- /about-us/philosophy-and-values: "Vision Purpose & Values" | "Vision" | "Purpose" | "Values"
+- /home/education-subpage: "Education" | "Kindergarten" | "Home Based Education"
+- /home/environment: "Environment" | "Kindergarten" | "Home Based Education"
+- /home/affordability: "Affordability" | "Kindergarten" | "Home Based Education"
+- /employment-and-careers/how-to-apply/placement-holder: "Placeholder" | "Placeholder Attachment"
+
+## Heading levels skipped (48)
+- /information/kindergarten: h1 -> h6 ("Hours")
+- /information/faq-kindergarten: h1 -> h4 ("What is a kindergarten?")
+- /employment-and-careers/work-with-us: h1 -> h3 ("Why work with us?"); h3 -> h6 ("For more information:")
+- /employment-and-careers/vacancies: h1 -> h4 ("Latest Job Listing:")
+- /about-us/philosophy-and-values: h1 -> h3 ("Manaakitanga - Care and Respect")
+- /about-us/our-team: h1 -> h4 ("Peter Monteith")
+- /about-us/privacy-policy: h1 -> h5 ("INTRODUCTION")
+- /home/education-subpage: h1 -> h6 ("For more information:"); h1 -> h6 ("For more information:")
+- /home/environment: h1 -> h6 ("For more information:"); h1 -> h6 ("For more information:")
+- /home/affordability: h1 -> h6 ("For more information:"); h1 -> h6 ("For more information:")
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten: h2 -> h4 ("Not the service for you?")
+- /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten: h2 -> h4 ("Not the service for you?")
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/hoursandfees-2: h2 -> h5 ("OSCARS Before and After School Care Hours")
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/faqs-2: h2 -> h4 ("Contact us")
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-philosophy-2: h2 -> h4 ("Contact us")
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes: h2 -> h4 ("Patangaroa (Starfish)")
+- /find-a-service/find-a-center/tauranga-central/maungatapu-kindergarten: h2 -> h4 ("Not the service for you?")
+- /find-a-service/find-a-center/tauranga-central/otumoetai-kindergarten: h2 -> h4 ("Not the service for you?")
+- /find-a-service/find-a-center/mount-maunganui/gwen-rogers-mount-maunganui-kindergarten: h2 -> h4 ("Not the service for you?")
+- /find-a-service/find-a-center/tauranga-central/maungaarangi-kindergarten: h2 -> h4 ("Not the service for you?")
+- /find-a-service/find-a-center/tauranga-central/tai-o-fenua: h2 -> h4 ("Not the service for you?")
+- /find-a-service/find-a-center/mount-maunganui/arataki-kindergarten: h2 -> h4 ("Not the service for you?")
+- /find-a-service/find-a-center/tauranga-central/matua-kindergarten: h2 -> h4 ("Not the service for you?")
+- /find-a-service/find-a-center/tauranga-central/tai-o-fenua/our-philosophy-3: h2 -> h4 ("Family")
+- /find-a-service/find-a-center/tauranga-central/welcome-bay-kindergarten: h2 -> h4 ("Not the service for you?")
+- /find-a-service/find-a-center/tauranga-central/maarawaewae-kindergarten: h2 -> h4 ("Not the service for you?")
+- /find-a-service/find-a-center/te-puke/paengaroa-kindergarten: h2 -> h4 ("Not the service for you?")
+- /find-a-service/find-a-center/tauranga-central/brookfieldkindergarten: h2 -> h4 ("Not the service for you?")
+- /find-a-service/find-a-center/te-puke/te-puke-kindergarten: h2 -> h4 ("Not the service for you?")
+- /find-a-service/find-a-center/tauranga-west/te-puna-kindergarten: h2 -> h4 ("Not the service for you?")
+- /find-a-service/find-a-center/tauranga-west/whakamarama-kindergarten: h2 -> h4 ("Not the service for you?")
+- /find-a-service/find-a-center/tauranga-west/katikati-kindergarten: h2 -> h4 ("Not the service for you?")
+- /find-a-service/find-a-center/tauranga-central/avenues-kindergarten: h2 -> h4 ("Not the service for you?")
+- /find-a-service/find-a-center/papamoa/papamoa-coast-kindergarten: h2 -> h4 ("Not the service for you?")
+- /find-a-service/find-a-center/papamoa/papamoa-kindergarten: h2 -> h4 ("Not the service for you?")
+- /find-a-service/find-a-center/papamoa/wairakei-kindergarten: h2 -> h4 ("Not the service for you?")
+- /find-a-service/find-a-center/murupara/karamuramu-kindergarten: h2 -> h4 ("Not the service for you?")
+- /find-a-service/find-a-center/pukehina-2/otamarakau-kindergarten: h2 -> h4 ("Not the service for you?")
+- /find-a-service/find-a-center/hauraki/thames-coast-kindergarten: h2 -> h4 ("Not the service for you?")
+- /find-a-service/find-a-center/hauraki/waihi-kindergarten: h2 -> h4 ("Not the service for you?")
+- /find-a-service/find-a-center/hauraki/whangamata-kindergarten: h2 -> h4 ("Not the service for you?")
+- /about-us/auaha-rere-conference-2025: h1 -> h4 ("Innovate Today, Create Tomorrow")
+- /about-us/directions-baypark: h1 -> h3 ("Getting to Baypark")
+- /about-us/waiata: h1 -> h3 ("Your Waiata Selection")
+- /about-us/karakia: h1 -> h3 ("Karakia")
+- /about-us/news: h1 -> h3 ("Invitation to parents: Annual General Meeting 28 N")
+- /about-us/policiesandprocedures: h1 -> h5 ("OUR POLICIES")
+- /information/our-new-beginnings-fundraiser-for-gwen-rogers-kindergarten-is-underway: h1 -> h5 ("Our Parent Fundraising Committee")
+
+## No canonical link (87)
+- /
+- /find-a-service/find-a-center
+- /information/enrolment-process
+- /information/how-much-will-it-cost-kindergarten
+- /information/kindergarten
+- /information/faq-kindergarten
+- /information/gosh-faq
+- /information/press-releases
+- /information/thames-coast-kindergarten-faq
+- /employment-and-careers/work-with-us
+- /employment-and-careers/how-to-apply
+- /employment-and-careers/vacancies
+- /about-us/about-us
+- /about-us/philosophy-and-values
+- /about-us/our-team
+- ... and 72 more
+
+## No Open Graph tags (87)
+- /
+- /find-a-service/find-a-center
+- /information/enrolment-process
+- /information/how-much-will-it-cost-kindergarten
+- /information/kindergarten
+- /information/faq-kindergarten
+- /information/gosh-faq
+- /information/press-releases
+- /information/thames-coast-kindergarten-faq
+- /employment-and-careers/work-with-us
+- /employment-and-careers/how-to-apply
+- /employment-and-careers/vacancies
+- /about-us/about-us
+- /about-us/philosophy-and-values
+- /about-us/our-team
+- ... and 72 more
+
+## No structured data (JSON-LD) (87)
+- /
+- /find-a-service/find-a-center
+- /information/enrolment-process
+- /information/how-much-will-it-cost-kindergarten
+- /information/kindergarten
+- /information/faq-kindergarten
+- /information/gosh-faq
+- /information/press-releases
+- /information/thames-coast-kindergarten-faq
+- /employment-and-careers/work-with-us
+- /employment-and-careers/how-to-apply
+- /employment-and-careers/vacancies
+- /about-us/about-us
+- /about-us/philosophy-and-values
+- /about-us/our-team
+- ... and 72 more
+
+## Robots meta present (0)
+
+## No lang attribute (0)
+
+## No viewport (0)
+
+## Thin pages (under 120 words in main) (17)
+- /find-a-service/find-a-center (10 words) "Browse by location - Inspired Kindergartens"
+- /information/press-releases (45 words) "Press Releases - Inspired Kindergartens"
+- /employment-and-careers/how-to-apply (33 words) "How to apply - Inspired Kindergartens"
+- /employment-and-careers/vacancies (64 words) "Vacancies - Inspired Kindergartens"
+- /about-us/philosophy-and-values (94 words) "Vision Purpose & Values - Inspired Kindergartens"
+- /about-us/annualreport2023 (31 words) "Annual Report - Inspired Kindergartens"
+- /contact-us/enrolment-enquiry (109 words) "Enrolment Enquiry - Inspired Kindergartens"
+- /home/community (72 words) "Community - Inspired Kindergartens"
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-philosophy-2 (97 words) "Our Philosophy - Inspired Kindergartens"
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes (95 words) "Our Programmes - Inspired Kindergartens"
+- /contact-us/enrolment-enquiry?id=251 (109 words) "Enrolment Enquiry - Inspired Kindergartens"
+- /contact-us/enrolment-enquiry?id=252 (109 words) "Enrolment Enquiry - Inspired Kindergartens"
+- /contact-us/enrolment-enquiry?id=44 (109 words) "Enrolment Enquiry - Inspired Kindergartens"
+- /employment-and-careers/how-to-apply/placement-holder (3 words) "Placeholder - Inspired Kindergartens"
+- /training/training (6 words) "Training - Inspired Kindergartens"
+- /about-us/policiesandprocedures (63 words) "Policies and Procedures - Inspired Kindergartens"
+- /about-us/national-senior-teachers-hui-2026 (85 words) "National Senior Teachers Hui 2026 - Inspired Kindergartens"
+
+## Images with no alt attribute (29)
+- /: 1 of 9 e.g. /assets/Uploads/INS7970-Homepage-Map-Graphic-Update-2026-Feb-v2.png
+- /about-us/philosophy-and-values: 4 of 6 e.g. /assets/value-goal-images/values-manaakitanga-large__FocusFillWyIwLjAwIiwiMC4wMCIsNTAwLDUwMF0.png
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten: 2 of 8 e.g. /assets/Uploads/banner-opeys.png
+- /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten: 2 of 8 e.g. /assets/Uploads/banner-maunganui.png
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes: 4 of 6 e.g. /assets/Uploads/Icons-for-OPEYS-01-v3.png
+- /find-a-service/find-a-center/tauranga-central/maungatapu-kindergarten: 3 of 5 e.g. /assets/Uploads/banner-maungatapu-v2.png
+- /find-a-service/find-a-center/tauranga-central/otumoetai-kindergarten: 3 of 5 e.g. /assets/banners/banner-otumoetai.png
+- /find-a-service/find-a-center/mount-maunganui/gwen-rogers-mount-maunganui-kindergarten: 3 of 5 e.g. /assets/Uploads/banner-gwen-rogers.png
+- /find-a-service/find-a-center/tauranga-central/maungaarangi-kindergarten: 3 of 5 e.g. /assets/banners/banner-maungaarangi.png
+- /find-a-service/find-a-center/tauranga-central/tai-o-fenua: 3 of 8 e.g. /assets/Uploads/banner-tai-o-fenua.png
+- /find-a-service/find-a-center/mount-maunganui/arataki-kindergarten: 3 of 5 e.g. /assets/banners/banner-arataki-v2.png
+- /find-a-service/find-a-center/tauranga-central/matua-kindergarten: 3 of 5 e.g. /assets/banners/banner-matua.png
+- /find-a-service/find-a-center/tauranga-central/welcome-bay-kindergarten: 1 of 3 e.g. /assets/Uploads/banner-welcome-bay.png
+- /find-a-service/find-a-center/tauranga-central/maarawaewae-kindergarten: 3 of 5 e.g. /assets/Uploads/banner-maarawaewae.png
+- /find-a-service/find-a-center/te-puke/paengaroa-kindergarten: 4 of 6 e.g. /assets/banners/banner-paengaroa.png
+- /find-a-service/find-a-center/tauranga-central/brookfieldkindergarten: 3 of 5 e.g. /assets/banners/banner-brookfield-v2.png
+- /find-a-service/find-a-center/te-puke/te-puke-kindergarten: 3 of 5 e.g. /assets/banners/banner-te-puke.png
+- /find-a-service/find-a-center/tauranga-west/te-puna-kindergarten: 6 of 8 e.g. /assets/banners/banner-te-puna.png
+- /find-a-service/find-a-center/tauranga-west/whakamarama-kindergarten: 4 of 6 e.g. /assets/banners/banner-whakamarama.png
+- /find-a-service/find-a-center/tauranga-west/katikati-kindergarten: 3 of 5 e.g. /assets/banners/banner-katikati.png
+- /find-a-service/find-a-center/tauranga-central/avenues-kindergarten: 4 of 6 e.g. /assets/banners/banner-avenues.png
+- /find-a-service/find-a-center/papamoa/papamoa-coast-kindergarten: 3 of 5 e.g. /assets/banners/banner-papamoa-coast.png
+- /find-a-service/find-a-center/papamoa/papamoa-kindergarten: 4 of 6 e.g. /assets/banners/banner-papamoa.png
+- /find-a-service/find-a-center/papamoa/wairakei-kindergarten: 3 of 5 e.g. /assets/banners/banner-wairakei.png
+- /find-a-service/find-a-center/murupara/karamuramu-kindergarten: 3 of 5 e.g. /assets/Uploads/banner-karamuramu.png
+- /find-a-service/find-a-center/pukehina-2/otamarakau-kindergarten: 3 of 5 e.g. /assets/banners/banner-otamarakau.png
+- /find-a-service/find-a-center/hauraki/thames-coast-kindergarten: 3 of 5 e.g. /assets/banners/banner-thames-coast-v2.png
+- /find-a-service/find-a-center/hauraki/waihi-kindergarten: 3 of 5 e.g. /assets/banners/banner-waihi-v2.png
+- /find-a-service/find-a-center/hauraki/whangamata-kindergarten: 4 of 6 e.g. /assets/banners/banner-whangamata.png
+
+## Images with empty alt (10)
+- /: 4 of 9
+- /information/gosh-faq: 1 of 3
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten: 4 of 8
+- /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten: 4 of 8
+- /employment-and-careers/how-to-apply/how-to-apply-kindergarten-3: 1 of 3
+- /employment-and-careers/how-to-apply/how-to-apply-kindergarten-2: 2 of 4
+- /find-a-service/find-a-center/tauranga-west/katikati-kindergarten/katikaiway: 1 of 3
+- /about-us/keynotes: 5 of 7
+- /about-us/directions-baypark: 1 of 4
+- /about-us/national-senior-teachers-hui-2026: 3 of 5
+
+## Image tags: 310 total, 12 with width+height, 8 with loading=lazy
+
+## Buttons with no accessible name (87)
+- /: 5
+- /find-a-service/find-a-center: 5
+- /information/enrolment-process: 5
+- /information/how-much-will-it-cost-kindergarten: 5
+- /information/kindergarten: 5
+- /information/faq-kindergarten: 5
+- /information/gosh-faq: 5
+- /information/press-releases: 5
+- /information/thames-coast-kindergarten-faq: 5
+- /employment-and-careers/work-with-us: 5
+- ... and 77 more
+
+## Links with no accessible name (87)
+- /: https://facebook.com/Inspiredkindergartens/?__tn__=CH-R
+- /find-a-service/find-a-center: https://facebook.com/Inspiredkindergartens/?__tn__=CH-R
+- /information/enrolment-process: https://facebook.com/Inspiredkindergartens/?__tn__=CH-R
+- /information/how-much-will-it-cost-kindergarten: https://facebook.com/Inspiredkindergartens/?__tn__=CH-R
+- /information/kindergarten: https://facebook.com/Inspiredkindergartens/?__tn__=CH-R
+- /information/faq-kindergarten: https://facebook.com/Inspiredkindergartens/?__tn__=CH-R
+- /information/gosh-faq: https://facebook.com/Inspiredkindergartens/?__tn__=CH-R
+- /information/press-releases: https://facebook.com/Inspiredkindergartens/?__tn__=CH-R
+- /information/thames-coast-kindergarten-faq: https://facebook.com/Inspiredkindergartens/?__tn__=CH-R
+- /employment-and-careers/work-with-us: https://facebook.com/Inspiredkindergartens/?__tn__=CH-R
+- /employment-and-careers/how-to-apply: https://facebook.com/Inspiredkindergartens/?__tn__=CH-R
+- /employment-and-careers/vacancies: https://facebook.com/Inspiredkindergartens/?__tn__=CH-R , http://employment-and-careers/work-with-us/
+- /about-us/about-us: https://facebook.com/Inspiredkindergartens/?__tn__=CH-R
+- /about-us/philosophy-and-values: https://facebook.com/Inspiredkindergartens/?__tn__=CH-R
+- /about-us/our-team: https://facebook.com/Inspiredkindergartens/?__tn__=CH-R
+- /about-us/annualreport2023: https://facebook.com/Inspiredkindergartens/?__tn__=CH-R
+- /about-us/privacy-policy: https://facebook.com/Inspiredkindergartens/?__tn__=CH-R
+- /contact-us/get-in-touch: https://facebook.com/Inspiredkindergartens/?__tn__=CH-R
+- /contact-us/enrolment-enquiry: https://facebook.com/Inspiredkindergartens/?__tn__=CH-R
+- /home/education-subpage: https://facebook.com/Inspiredkindergartens/?__tn__=CH-R
+- /home/environment: https://facebook.com/Inspiredkindergartens/?__tn__=CH-R
+- /home/community: https://facebook.com/Inspiredkindergartens/?__tn__=CH-R
+- /home/affordability: https://facebook.com/Inspiredkindergartens/?__tn__=CH-R
+- /contact-us/get-in-touch?teamMemberId=-1: https://facebook.com/Inspiredkindergartens/?__tn__=CH-R
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten: https://facebook.com/Inspiredkindergartens/?__tn__=CH-R , /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/hoursandfees-2/ , /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-philosophy-2/ , /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes/
+- ... and 62 more
+
+## target=_blank without rel=noopener (87)
+- /: 2
+- /find-a-service/find-a-center: 2
+- /information/enrolment-process: 2
+- /information/how-much-will-it-cost-kindergarten: 2
+- /information/kindergarten: 2
+- /information/faq-kindergarten: 2
+- /information/gosh-faq: 2
+- /information/press-releases: 2
+- /information/thames-coast-kindergarten-faq: 2
+- /employment-and-careers/work-with-us: 2
+- ... and 77 more
+
+## Duplicate element ids (1)
+- /karamuramu/survey: isPasted
+
+## Mixed content (http:// on an https page) (0)
+
+## Forms (9)
+- /contact-us/get-in-touch: POST /contact-us/get-in-touch/ContactForm fields=5 unlabelled=[] csrf=true spam=reCAPTCHA
+- /contact-us/enrolment-enquiry: POST /contact-us/enrolment-enquiry/EnrolmentForm fields=10 unlabelled=[Gender,Gender] csrf=true spam=reCAPTCHA
+- /contact-us/get-in-touch?teamMemberId=-1: POST /contact-us/get-in-touch/ContactForm fields=5 unlabelled=[] csrf=true spam=reCAPTCHA
+- /contact-us/get-in-touch?teamMemberId=1: POST /contact-us/get-in-touch/ContactForm fields=5 unlabelled=[] csrf=true spam=reCAPTCHA
+- /contact-us/get-in-touch?teamMemberId=3: POST /contact-us/get-in-touch/ContactForm fields=5 unlabelled=[] csrf=true spam=reCAPTCHA
+- /contact-us/enrolment-enquiry?id=251: POST /contact-us/enrolment-enquiry/EnrolmentForm fields=10 unlabelled=[Gender,Gender] csrf=true spam=reCAPTCHA
+- /contact-us/enrolment-enquiry?id=252: POST /contact-us/enrolment-enquiry/EnrolmentForm fields=10 unlabelled=[Gender,Gender] csrf=true spam=reCAPTCHA
+- /contact-us/enrolment-enquiry?id=44: POST /contact-us/enrolment-enquiry/EnrolmentForm fields=10 unlabelled=[Gender,Gender] csrf=true spam=reCAPTCHA
+- /contact-us/educatorenquiry-2: POST /contact-us/educatorenquiry-2/ContactForm fields=5 unlabelled=[] csrf=true spam=reCAPTCHA
+
+## Iframes (3)
+- https://www.googletagmanager.com/ns.html?id=GTM-WCGG4VQ on 87 pages
+- https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3157.4789044128925!2d176.22566761491993!3d-37.6849505344 on 1 pages
+- https://www.youtube.com/embed/6kU4YMlYVGM?feature=oembed on 1 pages
+
+## Email addresses in mailto links (32)
+- marketing@ikindergartens.nz
+- office@ikindergartens.nz
+- opeys@ikindergartens.nz
+- maunganui@ikindergartens.nz
+- maungatapu@ikindergartens.nz
+- otumoetai@ikindergartens.nz
+- gwenrogers@ikindergartens.nz
+- maungaarangi@ikindergartens.nz
+- taiofenua@ikindergartens.nz
+- arataki@ikindergartens.nz
+- matua@ikindergartens.nz
+- welcomebay@ikindergartens.nz
+- maarawaewae@ikindergartens.nz
+- paengaroa@ikindergartens.nz
+- brookfield@ikindergartens.nz
+- tepuke@ikindergartens.nz
+- tepuna@ikindergartens.nz
+- whakamarama@ikindergartens.nz
+- katikati@ikindergartens.nz
+- avenues@ikindergartens.nz
+- papamoacoast@ikindergartens.nz
+- papamoa@ikindergartens.nz
+- wairakei@ikindergartens.nz
+- karamuramu@ikindergartens.nz
+- otamarakau@ikindergartens.nz
+- thamescoast@ikindergartens.nz
+- waihi@ikindergartens.nz
+- whangamata@ikindergartens.nz
+- homebased@ikindergartens.nz
+- biancamartelli@gmail.com
+- beckyjwest@gmail.com
+- lisamjorgensen@gmail.com
+
+## Phone numbers in tel links (8)
+- 0800250052
+- 075780552
+- 0275780552
+- 0273155507
+- 0272494588
+- 0273682989
+- 0272890642
+- 0275721079
+
+## Server response time: average 335 ms, median 299 ms, 90th percentile 479 ms
+
+## Slowest pages (time to first byte) (15)
+- /about-us/waiata 1092 ms, HTML 21 KB
+- /information/gosh-faq 701 ms, HTML 19 KB
+- /find-a-service/find-a-center 640 ms, HTML 27 KB
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes 623 ms, HTML 22 KB
+- / 542 ms, HTML 25 KB
+- /about-us/auaha-rere-conference-2025 532 ms, HTML 21 KB
+- /about-us/keynotes 531 ms, HTML 21 KB
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes/wheke 490 ms, HTML 20 KB
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes/terehu 479 ms, HTML 19 KB
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-philosophy-2 442 ms, HTML 19 KB
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes/tohora 431 ms, HTML 18 KB
+- /find-a-service/find-a-center/tauranga-central/maungatapu-kindergarten 411 ms, HTML 24 KB
+- /information/press-releases 396 ms, HTML 18 KB
+- /about-us/directions-baypark 396 ms, HTML 19 KB
+- /information/our-new-beginnings-fundraiser-for-gwen-rogers-kindergarten-is-underway 394 ms, HTML 19 KB
+
+## Largest HTML (10)
+- /information/thames-coast-kindergarten-faq 46 KB
+- /about-us/our-team 30 KB
+- /information/faq-kindergarten 29 KB
+- /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/faqs 27 KB
+- /employment-and-careers/how-to-apply/how-to-apply-kindergarten 27 KB
+- /find-a-service/find-a-center 27 KB
+- /employment-and-careers/how-to-apply/how-to-apply-kindergarten-3 26 KB
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten 26 KB
+- /find-a-service/find-a-center/tauranga-central/tai-o-fenua 25 KB
+- /find-a-service/find-a-center/hauraki/thames-coast-kindergarten 25 KB
+
+## Pages not compressed (0)
+
+## Pages that set a cookie (87)
+- /: PHPSESSID=…; path=/
+- /find-a-service/find-a-center: PHPSESSID=…; path=/
+- /information/enrolment-process: PHPSESSID=…; path=/
+- /information/how-much-will-it-cost-kindergarten: PHPSESSID=…; path=/
+- /information/kindergarten: PHPSESSID=…; path=/
+- ... and 82 more
+
+## Page cache-control values (2)
+- public, must-revalidate, max-age=300: 78 pages
+- no-cache, no-store, must-revalidate: 9 pages
+
+## Render-blocking scripts in <head> (2)
+- https://unpkg.com/flickity@2/dist/flickity.pkgd.min.js on 87 pages
+- https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js on 87 pages
+
+## Pages loading the same script or stylesheet twice (1)
+- /: https://unpkg.com/flickity@2/dist/flickity.pkgd.min.js, https://unpkg.com/flickity@2/dist/flickity.min.css
+
+## Third-party hosts loaded (7)
+- unpkg.com on 87 pages
+- cdnjs.cloudflare.com on 87 pages
+- use.typekit.net on 87 pages
+- www.googletagmanager.com on 87 pages
+- maps.googleapis.com on 45 pages
+- www.google.com on 1 pages
+- www.youtube.com on 1 pages
+
+## Third-party scripts/styles without integrity check (6)
+- https://unpkg.com/flickity@2/dist/flickity.pkgd.min.js
+- https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js
+- https://use.typekit.net/fin5hea.css
+- https://unpkg.com/flickity@2/dist/flickity.min.css
+- https://maps.googleapis.com/maps/api/js?key=AIzaSyBWzCGnYPiTXmVvBs4V-o2VhFjbi_WWR9k&callback=initMap
+- https://maps.googleapis.com/maps/api/js?key=AIzaSyBWzCGnYPiTXmVvBs4V-o2VhFjbi_WWR9k&callback=initializeMapElements
+
+## Scripts and stylesheets (14)
+- https://unpkg.com/flickity@2/dist/flickity.pkgd.min.js 56 KB (uncompressed size) enc=gzip cache="public, max-age=31536000" on 87
+- https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js 27 KB (uncompressed size) enc=br cache="no-transform, public, s-maxage=30672000, max-age=30672000, immutable" on 87
+- /js/object-assign-auto.min.js?m=1773196365 1 KB (uncompressed size) enc=br cache="" on 87
+- /js/slick.min.js?m=1773196365 41 KB (uncompressed size) enc=br cache="" on 87
+- /js/scripts.js?m=1773196365 3 KB (uncompressed size) enc=br cache="" on 87
+- /js/app.js?m=1773196365 202 KB (uncompressed size) enc=br cache="" on 68
+- https://use.typekit.net/fin5hea.css 1 KB (uncompressed size) enc=gzip cache="private, max-age=600, stale-while-revalidate=604800" on 87
+- https://unpkg.com/flickity@2/dist/flickity.min.css 2 KB (uncompressed size) enc=gzip cache="public, max-age=31536000" on 87
+- /css/stylesheet.css?m=1796767172 76 KB (uncompressed size) enc=br cache="" on 87
+- /_resources/vendor/undefinedoffset/silverstripe-nocaptcha/javascript/NocaptchaField.js?m=1773196380 3 KB (uncompressed size) enc=br cache="" on 9
+- https://maps.googleapis.com/maps/api/js?key=AIzaSyBWzCGnYPiTXmVvBs4V-o2VhFjbi_WWR9k&callback=initMap 103 KB (uncompressed size) enc=gzip cache="public, max-age=1800, stale-while-revalidate=12600" on 26
+- /js/elements.js?m=1773196365 3 KB (uncompressed size) enc=br cache="" on 19
+- https://maps.googleapis.com/maps/api/js?key=AIzaSyBWzCGnYPiTXmVvBs4V-o2VhFjbi_WWR9k&callback=initializeMapElements 103 KB (uncompressed size) enc=gzip cache="public, max-age=1800, stale-while-revalidate=12600" on 19
+- /css/elements.css?m=1773196365 9 KB (uncompressed size) enc=br cache="" on 19
+
+## Media: 97 files, 33 MB in total
+
+## Largest images and videos (40)
+- /assets/page-images/poster-website-v2__FocusFillWyIwLjAwIiwiMC4wMCIsMTkyMCwxMDgwXQ.png 3047 KB image/png on 1: /information/our-new-beginnings-fundraiser-for-gwen-rogers-kindergarten-is-underway
+- /assets/Uploads/Waihi-Kindergarten-Photo-2.jpg 1952 KB image/jpeg on 1: /
+- /assets/homebanners/homepage-banner-2026-12.mp4 1308 KB video/mp4 on 1: /
+- /assets/Uploads/Timeline-01-v2.png 1221 KB image/png on 1: /employment-and-careers/how-to-apply/how-to-apply-kindergarten-3
+- /assets/Uploads/Papamoa-Kindergarten-Photo-1.jpg 1061 KB image/jpeg on 1: /
+- /assets/Uploads/banner-welcome-bay.png 964 KB image/png on 1: /find-a-service/find-a-center/tauranga-central/welcome-bay-kindergarten
+- /assets/banners/banner-te-puna.png 962 KB image/png on 1: /find-a-service/find-a-center/tauranga-west/te-puna-kindergarten
+- /assets/banners/banner-papamoa.png 947 KB image/png on 1: /find-a-service/find-a-center/papamoa/papamoa-kindergarten
+- /assets/banners/banner-waihi-v2.png 942 KB image/png on 1: /find-a-service/find-a-center/hauraki/waihi-kindergarten
+- /assets/banners/banner-maungaarangi.png 938 KB image/png on 1: /find-a-service/find-a-center/tauranga-central/maungaarangi-kindergarten
+- /assets/banners/banner-avenues.png 920 KB image/png on 1: /find-a-service/find-a-center/tauranga-central/avenues-kindergarten
+- /assets/Uploads/banner-karamuramu.png 904 KB image/png on 1: /find-a-service/find-a-center/murupara/karamuramu-kindergarten
+- /assets/banners/banner-otumoetai.png 897 KB image/png on 1: /find-a-service/find-a-center/tauranga-central/otumoetai-kindergarten
+- /assets/banners/banner-te-puke.png 892 KB image/png on 1: /find-a-service/find-a-center/te-puke/te-puke-kindergarten
+- /assets/banners/banner-papamoa-coast.png 852 KB image/png on 1: /find-a-service/find-a-center/papamoa/papamoa-coast-kindergarten
+- /assets/banners/banner-whangamata.png 822 KB image/png on 1: /find-a-service/find-a-center/hauraki/whangamata-kindergarten
+- /assets/banners/banner-otamarakau.png 807 KB image/png on 1: /find-a-service/find-a-center/pukehina-2/otamarakau-kindergarten
+- /assets/banners/banner-arataki-v2.png 797 KB image/png on 1: /find-a-service/find-a-center/mount-maunganui/arataki-kindergarten
+- /assets/Uploads/title-v3.png 601 KB image/png on 1: /about-us/national-senior-teachers-hui-2026
+- /assets/background-images/drone-Karamuramu_Kindergarten-blur__FocusFillWyIwLjAwIiwiMC4wMCIsMTM2Niw3Njhd.png 596 KB image/png on 1: /karamuramu/survey
+- /assets/page-images/footer_banner-v3.png 584 KB image/png on 3: /about-us/auaha-rere-conference-2025, /about-us/directions-baypark
+- /assets/Uploads/INS7970-Homepage-Map-Graphic-Update-2026-Feb-v2.png 580 KB image/png on 1: /
+- /assets/homebanners/ImInspired.jpg 505 KB image/jpeg on 1: /
+- /assets/Uploads/Timelime-working2-01.png 464 KB image/png on 1: /employment-and-careers/how-to-apply/how-to-apply-kindergarten-2
+- /assets/Uploads/Avenues-Kindergarten-Photo-2__FocusFillWyIwLjAwIiwiMC4wMCIsMTkyMCwxMDgwXQ.jpg 460 KB image/jpeg on 1: /information/how-much-will-it-cost-kindergarten
+- /assets/Uploads/keynote3-design.png 445 KB image/png on 1: /about-us/national-senior-teachers-hui-2026
+- /assets/Uploads/Whangamata-Kindergarten-Photo-1__FocusFillWyIwLjAwIiwiMC4wMCIsMTkyMCwxMDgwXQ.jpg 394 KB image/jpeg on 1: /about-us/annualreport2023
+- /assets/Uploads/Te-Puna-Kindergarten-Photo-2__FocusFillWyIwLjAwIiwiMC4wMCIsMTkyMCwxMDgwXQ.jpg 377 KB image/jpeg on 1: /information/kindergarten
+- /assets/Uploads/Waihi-Kindergarten-Photo-1__FocusFillWyIwLjAwIiwiMC4wMCIsMTkyMCwxMDgwXQ.jpg 359 KB image/jpeg on 1: /information/enrolment-process
+- /assets/value-goal-images/values-whakamana-large__FocusFillWyIwLjAwIiwiMC4wMCIsNTAwLDUwMF0.png 338 KB image/png on 1: /about-us/philosophy-and-values
+- /assets/value-goal-images/values-manaakitanga-large__FocusFillWyIwLjAwIiwiMC4wMCIsNTAwLDUwMF0.png 332 KB image/png on 1: /about-us/philosophy-and-values
+- /assets/value-goal-images/values-kaitiatanga-large__FocusFillWyIwLjAwIiwiMC4wMCIsNTAwLDUwMF0.png 324 KB image/png on 1: /about-us/philosophy-and-values
+- /assets/Uploads/Te-Puna-Kindergarten-Photo-3__FocusFillWyIwLjAwIiwiMC4wMCIsMTkyMCwxMDgwXQ.jpg 308 KB image/jpeg on 1: /employment-and-careers/work-with-us
+- /assets/Uploads/banner-maarawaewae.png 306 KB image/png on 1: /find-a-service/find-a-center/tauranga-central/maarawaewae-kindergarten
+- /assets/Uploads/banner-maunganui.png 304 KB image/png on 1: /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten
+- /assets/value-goal-images/values-whanaungatanga-large-v2__FocusFillWyIwLjAwIiwiMC4wMCIsNTAwLDUwMF0.png 302 KB image/png on 1: /about-us/philosophy-and-values
+- /assets/banners/banner-katikati.png 301 KB image/png on 1: /find-a-service/find-a-center/tauranga-west/katikati-kindergarten
+- /assets/banners/banner-whakamarama.png 293 KB image/png on 1: /find-a-service/find-a-center/tauranga-west/whakamarama-kindergarten
+- /assets/banners/banner-paengaroa.png 291 KB image/png on 1: /find-a-service/find-a-center/te-puke/paengaroa-kindergarten
+- /assets/banners/banner-brookfield-v2.png 286 KB image/png on 1: /find-a-service/find-a-center/tauranga-central/brookfieldkindergarten
+
+Images over 500 KB: 22; over 1 MB: 4
+
+## Media formats (4)
+- image/svg+xml: 1
+- image/jpeg: 27
+- image/png: 68
+- video/mp4: 1
+
+## Internal file cache-control values (2)
+- (none): 125 files
+- no-cache, no-store, must-revalidate: 34 files
+
+## Linked documents (55)
+- /assets/Press-Releases/Press-Release-Inspired-Kindergartens-Embraces-Thames-Coast-Kindergarten.docx.pdf [200] application/pdf 130 KB on 1
+- /assets/Press-Release-Inspired-Kindergartens-Reaffirms-Our-Commitment-to-Te-Tiriti-o-Waitangi.pdf [200] application/pdf 132 KB on 1
+- /assets/Press-Releases/Press-Release-Greerton-name-change-to-Maarawaewae-Inspired-Kindergartens.pdf [200] application/pdf 193 KB on 1
+- /contact-us/get-in-touch?teamMemberId=4 [200] text/html; charset=utf-8 0 KB on 1
+- /contact-us/get-in-touch?teamMemberId=15 [200] text/html; charset=utf-8 0 KB on 1
+- /contact-us/get-in-touch?teamMemberId=6 [200] text/html; charset=utf-8 0 KB on 1
+- /contact-us/get-in-touch?teamMemberId=7 [200] text/html; charset=utf-8 0 KB on 1
+- /contact-us/get-in-touch?teamMemberId=8 [200] text/html; charset=utf-8 0 KB on 1
+- /contact-us/get-in-touch?teamMemberId=9 [200] text/html; charset=utf-8 0 KB on 1
+- /contact-us/get-in-touch?teamMemberId=10 [200] text/html; charset=utf-8 0 KB on 1
+- /contact-us/get-in-touch?teamMemberId=11 [200] text/html; charset=utf-8 0 KB on 1
+- /contact-us/get-in-touch?teamMemberId=12 [200] text/html; charset=utf-8 0 KB on 1
+- /contact-us/get-in-touch?teamMemberId=13 [200] text/html; charset=utf-8 0 KB on 1
+- /contact-us/get-in-touch?teamMemberId=14 [200] text/html; charset=utf-8 0 KB on 1
+- /assets/Inspired-Kindergartens-Annual-Report-2022_SIGNED-COPY.pdf [200] application/pdf 2239 KB on 1
+- /assets/2023+Annual-Report-151123_Web-Version.pdf [200] application/pdf 413 KB on 1
+- /assets/2024+Annual_Report+201124.pdf [200] application/pdf 1096 KB on 1
+- /assets/2025+Annual-Report.pdf [200] application/pdf 677 KB on 1
+- /assets/Annual-Report-2026.pdf [200] application/pdf 1410 KB on 1
+- /assets/Uploads/Guide-to-Support-Applicants-for-Teaching-Positions-v2.pdf [200] application/pdf 691 KB on 1
+- /assets/Uploads/Step-3-Information-to-prepare-for-your-online-application.pdf [200] application/pdf 508 KB on 1
+- /assets/Uploads/Placeholder-Attachment-01.png [200] image/png 13 KB on 2
+- /assets/Step-4-Documents-to-prepare-for-your-online-application-ST.pdf [200] application/pdf 688 KB on 1
+- /assets/Uploads/Guide-to-Support-Applicants-for-Teaching-Positions2.pdf [200] application/pdf 789 KB on 1
+- /assets/Uploads/Supporting-Applicants-for-Teaching-Positions_15.10.20.pdf [200] application/pdf 803 KB on 1
+- /assets/Uploads/Step-3-Information-to-prepare-for-your-online-application_.pdf [200] application/pdf 675 KB on 1
+- /assets/TC-A3-of-Standards-and-focus-areas_m0xdnw.pdf [200] application/pdf 65 KB on 1
+- /assets/Leadership_Capability_Framework.pdf [200] application/pdf 216 KB on 1
+- /assets/Uploads/Placeholder-Attachment.pdf [200] application/pdf 53 KB on 1
+- /assets/Uploads/Step-4-Documents-to-prepare-for-your-online-application_-v2.pdf [200] application/pdf 689 KB on 1
+- /contact-us/enrolment-enquiry/?id=45 [200] text/html; charset=utf-8 0 KB on 1
+- /contact-us/enrolment-enquiry/?id=47 [200] text/html; charset=utf-8 0 KB on 1
+- /contact-us/enrolment-enquiry/?id=43 [200] text/html; charset=utf-8 0 KB on 1
+- /contact-us/enrolment-enquiry/?id=290 [200] text/html; charset=utf-8 0 KB on 1
+- /contact-us/enrolment-enquiry/?id=32 [200] text/html; charset=utf-8 0 KB on 1
+- /contact-us/enrolment-enquiry/?id=176 [200] text/html; charset=utf-8 0 KB on 1
+- /assets/Welcome-Bay-Kindergarten-1-Pager-v6.pdf [200] application/pdf 2899 KB on 1
+- /contact-us/enrolment-enquiry/?id=46 [200] text/html; charset=utf-8 0 KB on 1
+- /contact-us/enrolment-enquiry/?id=42 [200] text/html; charset=utf-8 0 KB on 1
+- /contact-us/enrolment-enquiry/?id=40 [200] text/html; charset=utf-8 0 KB on 1
+- /contact-us/enrolment-enquiry/?id=280 [200] text/html; charset=utf-8 0 KB on 1
+- /contact-us/enrolment-enquiry/?id=51 [200] text/html; charset=utf-8 0 KB on 1
+- /assets/Uploads/Philosophy-PDF-5.pdf [200] application/pdf 486 KB on 1
+- /contact-us/enrolment-enquiry/?id=20 [200] text/html; charset=utf-8 0 KB on 1
+- /contact-us/enrolment-enquiry/?id=145 [200] text/html; charset=utf-8 0 KB on 1
+- /contact-us/enrolment-enquiry/?id=313 [200] text/html; charset=utf-8 0 KB on 1
+- /contact-us/enrolment-enquiry/?id=23 [200] text/html; charset=utf-8 0 KB on 1
+- /contact-us/enrolment-enquiry/?id=36 [200] text/html; charset=utf-8 0 KB on 1
+- /contact-us/enrolment-enquiry/?id=48 [200] text/html; charset=utf-8 0 KB on 1
+- /contact-us/enrolment-enquiry/?id=49 [200] text/html; charset=utf-8 0 KB on 1
+- /contact-us/enrolment-enquiry/?id=58 [200] text/html; charset=utf-8 0 KB on 1
+- /contact-us/enrolment-enquiry/?id=119 [200] text/html; charset=utf-8 0 KB on 1
+- /contact-us/enrolment-enquiry/?id=475 [200] text/html; charset=utf-8 0 KB on 1
+- /contact-us/enrolment-enquiry/?id=56 [200] text/html; charset=utf-8 0 KB on 1
+- /contact-us/enrolment-enquiry/?id=57 [200] text/html; charset=utf-8 0 KB on 1
+
+## Heaviest pages (HTML + files it references) (20)
+- / 5.7 MB, 21 requests
+- /information/our-new-beginnings-fundraiser-for-gwen-rogers-kindergarten-is-underway 3.5 MB, 14 requests
+- /find-a-service/find-a-center/tauranga-west/te-puna-kindergarten 2.3 MB, 20 requests
+- /find-a-service/find-a-center/tauranga-central/avenues-kindergarten 2.1 MB, 18 requests
+- /find-a-service/find-a-center/papamoa/papamoa-kindergarten 2.1 MB, 18 requests
+- /find-a-service/find-a-center/hauraki/whangamata-kindergarten 2.0 MB, 18 requests
+- /find-a-service/find-a-center/tauranga-central/maungaarangi-kindergarten 2.0 MB, 17 requests
+- /find-a-service/find-a-center/murupara/karamuramu-kindergarten 1.9 MB, 17 requests
+- /find-a-service/find-a-center/tauranga-central/otumoetai-kindergarten 1.9 MB, 17 requests
+- /find-a-service/find-a-center/te-puke/te-puke-kindergarten 1.9 MB, 17 requests
+- /find-a-service/find-a-center/papamoa/papamoa-coast-kindergarten 1.9 MB, 17 requests
+- /find-a-service/find-a-center/pukehina-2/otamarakau-kindergarten 1.8 MB, 17 requests
+- /find-a-service/find-a-center/mount-maunganui/arataki-kindergarten 1.8 MB, 17 requests
+- /find-a-service/find-a-center/hauraki/waihi-kindergarten 1.8 MB, 17 requests
+- /about-us/philosophy-and-values 1.7 MB, 17 requests
+- /employment-and-careers/how-to-apply/how-to-apply-kindergarten-3 1.5 MB, 16 requests
+- /find-a-service/find-a-center/tauranga-central/welcome-bay-kindergarten 1.5 MB, 15 requests
+- /find-a-service/find-a-center/te-puke/paengaroa-kindergarten 1.5 MB, 18 requests
+- /about-us/national-senior-teachers-hui-2026 1.5 MB, 18 requests
+- /find-a-service/find-a-center/tauranga-west/whakamarama-kindergarten 1.4 MB, 18 requests
+
+## All pages (87)
+- / [200] d0 305w "Home - Inspired Kindergartens" desc=0 h1=2 img=9
+- /about-us/about-us [200] d1 164w "About Us - Inspired Kindergartens" desc=0 h1=1 img=2
+- /about-us/annualreport2023 [200] d1 31w "Annual Report - Inspired Kindergartens" desc=0 h1=1 img=3
+- /about-us/auaha-rere-conference-2025 [200] d-1 226w "Auaha Rere Conference 2025 - Inspired Kindergartens" desc=0 h1=1 img=3
+- /about-us/directions-baypark [200] d-1 162w "Directions - Inspired Kindergartens" desc=0 h1=1 img=4
+- /about-us/karakia [200] d-1 332w "Karakia - Inspired Kindergartens" desc=0 h1=1 img=2
+- /about-us/keynotes [200] d-1 230w "Keynote Speakers - Inspired Kindergartens" desc=0 h1=1 img=7
+- /about-us/national-senior-teachers-hui-2026 [200] d-1 85w "National Senior Teachers Hui 2026 - Inspired Kindergartens" desc=0 h1=0 img=5
+- /about-us/news [200] d-1 354w "News and announcements - Inspired Kindergartens" desc=0 h1=1 img=2
+- /about-us/our-team [200] d1 347w "Our Team - Inspired Kindergartens" desc=0 h1=1 img=2
+- /about-us/philosophy-and-values [200] d1 94w "Vision Purpose & Values - Inspired Kindergartens" desc=0 h1=4 img=6
+- /about-us/policiesandprocedures [200] d-1 63w "Policies and Procedures - Inspired Kindergartens" desc=0 h1=1 img=2
+- /about-us/privacy-policy [200] d1 770w "Privacy Policy - Inspired Kindergartens" desc=0 h1=1 img=2
+- /about-us/waiata [200] d-1 251w "Waiata - Inspired Kindergartens" desc=0 h1=1 img=3
+- /contact-us/educatorenquiry-2 [200] d-1 173w "Find out more about the NZ Certificate in Early Childhood Education (Level 4) - Inspired Kindergartens" desc=0 h1=1 img=2
+- /contact-us/enrolment-enquiry [200] d1 109w "Enrolment Enquiry - Inspired Kindergartens" desc=0 h1=1 img=2
+- /contact-us/enrolment-enquiry?id=251 [200] d3 109w "Enrolment Enquiry - Inspired Kindergartens" desc=0 h1=1 img=2
+- /contact-us/enrolment-enquiry?id=252 [200] d3 109w "Enrolment Enquiry - Inspired Kindergartens" desc=0 h1=1 img=2
+- /contact-us/enrolment-enquiry?id=44 [200] d4 109w "Enrolment Enquiry - Inspired Kindergartens" desc=0 h1=1 img=2
+- /contact-us/get-in-touch [200] d1 138w "Get in touch - Inspired Kindergartens" desc=0 h1=1 img=2
+- /contact-us/get-in-touch?teamMemberId=-1 [200] d1 138w "Get in touch - Inspired Kindergartens" desc=0 h1=1 img=2
+- /contact-us/get-in-touch?teamMemberId=1 [200] d2 138w "Get in touch - Inspired Kindergartens" desc=0 h1=1 img=2
+- /contact-us/get-in-touch?teamMemberId=3 [200] d2 138w "Get in touch - Inspired Kindergartens" desc=0 h1=1 img=2
+- /employment-and-careers/how-to-apply [200] d1 33w "How to apply - Inspired Kindergartens" desc=0 h1=1 img=7
+- /employment-and-careers/how-to-apply/how-to-apply-kindergarten [200] d2 789w "How to apply > Kindergarten - Inspired Kindergartens" desc=0 h1=0 img=2
+- /employment-and-careers/how-to-apply/how-to-apply-kindergarten-2 [200] d2 216w "How to apply > Non teaching position - Inspired Kindergartens" desc=0 h1=0 img=4
+- /employment-and-careers/how-to-apply/how-to-apply-kindergarten-3 [200] d2 788w "How to apply > Senior Teacher - Inspired Kindergartens" desc=0 h1=0 img=3
+- /employment-and-careers/how-to-apply/placement-holder [200] d-1 3w "Placeholder - Inspired Kindergartens" desc=0 h1=2 img=2
+- /employment-and-careers/vacancies [200] d1 64w "Vacancies - Inspired Kindergartens" desc=0 h1=1 img=2
+- /employment-and-careers/work-with-us [200] d1 154w "Work with us - Inspired Kindergartens" desc=0 h1=1 img=3
+- /find-a-service/find-a-center [200] d1 10w "Browse by location - Inspired Kindergartens" desc=0 h1=1 img=2
+- /find-a-service/find-a-center/hauraki/thames-coast-kindergarten [200] d-1 361w "Thames Coast Kindergarten - Inspired Kindergartens" desc=0 h1=0 img=5
+- /find-a-service/find-a-center/hauraki/waihi-kindergarten [200] d-1 317w "Waihi Kindergarten - Inspired Kindergartens" desc=0 h1=0 img=5
+- /find-a-service/find-a-center/hauraki/whangamata-kindergarten [200] d-1 185w "Whangamatā Kindergarten - Inspired Kindergartens" desc=0 h1=0 img=6
+- /find-a-service/find-a-center/mount-maunganui/arataki-kindergarten [200] d4 328w "Arataki Kindergarten - Inspired Kindergartens" desc=0 h1=0 img=5
+- /find-a-service/find-a-center/mount-maunganui/gwen-rogers-mount-maunganui-kindergarten [200] d3 313w "Gwen Rogers Mount Maunganui Kindergarten - Inspired Kindergartens" desc=0 h1=0 img=5
+- /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten [200] d2 215w "Maunganui All Day Kindergarten - Inspired Kindergartens" desc=0 h1=0 img=8
+- /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/faqs [200] d3 1134w "FAQs - Inspired Kindergartens" desc=0 h1=0 img=2
+- /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/hoursandfees [200] d2 279w "Hours and Fees - Inspired Kindergartens" desc=0 h1=0 img=2
+- /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/our-philosophy [200] d3 160w "Our Philosophy - Inspired Kindergartens" desc=0 h1=0 img=2
+- /find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/our-programme [200] d3 239w "Our Programme - Inspired Kindergartens" desc=0 h1=0 img=2
+- /find-a-service/find-a-center/murupara/karamuramu-kindergarten [200] d-1 239w "Kāramuramu Kindergarten - Inspired Kindergartens" desc=0 h1=0 img=5
+- /find-a-service/find-a-center/papamoa/papamoa-coast-kindergarten [200] d-1 262w "Pāpāmoa Coast Kindergarten - Inspired Kindergartens" desc=0 h1=0 img=5
+- /find-a-service/find-a-center/papamoa/papamoa-kindergarten [200] d-1 276w "Pāpāmoa Kindergarten - Inspired Kindergartens" desc=0 h1=0 img=6
+- /find-a-service/find-a-center/papamoa/wairakei-kindergarten [200] d-1 210w "Wairakei Kindergarten - Inspired Kindergartens" desc=0 h1=0 img=5
+- /find-a-service/find-a-center/pukehina-2/otamarakau-kindergarten [200] d-1 168w "Otamarakau Kindergarten - Inspired Kindergartens" desc=0 h1=0 img=5
+- /find-a-service/find-a-center/tauranga-central/avenues-kindergarten [200] d-1 351w "Avenues Kindergarten - Inspired Kindergartens" desc=0 h1=0 img=6
+- /find-a-service/find-a-center/tauranga-central/brookfieldkindergarten [200] d7 323w "Brookfield Kindergarten - Inspired Kindergartens" desc=0 h1=0 img=5
+- /find-a-service/find-a-center/tauranga-central/maarawaewae-kindergarten [200] d6 270w "Maarawaewae Kindergarten - Inspired Kindergartens" desc=0 h1=0 img=5
+- /find-a-service/find-a-center/tauranga-central/matua-kindergarten [200] d5 334w "Matua Kindergarten - Inspired Kindergartens" desc=0 h1=0 img=5
+- /find-a-service/find-a-center/tauranga-central/maungaarangi-kindergarten [200] d4 347w "Maungaarangi Kindergarten and Whānau Centre - Inspired Kindergartens" desc=0 h1=0 img=5
+- /find-a-service/find-a-center/tauranga-central/maungatapu-kindergarten [200] d3 356w "Maungatapu Kindergarten - Inspired Kindergartens" desc=0 h1=0 img=5
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten [200] d2 260w "OPEYS All Day Kindergarten - Inspired Kindergartens" desc=0 h1=0 img=8
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/faqs-2 [200] d3 165w "OPEYS OSCAR Before School and After School Programme - Inspired Kindergartens" desc=0 h1=0 img=2
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/hoursandfees-2 [200] d2 518w "Hours and Fees - Inspired Kindergartens" desc=0 h1=0 img=2
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-philosophy-2 [200] d3 97w "Our Philosophy - Inspired Kindergartens" desc=0 h1=0 img=2
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes [200] d3 95w "Our Programmes - Inspired Kindergartens" desc=0 h1=0 img=6
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes/patangaroa [200] d4 230w "Patangaroa (Starfish) - Inspired Kindergartens" desc=0 h1=0 img=2
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes/terehu [200] d4 266w "Terehu (Dolphins) - Inspired Kindergartens" desc=0 h1=0 img=2
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes/tohora [200] d4 162w "Tohora (Orcas) - Inspired Kindergartens" desc=0 h1=0 img=2
+- /find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes/wheke [200] d4 336w "Wheke (Octopus) - Inspired Kindergartens" desc=0 h1=0 img=2
+- /find-a-service/find-a-center/tauranga-central/otumoetai-kindergarten [200] d3 385w "Otūmoetai Kindergarten - Inspired Kindergartens" desc=0 h1=0 img=5
+- /find-a-service/find-a-center/tauranga-central/tai-o-fenua [200] d4 294w "Tai o Fenua Kindergarten - Inspired Kindergartens" desc=0 h1=0 img=8
+- /find-a-service/find-a-center/tauranga-central/tai-o-fenua/hoursandfees-3 [200] d5 204w "Hours and Donations - Inspired Kindergartens" desc=0 h1=0 img=2
+- /find-a-service/find-a-center/tauranga-central/tai-o-fenua/our-philosophy-3 [200] d5 349w "Our Philosophy - Inspired Kindergartens" desc=0 h1=0 img=2
+- /find-a-service/find-a-center/tauranga-central/tai-o-fenua/our-programmes-2 [200] d5 163w "Our Curriculum - Inspired Kindergartens" desc=0 h1=0 img=2
+- /find-a-service/find-a-center/tauranga-central/welcome-bay-kindergarten [200] d5 336w "Welcome Bay Kindergarten - Inspired Kindergartens" desc=0 h1=0 img=3
+- /find-a-service/find-a-center/tauranga-west/katikati-kindergarten [200] d-1 366w "Katikati Kindergarten - Inspired Kindergartens" desc=0 h1=0 img=5
+- /find-a-service/find-a-center/tauranga-west/katikati-kindergarten/katikaiway [200] d-1 140w "Welcome to our Kati KaiWay - Inspired Kindergartens" desc=0 h1=1 img=3
+- /find-a-service/find-a-center/tauranga-west/te-puna-kindergarten [200] d-1 373w "Te Puna Kindergarten - Inspired Kindergartens" desc=0 h1=0 img=8
+- /find-a-service/find-a-center/tauranga-west/whakamarama-kindergarten [200] d-1 326w "Whakamārama Kindergarten - Inspired Kindergartens" desc=0 h1=0 img=6
+- /find-a-service/find-a-center/te-puke/paengaroa-kindergarten [200] d6 239w "Paengaroa Kindergarten - Inspired Kindergartens" desc=0 h1=0 img=6
+- /find-a-service/find-a-center/te-puke/te-puke-kindergarten [200] d7 261w "Te Puke Kindergarten - Inspired Kindergartens" desc=0 h1=0 img=5
+- /home/affordability [200] d1 336w "Affordability - Inspired Kindergartens" desc=0 h1=3 img=2
+- /home/community [200] d1 72w "Community - Inspired Kindergartens" desc=0 h1=1 img=2
+- /home/education-subpage [200] d1 166w "Education - Inspired Kindergartens" desc=0 h1=3 img=2
+- /home/environment [200] d1 189w "Environment - Inspired Kindergartens" desc=0 h1=3 img=2
+- /information/enrolment-process [200] d1 212w "Enrolment Process - Inspired Kindergartens" desc=0 h1=2 img=3
+- /information/faq-kindergarten [200] d1 1458w "FAQ - Inspired Kindergartens" desc=0 h1=1 img=2
+- /information/gosh-faq [200] d1 290w "GOSH FAQ - Inspired Kindergartens" desc=0 h1=1 img=3
+- /information/how-much-will-it-cost-kindergarten [200] d1 286w "How much will it cost? - Inspired Kindergartens" desc=0 h1=3 img=3
+- /information/kindergarten [200] d1 333w "Kindergarten - Inspired Kindergartens" desc=0 h1=1 img=3
+- /information/our-new-beginnings-fundraiser-for-gwen-rogers-kindergarten-is-underway [200] d-1 169w "Our 'New Beginnings' fundraiser for Gwen Rogers Kindergarten is underway! - Inspired Kindergartens" desc=0 h1=1 img=3
+- /information/press-releases [200] d1 45w "Press Releases - Inspired Kindergartens" desc=0 h1=1 img=2
+- /information/thames-coast-kindergarten-faq [200] d1 1073w "Thames Coast Kindergarten FAQ - Inspired Kindergartens" desc=0 h1=2 img=2
+- /karamuramu/survey [200] d-1 223w "Kāramuramu Kindergarten Community Survey - Inspired Kindergartens" desc=0 h1=1 img=2
+- /training/training [200] d-1 6w "Training - Inspired Kindergartens" desc=0 h1=1 img=2

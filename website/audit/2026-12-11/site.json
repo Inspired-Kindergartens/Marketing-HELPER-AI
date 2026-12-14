@@ -1,0 +1,293 @@
+{
+  "auditedAt": "2026-12-10T22:11:34.129Z",
+  "origin": "https://inspiredkindergartens.nz",
+  "robots": {
+    "status": 200,
+    "body": "User-agent: *\nDisallow: /assets\nDisallow: /admin\nDisallow: /_graphql\nDisallow: /_resources\nDisallow: /_assets\nDisallow: /css\nDisallow: /fonts\nDisallow: /images\nDisallow: /js\nDisallow: /maintenance\n\nAllow: /images/favicons\n\nSitemap: https://iam.groot/sitemap.xml\n"
+  },
+  "sitemap": {
+    "declaredInRobots": [
+      "https://iam.groot/sitemap.xml"
+    ],
+    "fetched": [
+      {
+        "url": "https://inspiredkindergartens.nz/sitemap.xml",
+        "status": 200,
+        "urls": 0
+      },
+      {
+        "url": "https://inspiredkindergartens.nz/sitemap.xml/sitemap/SilverStripe-CMS-Model-SiteTree/1",
+        "status": 200,
+        "urls": 95
+      }
+    ],
+    "urlCount": 95
+  },
+  "redirectVariants": [
+    {
+      "url": "http://inspiredkindergartens.nz/",
+      "chain": [
+        {
+          "url": "http://inspiredkindergartens.nz/",
+          "status": 301
+        }
+      ],
+      "finalUrl": "https://inspiredkindergartens.nz/",
+      "finalStatus": 200,
+      "error": ""
+    },
+    {
+      "url": "http://www.inspiredkindergartens.nz/",
+      "chain": [
+        {
+          "url": "http://www.inspiredkindergartens.nz/",
+          "status": 301
+        }
+      ],
+      "finalUrl": "https://inspiredkindergartens.nz/",
+      "finalStatus": 200,
+      "error": ""
+    },
+    {
+      "url": "https://www.inspiredkindergartens.nz/",
+      "chain": [
+        {
+          "url": "https://www.inspiredkindergartens.nz/",
+          "status": 301
+        }
+      ],
+      "finalUrl": "https://inspiredkindergartens.nz/",
+      "finalStatus": 200,
+      "error": ""
+    },
+    {
+      "url": "https://inspiredkindergartens.nz/index.php",
+      "chain": [],
+      "finalUrl": "https://inspiredkindergartens.nz/index.php",
+      "finalStatus": 404,
+      "error": ""
+    },
+    {
+      "url": "https://inspiredkindergartens.nz/home",
+      "chain": [
+        {
+          "url": "https://inspiredkindergartens.nz/home",
+          "status": 301
+        }
+      ],
+      "finalUrl": "https://inspiredkindergartens.nz/",
+      "finalStatus": 200,
+      "error": ""
+    },
+    {
+      "url": "https://inspiredkindergartens.nz/HOME/",
+      "chain": [
+        {
+          "url": "https://inspiredkindergartens.nz/HOME/",
+          "status": 301
+        },
+        {
+          "url": "https://inspiredkindergartens.nz/HOME",
+          "status": 301
+        }
+      ],
+      "finalUrl": "https://inspiredkindergartens.nz/",
+      "finalStatus": 200,
+      "error": ""
+    }
+  ],
+  "notFoundPage": {
+    "status": 404,
+    "bytes": 17125,
+    "title": "Page not found - Inspired Kindergartens",
+    "hasHomeLink": true
+  },
+  "homeHeaders": {
+    "cache-control": "public, must-revalidate, max-age=300",
+    "connection": "keep-alive",
+    "content-encoding": "gzip",
+    "content-length": "4667",
+    "content-type": "text/html; charset=utf-8",
+    "date": "Thu, 10 Dec 2026 22:11:29 GMT",
+    "etag": "\"b03c444e0bc720a06b47d2f8d71336ec-gzip\"",
+    "expires": "Thu, 10 Dec 2026 22:16:29 GMT",
+    "permissions-policy": "microphone=(), browsing-topics=()",
+    "pragma": "no-cache",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "server": "nginx",
+    "set-cookie": "PHPSESSID=f93cf5de7f10cb0b8d20fd9c9c85f87a; path=/",
+    "strict-transport-security": "max-age=2592000",
+    "vary": "X-Forwarded-Protocol,Accept-Encoding",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "sameorigin",
+    "x-powered-by": "PHP/8.4.28"
+  },
+  "homeCookies": [
+    "PHPSESSID=…; path=/"
+  ],
+  "tls": {
+    "protocol": "TLSv1.3",
+    "cipher": "TLS_AES_256_GCM_SHA384",
+    "authorized": true,
+    "authorizationError": "",
+    "subject": "inspiredkindergartens.nz",
+    "altNames": "DNS:inspiredkindergartens.nz, DNS:www.inspiredkindergartens.nz",
+    "issuer": "Let's Encrypt",
+    "validFrom": "Nov  6 20:28:49 2026 GMT",
+    "validTo": "Feb  4 20:28:48 2027 GMT",
+    "daysLeft": 56,
+    "acceptsOldTls": false,
+    "oldTlsDetail": "Error: C42B0000:error:0A000410:SSL routines:ssl3_read_bytes:sslv3 alert handshake failure:c:\\ws\\deps\\openssl\\openssl\\ssl\\record\\rec_layer_s3.c:1605:SSL alert nu"
+  },
+  "dns": {
+    "a": [
+      "203.89.183.113"
+    ],
+    "aaaa": "none (ENODATA)",
+    "wwwA": [
+      "203.89.183.113"
+    ],
+    "ns": [
+      "ns-124.awsdns-15.com",
+      "ns-1341.awsdns-39.org",
+      "ns-1933.awsdns-49.co.uk",
+      "ns-545.awsdns-04.net"
+    ],
+    "mx": [
+      {
+        "exchange": "inspiredkindergartens-nz.mail.protection.outlook.com",
+        "priority": 0
+      }
+    ],
+    "caa": "none (ENODATA)",
+    "spf": [
+      "v=spf1 include:spf.protection.outlook.com -all"
+    ],
+    "dmarc": [
+      "v=DMARC1; p=none;"
+    ],
+    "txtCount": 3
+  },
+  "probes": [
+    {
+      "path": "/.env",
+      "status": 403,
+      "finalUrl": "",
+      "type": "text/html",
+      "bytes": 795,
+      "note": "403 Forbidden"
+    },
+    {
+      "path": "/.git/HEAD",
+      "status": 403,
+      "finalUrl": "",
+      "type": "text/html",
+      "bytes": 795,
+      "note": "403 Forbidden"
+    },
+    {
+      "path": "/composer.json",
+      "status": 403,
+      "finalUrl": "",
+      "type": "text/html",
+      "bytes": 795,
+      "note": "403 Forbidden"
+    },
+    {
+      "path": "/composer.lock",
+      "status": 403,
+      "finalUrl": "",
+      "type": "text/html",
+      "bytes": 795,
+      "note": "403 Forbidden"
+    },
+    {
+      "path": "/dev/build",
+      "status": 200,
+      "finalUrl": "https://inspiredkindergartens.nz/Security/login?BackURL=%2Fdev%2Fbuild",
+      "type": "text/html; charset=utf-8",
+      "bytes": 3671,
+      "note": "Log in - Inspired Kindergartens"
+    },
+    {
+      "path": "/dev/tasks",
+      "status": 200,
+      "finalUrl": "https://inspiredkindergartens.nz/Security/login?BackURL=%2Fdev%2Ftasks",
+      "type": "text/html; charset=utf-8",
+      "bytes": 3671,
+      "note": "Log in - Inspired Kindergartens"
+    },
+    {
+      "path": "/admin",
+      "status": 200,
+      "finalUrl": "https://inspiredkindergartens.nz/Security/login?BackURL=%2Fadmin%2Fpages",
+      "type": "text/html; charset=utf-8",
+      "bytes": 3673,
+      "note": "Log in - Inspired Kindergartens"
+    },
+    {
+      "path": "/Security/login",
+      "status": 200,
+      "finalUrl": "",
+      "type": "text/html; charset=utf-8",
+      "bytes": 3553,
+      "note": "Log in - Inspired Kindergartens"
+    },
+    {
+      "path": "/_graphql",
+      "status": 404,
+      "finalUrl": "",
+      "type": "text/html; charset=utf-8",
+      "bytes": 17125,
+      "note": "Page not found - Inspired Kindergartens"
+    },
+    {
+      "path": "/phpinfo.php",
+      "status": 404,
+      "finalUrl": "",
+      "type": "text/html; charset=utf-8",
+      "bytes": 17125,
+      "note": "Page not found - Inspired Kindergartens"
+    },
+    {
+      "path": "/.well-known/security.txt",
+      "status": 404,
+      "finalUrl": "",
+      "type": "text/html; charset=utf-8",
+      "bytes": 17125,
+      "note": "Page not found - Inspired Kindergartens"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 404,
+      "finalUrl": "",
+      "type": "text/html; charset=utf-8",
+      "bytes": 17125,
+      "note": "Page not found - Inspired Kindergartens"
+    },
+    {
+      "path": "/ads.txt",
+      "status": 404,
+      "finalUrl": "",
+      "type": "text/html; charset=utf-8",
+      "bytes": 17125,
+      "note": "Page not found - Inspired Kindergartens"
+    },
+    {
+      "path": "/humans.txt",
+      "status": 404,
+      "finalUrl": "",
+      "type": "text/html; charset=utf-8",
+      "bytes": 17125,
+      "note": "Page not found - Inspired Kindergartens"
+    },
+    {
+      "path": "/images/favicons/site.webmanifest",
+      "status": 200,
+      "finalUrl": "",
+      "type": "application/manifest+json",
+      "bytes": 468,
+      "note": ""
+    }
+  ]
+}

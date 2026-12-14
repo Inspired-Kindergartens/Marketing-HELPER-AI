@@ -1,0 +1,954 @@
+{
+ "measuredAt": "2026-12-10T22:19:05.811Z",
+ "method": "Headless Chrome on the office computer; phone = 4x CPU slowdown, 150 ms latency, 1.6 Mbps down (Lighthouse mobile throttling); desktop = 40 ms, 10 Mbps. Empty cache, one run each.",
+ "results": [
+  {
+   "url": "https://inspiredkindergartens.nz/",
+   "profile": "phone",
+   "loaded": true,
+   "firstByteMs": 603,
+   "firstContentfulPaintMs": 1396,
+   "largestContentfulPaintMs": 25800,
+   "largestContentfulElement": "div.banner-home.has-video https://inspiredkindergartens.nz/assets/homebanners/ImInspired.jpg",
+   "cumulativeLayoutShift": 0.004,
+   "biggestShifts": [
+    {
+     "value": 0.003,
+     "node": ""
+    },
+    {
+     "value": 0,
+     "node": ""
+    }
+   ],
+   "totalBlockingTimeMs": 1048,
+   "domContentLoadedMs": 3489,
+   "loadEventMs": 42241,
+   "domElements": 262,
+   "pageWiderThanScreen": false,
+   "scrollWidth": 412,
+   "tapTargetsUnder24px": 1,
+   "smallestBodyFontPx": 13,
+   "requests": 57,
+   "transferKb": 8434,
+   "byType": {
+    "Document": {
+     "requests": 1,
+     "kb": 5
+    },
+    "Stylesheet": {
+     "requests": 4,
+     "kb": 16
+    },
+    "Script": {
+     "requests": 17,
+     "kb": 998
+    },
+    "Image": {
+     "requests": 19,
+     "kb": 5920
+    },
+    "Manifest": {
+     "requests": 1,
+     "kb": 1
+    },
+    "Font": {
+     "requests": 4,
+     "kb": 169
+    },
+    "Media": {
+     "requests": 1,
+     "kb": 1310
+    },
+    "XHR": {
+     "requests": 2,
+     "kb": 0
+    },
+    "Fetch": {
+     "requests": 6,
+     "kb": 1
+    },
+    "Ping": {
+     "requests": 1,
+     "kb": 1
+    },
+    "Other": {
+     "requests": 1,
+     "kb": 15
+    }
+   },
+   "thirdPartyKb": {
+    "use.typekit.net": 170,
+    "unpkg.com": 15,
+    "cdnjs.cloudflare.com": 27,
+    "www.googletagmanager.com": 384,
+    "p.typekit.net": 0,
+    "connect.facebook.net": 242,
+    "maps.googleapis.com": 213,
+    "www.google-analytics.com": 21,
+    "snap.licdn.com": 21,
+    "www.google.com": 0,
+    "ad.doubleclick.net": 0,
+    "www.facebook.com": 0,
+    "px.ads.linkedin.com": 0,
+    "analytics.google.com": 1,
+    "stats.g.doubleclick.net": 1,
+    "googleads.g.doubleclick.net": 3,
+    "www.google.co.nz": 0
+   },
+   "largest": [
+    "1955 KB Image https://inspiredkindergartens.nz/assets/Uploads/Waihi-Kindergarten-Photo-2.jpg",
+    "1310 KB Media https://inspiredkindergartens.nz/assets/homebanners/homepage-banner-2026-12.mp4",
+    "1062 KB Image https://inspiredkindergartens.nz/assets/Uploads/Papamoa-Kindergarten-Photo-1.jpg",
+    "957 KB Image https://inspiredkindergartens.nz/images/footer-bg.png",
+    "581 KB Image https://inspiredkindergartens.nz/assets/Uploads/INS7970-Homepage-Map-Graphic-Update-2026-Feb-v2.png",
+    "506 KB Image https://inspiredkindergartens.nz/assets/homebanners/ImInspired.jpg"
+   ],
+   "failedRequests": [],
+   "consoleErrors": []
+  },
+  {
+   "url": "https://inspiredkindergartens.nz/",
+   "profile": "desktop",
+   "loaded": true,
+   "firstByteMs": 533,
+   "firstContentfulPaintMs": 940,
+   "largestContentfulPaintMs": 2940,
+   "largestContentfulElement": "video.banner-video https://inspiredkindergartens.nz/assets/homebanners/homepage-banner-2026-12.mp4",
+   "cumulativeLayoutShift": 0.004,
+   "biggestShifts": [
+    {
+     "value": 0.003,
+     "node": ""
+    },
+    {
+     "value": 0.001,
+     "node": "div.primary-navigation-wrap"
+    },
+    {
+     "value": 0.001,
+     "node": "div.header-container.container.header-inner"
+    }
+   ],
+   "totalBlockingTimeMs": 23,
+   "domContentLoadedMs": 914,
+   "loadEventMs": 6786,
+   "domElements": 262,
+   "pageWiderThanScreen": false,
+   "scrollWidth": 1335,
+   "tapTargetsUnder24px": 1,
+   "smallestBodyFontPx": 13,
+   "requests": 52,
+   "transferKb": 7911,
+   "byType": {
+    "Document": {
+     "requests": 1,
+     "kb": 5
+    },
+    "Stylesheet": {
+     "requests": 4,
+     "kb": 16
+    },
+    "Script": {
+     "requests": 17,
+     "kb": 996
+    },
+    "Image": {
+     "requests": 17,
+     "kb": 5414
+    },
+    "Manifest": {
+     "requests": 1,
+     "kb": 1
+    },
+    "Media": {
+     "requests": 1,
+     "kb": 1310
+    },
+    "Font": {
+     "requests": 4,
+     "kb": 169
+    },
+    "XHR": {
+     "requests": 2,
+     "kb": 0
+    },
+    "Fetch": {
+     "requests": 5,
+     "kb": 0
+    }
+   },
+   "thirdPartyKb": {
+    "use.typekit.net": 170,
+    "unpkg.com": 15,
+    "cdnjs.cloudflare.com": 27,
+    "www.googletagmanager.com": 384,
+    "p.typekit.net": 0,
+    "connect.facebook.net": 242,
+    "maps.googleapis.com": 212,
+    "www.google-analytics.com": 20,
+    "snap.licdn.com": 21,
+    "www.google.com": 0,
+    "www.facebook.com": 0,
+    "px.ads.linkedin.com": 0,
+    "googleads.g.doubleclick.net": 3,
+    "www.google.co.nz": 0,
+    "analytics.google.com": 0
+   },
+   "largest": [
+    "1955 KB Image https://inspiredkindergartens.nz/assets/Uploads/Waihi-Kindergarten-Photo-2.jpg",
+    "1310 KB Media https://inspiredkindergartens.nz/assets/homebanners/homepage-banner-2026-12.mp4",
+    "1062 KB Image https://inspiredkindergartens.nz/assets/Uploads/Papamoa-Kindergarten-Photo-1.jpg",
+    "957 KB Image https://inspiredkindergartens.nz/images/footer-bg.png",
+    "581 KB Image https://inspiredkindergartens.nz/assets/Uploads/INS7970-Homepage-Map-Graphic-Update-2026-Feb-v2.png",
+    "454 KB Image https://inspiredkindergartens.nz/images/home-numbers-bg.png"
+   ],
+   "failedRequests": [],
+   "consoleErrors": []
+  },
+  {
+   "url": "https://inspiredkindergartens.nz/find-a-service/find-a-center",
+   "profile": "phone",
+   "loaded": true,
+   "firstByteMs": 569,
+   "firstContentfulPaintMs": 1304,
+   "largestContentfulPaintMs": 14504,
+   "largestContentfulElement": "footer.footer https://inspiredkindergartens.nz/images/footer-bg.png",
+   "cumulativeLayoutShift": 0.565,
+   "biggestShifts": [
+    {
+     "value": 0.535,
+     "node": "footer.footer"
+    },
+    {
+     "value": 0.026,
+     "node": "div.footer-menu"
+    },
+    {
+     "value": 0.005,
+     "node": ""
+    }
+   ],
+   "totalBlockingTimeMs": 1244,
+   "domContentLoadedMs": 3686,
+   "loadEventMs": 14497,
+   "domElements": 614,
+   "pageWiderThanScreen": false,
+   "scrollWidth": 412,
+   "tapTargetsUnder24px": 3,
+   "smallestBodyFontPx": 10,
+   "requests": 80,
+   "transferKb": 2726,
+   "byType": {
+    "Document": {
+     "requests": 1,
+     "kb": 5
+    },
+    "Stylesheet": {
+     "requests": 6,
+     "kb": 21
+    },
+    "Script": {
+     "requests": 28,
+     "kb": 1214
+    },
+    "Image": {
+     "requests": 30,
+     "kb": 1276
+    },
+    "Manifest": {
+     "requests": 1,
+     "kb": 1
+    },
+    "Font": {
+     "requests": 5,
+     "kb": 205
+    },
+    "XHR": {
+     "requests": 3,
+     "kb": 4
+    },
+    "Fetch": {
+     "requests": 5,
+     "kb": 0
+    },
+    "Preflight": {
+     "requests": 1,
+     "kb": 0
+    }
+   },
+   "thirdPartyKb": {
+    "use.typekit.net": 170,
+    "unpkg.com": 15,
+    "cdnjs.cloudflare.com": 27,
+    "www.googletagmanager.com": 384,
+    "p.typekit.net": 0,
+    "connect.facebook.net": 242,
+    "maps.googleapis.com": 584,
+    "www.google-analytics.com": 20,
+    "snap.licdn.com": 21,
+    "www.google.com": 0,
+    "www.facebook.com": 0,
+    "px.ads.linkedin.com": 0,
+    "maps.gstatic.com": 116,
+    "googleads.g.doubleclick.net": 3,
+    "www.google.co.nz": 0,
+    "fonts.googleapis.com": 5,
+    "fonts.gstatic.com": 37,
+    "analytics.google.com": 0
+   },
+   "largest": [
+    "957 KB Image https://inspiredkindergartens.nz/images/footer-bg.png",
+    "199 KB Script https://www.googletagmanager.com/gtag/js?id=G-0B5MBCVXYK&cx=c&gtm=4e6c90",
+    "185 KB Script https://www.googletagmanager.com/gtm.js?id=GTM-WCGG4VQ",
+    "109 KB Script https://connect.facebook.net/signals/config/1041134629392205?v=2.9.445&r=stable&domain=inspiredkindergartens.nz&im=1&hme=cbe7cb90d14413a5ea4",
+    "103 KB Script https://maps.googleapis.com/maps/api/js?key=AIzaSyBWzCGnYPiTXmVvBs4V-o2VhFjbi_WWR9k&callback=vueGoogleMapsInit",
+    "102 KB Image https://maps.gstatic.com/mapfiles/api-3/images/cb_scout5_hdpi.png"
+   ],
+   "failedRequests": [],
+   "consoleErrors": []
+  },
+  {
+   "url": "https://inspiredkindergartens.nz/find-a-service/find-a-center",
+   "profile": "desktop",
+   "loaded": true,
+   "firstByteMs": 490,
+   "firstContentfulPaintMs": 716,
+   "largestContentfulPaintMs": 2540,
+   "largestContentfulElement": "footer.footer https://inspiredkindergartens.nz/images/footer-bg.png",
+   "cumulativeLayoutShift": 0.443,
+   "biggestShifts": [
+    {
+     "value": 0.419,
+     "node": "div.page"
+    },
+    {
+     "value": 0.024,
+     "node": "footer.footer"
+    },
+    {
+     "value": 0,
+     "node": "li.footer-menu_item"
+    }
+   ],
+   "totalBlockingTimeMs": 34,
+   "domContentLoadedMs": 1036,
+   "loadEventMs": 2536,
+   "domElements": 654,
+   "pageWiderThanScreen": false,
+   "scrollWidth": 1335,
+   "tapTargetsUnder24px": 4,
+   "smallestBodyFontPx": 10,
+   "requests": 85,
+   "transferKb": 2683,
+   "byType": {
+    "Document": {
+     "requests": 1,
+     "kb": 5
+    },
+    "Stylesheet": {
+     "requests": 6,
+     "kb": 20
+    },
+    "Script": {
+     "requests": 28,
+     "kb": 1215
+    },
+    "Image": {
+     "requests": 34,
+     "kb": 1183
+    },
+    "Manifest": {
+     "requests": 1,
+     "kb": 1
+    },
+    "Font": {
+     "requests": 6,
+     "kb": 253
+    },
+    "Fetch": {
+     "requests": 5,
+     "kb": 0
+    },
+    "XHR": {
+     "requests": 3,
+     "kb": 6
+    },
+    "Preflight": {
+     "requests": 1,
+     "kb": 0
+    }
+   },
+   "thirdPartyKb": {
+    "use.typekit.net": 170,
+    "unpkg.com": 15,
+    "cdnjs.cloudflare.com": 27,
+    "www.googletagmanager.com": 384,
+    "p.typekit.net": 0,
+    "connect.facebook.net": 242,
+    "maps.googleapis.com": 554,
+    "www.google-analytics.com": 20,
+    "snap.licdn.com": 21,
+    "www.google.com": 0,
+    "ad.doubleclick.net": 0,
+    "www.facebook.com": 0,
+    "px.ads.linkedin.com": 0,
+    "googleads.g.doubleclick.net": 3,
+    "maps.gstatic.com": 55,
+    "www.google.co.nz": 0,
+    "fonts.googleapis.com": 4,
+    "fonts.gstatic.com": 84
+   },
+   "largest": [
+    "957 KB Image https://inspiredkindergartens.nz/images/footer-bg.png",
+    "199 KB Script https://www.googletagmanager.com/gtag/js?id=G-0B5MBCVXYK&cx=c&gtm=4e6c90",
+    "185 KB Script https://www.googletagmanager.com/gtm.js?id=GTM-WCGG4VQ",
+    "109 KB Script https://connect.facebook.net/signals/config/1041134629392205?v=2.9.445&r=stable&domain=inspiredkindergartens.nz&hme=cbe7cb90d14413a5ea42d5ea",
+    "103 KB Script https://maps.googleapis.com/maps/api/js?key=AIzaSyBWzCGnYPiTXmVvBs4V-o2VhFjbi_WWR9k&callback=vueGoogleMapsInit",
+    "100 KB Script https://connect.facebook.net/en_US/fbevents.js"
+   ],
+   "failedRequests": [],
+   "consoleErrors": []
+  },
+  {
+   "url": "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-west/te-puna-kindergarten",
+   "profile": "phone",
+   "loaded": true,
+   "firstByteMs": 312,
+   "firstContentfulPaintMs": 1188,
+   "largestContentfulPaintMs": 20740,
+   "largestContentfulElement": "img https://inspiredkindergartens.nz/assets/banners/banner-te-puna.png",
+   "cumulativeLayoutShift": 0.898,
+   "biggestShifts": [
+    {
+     "value": 0.821,
+     "node": "main.main"
+    },
+    {
+     "value": 0.047,
+     "node": "div.sales-content-open-wrapper"
+    },
+    {
+     "value": 0.018,
+     "node": "div.sales-content"
+    }
+   ],
+   "totalBlockingTimeMs": 1134,
+   "domContentLoadedMs": 5631,
+   "loadEventMs": 21266,
+   "domElements": 278,
+   "pageWiderThanScreen": false,
+   "scrollWidth": 412,
+   "tapTargetsUnder24px": 3,
+   "smallestBodyFontPx": 16,
+   "requests": 59,
+   "transferKb": 4206,
+   "byType": {
+    "Document": {
+     "requests": 1,
+     "kb": 6
+    },
+    "Stylesheet": {
+     "requests": 4,
+     "kb": 16
+    },
+    "Script": {
+     "requests": 20,
+     "kb": 1146
+    },
+    "Image": {
+     "requests": 20,
+     "kb": 2824
+    },
+    "Manifest": {
+     "requests": 1,
+     "kb": 1
+    },
+    "Font": {
+     "requests": 5,
+     "kb": 214
+    },
+    "XHR": {
+     "requests": 3,
+     "kb": 0
+    },
+    "Fetch": {
+     "requests": 5,
+     "kb": 0
+    }
+   },
+   "thirdPartyKb": {
+    "use.typekit.net": 215,
+    "unpkg.com": 15,
+    "cdnjs.cloudflare.com": 27,
+    "www.googletagmanager.com": 384,
+    "maps.googleapis.com": 376,
+    "p.typekit.net": 0,
+    "connect.facebook.net": 242,
+    "www.google-analytics.com": 20,
+    "snap.licdn.com": 21,
+    "www.google.com": 0,
+    "www.facebook.com": 0,
+    "px.ads.linkedin.com": 0,
+    "analytics.google.com": 0,
+    "googleads.g.doubleclick.net": 3,
+    "www.google.co.nz": 0
+   },
+   "largest": [
+    "964 KB Image https://inspiredkindergartens.nz/assets/banners/banner-te-puna.png",
+    "957 KB Image https://inspiredkindergartens.nz/images/footer-bg.png",
+    "255 KB Image https://inspiredkindergartens.nz/assets/banners/bannerZ-30-free-hours-v2.png",
+    "244 KB Image https://inspiredkindergartens.nz/assets/banners/bannerZ-100-percent-trained-v2.png",
+    "199 KB Script https://www.googletagmanager.com/gtag/js?id=G-0B5MBCVXYK&cx=c&gtm=4e6c90",
+    "185 KB Script https://www.googletagmanager.com/gtm.js?id=GTM-WCGG4VQ"
+   ],
+   "failedRequests": [],
+   "consoleErrors": [
+    "Uncaught: Uncaught (in promise) Error: Loader.provide not called by module 'util'",
+    "Uncaught: Uncaught (in promise) Error: Loader.provide not called by module 'marker'"
+   ]
+  },
+  {
+   "url": "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-west/te-puna-kindergarten",
+   "profile": "desktop",
+   "loaded": true,
+   "firstByteMs": 690,
+   "firstContentfulPaintMs": 888,
+   "largestContentfulPaintMs": 1452,
+   "largestContentfulElement": "div.page-wrap https://inspiredkindergartens.nz/assets/background-images/service__FocusFillWyIwLjAwIiwiMC4wMCIsMTM2Niw3Njhd.jpg",
+   "cumulativeLayoutShift": 0.216,
+   "biggestShifts": [
+    {
+     "value": 0.153,
+     "node": "div.page-section.container"
+    },
+    {
+     "value": 0.062,
+     "node": "div.page-section.container"
+    },
+    {
+     "value": 0.001,
+     "node": "div.primary-navigation-wrap"
+    }
+   ],
+   "totalBlockingTimeMs": 28,
+   "domContentLoadedMs": 1674,
+   "loadEventMs": 4075,
+   "domElements": 276,
+   "pageWiderThanScreen": false,
+   "scrollWidth": 1335,
+   "tapTargetsUnder24px": 5,
+   "smallestBodyFontPx": 16,
+   "requests": 56,
+   "transferKb": 4209,
+   "byType": {
+    "Document": {
+     "requests": 1,
+     "kb": 6
+    },
+    "Stylesheet": {
+     "requests": 4,
+     "kb": 16
+    },
+    "Script": {
+     "requests": 20,
+     "kb": 1146
+    },
+    "Image": {
+     "requests": 18,
+     "kb": 2827
+    },
+    "Manifest": {
+     "requests": 1,
+     "kb": 1
+    },
+    "Font": {
+     "requests": 5,
+     "kb": 214
+    },
+    "XHR": {
+     "requests": 3,
+     "kb": 0
+    },
+    "Fetch": {
+     "requests": 4,
+     "kb": 0
+    }
+   },
+   "thirdPartyKb": {
+    "use.typekit.net": 215,
+    "unpkg.com": 15,
+    "cdnjs.cloudflare.com": 27,
+    "maps.googleapis.com": 381,
+    "www.googletagmanager.com": 384,
+    "p.typekit.net": 0,
+    "connect.facebook.net": 242,
+    "www.google-analytics.com": 20,
+    "snap.licdn.com": 21,
+    "www.google.com": 0,
+    "www.facebook.com": 0,
+    "px.ads.linkedin.com": 0,
+    "googleads.g.doubleclick.net": 3,
+    "www.google.co.nz": 0
+   },
+   "largest": [
+    "964 KB Image https://inspiredkindergartens.nz/assets/banners/banner-te-puna.png",
+    "957 KB Image https://inspiredkindergartens.nz/images/footer-bg.png",
+    "255 KB Image https://inspiredkindergartens.nz/assets/banners/bannerZ-30-free-hours-v2.png",
+    "244 KB Image https://inspiredkindergartens.nz/assets/banners/bannerZ-100-percent-trained-v2.png",
+    "199 KB Script https://www.googletagmanager.com/gtag/js?id=G-0B5MBCVXYK&cx=c&gtm=4e6c91h2",
+    "185 KB Script https://www.googletagmanager.com/gtm.js?id=GTM-WCGG4VQ"
+   ],
+   "failedRequests": [],
+   "consoleErrors": [
+    "Uncaught: Uncaught (in promise) Error: Loader.provide not called by module 'util'",
+    "Uncaught: Uncaught (in promise) Error: Loader.provide not called by module 'marker'"
+   ]
+  },
+  {
+   "url": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry",
+   "profile": "phone",
+   "loaded": true,
+   "firstByteMs": 301,
+   "firstContentfulPaintMs": 1064,
+   "largestContentfulPaintMs": 2048,
+   "largestContentfulElement": "h1.page-heading",
+   "cumulativeLayoutShift": 0,
+   "biggestShifts": [],
+   "totalBlockingTimeMs": 1266,
+   "domContentLoadedMs": 3436,
+   "loadEventMs": 13510,
+   "domElements": 258,
+   "pageWiderThanScreen": false,
+   "scrollWidth": 412,
+   "tapTargetsUnder24px": 3,
+   "smallestBodyFontPx": 16,
+   "requests": 49,
+   "transferKb": 2570,
+   "byType": {
+    "Document": {
+     "requests": 3,
+     "kb": 5
+    },
+    "Stylesheet": {
+     "requests": 4,
+     "kb": 16
+    },
+    "Script": {
+     "requests": 20,
+     "kb": 1357
+    },
+    "Image": {
+     "requests": 10,
+     "kb": 1023
+    },
+    "Manifest": {
+     "requests": 1,
+     "kb": 1
+    },
+    "Font": {
+     "requests": 4,
+     "kb": 169
+    },
+    "XHR": {
+     "requests": 2,
+     "kb": 0
+    },
+    "Fetch": {
+     "requests": 5,
+     "kb": 0
+    }
+   },
+   "thirdPartyKb": {
+    "use.typekit.net": 170,
+    "unpkg.com": 15,
+    "cdnjs.cloudflare.com": 27,
+    "www.googletagmanager.com": 384,
+    "p.typekit.net": 0,
+    "connect.facebook.net": 242,
+    "maps.googleapis.com": 212,
+    "www.google.com": 1,
+    "www.gstatic.com": 358,
+    "www.google-analytics.com": 20,
+    "snap.licdn.com": 21,
+    "www.facebook.com": 0,
+    "px.ads.linkedin.com": 0,
+    "googleads.g.doubleclick.net": 3,
+    "www.google.co.nz": 0,
+    "analytics.google.com": 0
+   },
+   "largest": [
+    "957 KB Image https://inspiredkindergartens.nz/images/footer-bg.png",
+    "358 KB Script https://www.gstatic.com/recaptcha/releases/iIMlVqyIGPIhVKfa-y7tyNNN/recaptcha__en.js",
+    "199 KB Script https://www.googletagmanager.com/gtag/js?id=G-0B5MBCVXYK&cx=c&gtm=4e6c90",
+    "185 KB Script https://www.googletagmanager.com/gtm.js?id=GTM-WCGG4VQ",
+    "109 KB Script https://connect.facebook.net/signals/config/1041134629392205?v=2.9.445&r=stable&domain=inspiredkindergartens.nz&im=1&hme=cbe7cb90d14413a5ea4",
+    "103 KB Script https://maps.googleapis.com/maps/api/js?key=AIzaSyBWzCGnYPiTXmVvBs4V-o2VhFjbi_WWR9k&callback=vueGoogleMapsInit"
+   ],
+   "failedRequests": [],
+   "consoleErrors": []
+  },
+  {
+   "url": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry",
+   "profile": "desktop",
+   "loaded": true,
+   "firstByteMs": 311,
+   "firstContentfulPaintMs": 476,
+   "largestContentfulPaintMs": 856,
+   "largestContentfulElement": "div.page-wrap https://inspiredkindergartens.nz/assets/background-images/contact__FocusFillWyIwLjAwIiwiMC4wMCIsMTM2Niw3Njhd.jpg",
+   "cumulativeLayoutShift": 0.001,
+   "biggestShifts": [
+    {
+     "value": 0.001,
+     "node": "div.primary-navigation-wrap"
+    }
+   ],
+   "totalBlockingTimeMs": 17,
+   "domContentLoadedMs": 896,
+   "loadEventMs": 2388,
+   "domElements": 256,
+   "pageWiderThanScreen": false,
+   "scrollWidth": 1335,
+   "tapTargetsUnder24px": 3,
+   "smallestBodyFontPx": 16,
+   "requests": 45,
+   "transferKb": 2460,
+   "byType": {
+    "Document": {
+     "requests": 3,
+     "kb": 5
+    },
+    "Stylesheet": {
+     "requests": 4,
+     "kb": 16
+    },
+    "Script": {
+     "requests": 18,
+     "kb": 1248
+    },
+    "Image": {
+     "requests": 9,
+     "kb": 1022
+    },
+    "Manifest": {
+     "requests": 1,
+     "kb": 1
+    },
+    "Font": {
+     "requests": 4,
+     "kb": 169
+    },
+    "Fetch": {
+     "requests": 4,
+     "kb": 0
+    },
+    "XHR": {
+     "requests": 2,
+     "kb": 0
+    }
+   },
+   "thirdPartyKb": {
+    "use.typekit.net": 170,
+    "unpkg.com": 15,
+    "cdnjs.cloudflare.com": 27,
+    "www.googletagmanager.com": 384,
+    "p.typekit.net": 0,
+    "connect.facebook.net": 242,
+    "maps.googleapis.com": 103,
+    "www.google.com": 1,
+    "www.gstatic.com": 358,
+    "www.google-analytics.com": 20,
+    "snap.licdn.com": 21,
+    "www.facebook.com": 0,
+    "px.ads.linkedin.com": 0,
+    "googleads.g.doubleclick.net": 3,
+    "www.google.co.nz": 0
+   },
+   "largest": [
+    "957 KB Image https://inspiredkindergartens.nz/images/footer-bg.png",
+    "358 KB Script https://www.gstatic.com/recaptcha/releases/iIMlVqyIGPIhVKfa-y7tyNNN/recaptcha__en.js",
+    "199 KB Script https://www.googletagmanager.com/gtag/js?id=G-0B5MBCVXYK&cx=c&gtm=4e6c90",
+    "185 KB Script https://www.googletagmanager.com/gtm.js?id=GTM-WCGG4VQ",
+    "109 KB Script https://connect.facebook.net/signals/config/1041134629392205?v=2.9.445&r=stable&domain=inspiredkindergartens.nz&hme=cbe7cb90d14413a5ea42d5ea",
+    "103 KB Script https://maps.googleapis.com/maps/api/js?key=AIzaSyBWzCGnYPiTXmVvBs4V-o2VhFjbi_WWR9k&callback=vueGoogleMapsInit"
+   ],
+   "failedRequests": [],
+   "consoleErrors": []
+  },
+  {
+   "url": "https://inspiredkindergartens.nz/information/faq-kindergarten",
+   "profile": "phone",
+   "loaded": true,
+   "firstByteMs": 392,
+   "firstContentfulPaintMs": 1188,
+   "largestContentfulPaintMs": 2032,
+   "largestContentfulElement": "h4",
+   "cumulativeLayoutShift": 0.004,
+   "biggestShifts": [
+    {
+     "value": 0.004,
+     "node": ""
+    }
+   ],
+   "totalBlockingTimeMs": 1011,
+   "domContentLoadedMs": 3569,
+   "loadEventMs": 11720,
+   "domElements": 310,
+   "pageWiderThanScreen": false,
+   "scrollWidth": 412,
+   "tapTargetsUnder24px": 11,
+   "smallestBodyFontPx": 16,
+   "requests": 45,
+   "transferKb": 2216,
+   "byType": {
+    "Document": {
+     "requests": 1,
+     "kb": 7
+    },
+    "Stylesheet": {
+     "requests": 4,
+     "kb": 16
+    },
+    "Script": {
+     "requests": 17,
+     "kb": 996
+    },
+    "Image": {
+     "requests": 10,
+     "kb": 1027
+    },
+    "Manifest": {
+     "requests": 1,
+     "kb": 1
+    },
+    "Font": {
+     "requests": 4,
+     "kb": 169
+    },
+    "XHR": {
+     "requests": 2,
+     "kb": 0
+    },
+    "Fetch": {
+     "requests": 6,
+     "kb": 0
+    }
+   },
+   "thirdPartyKb": {
+    "use.typekit.net": 170,
+    "unpkg.com": 15,
+    "cdnjs.cloudflare.com": 27,
+    "www.googletagmanager.com": 384,
+    "p.typekit.net": 0,
+    "connect.facebook.net": 242,
+    "maps.googleapis.com": 212,
+    "www.google-analytics.com": 20,
+    "snap.licdn.com": 21,
+    "www.google.com": 0,
+    "ad.doubleclick.net": 0,
+    "www.facebook.com": 0,
+    "px.ads.linkedin.com": 0,
+    "googleads.g.doubleclick.net": 3,
+    "www.google.co.nz": 0,
+    "analytics.google.com": 0
+   },
+   "largest": [
+    "957 KB Image https://inspiredkindergartens.nz/images/footer-bg.png",
+    "199 KB Script https://www.googletagmanager.com/gtag/js?id=G-0B5MBCVXYK&cx=c&gtm=4e6c90",
+    "185 KB Script https://www.googletagmanager.com/gtm.js?id=GTM-WCGG4VQ",
+    "109 KB Script https://connect.facebook.net/signals/config/1041134629392205?v=2.9.445&r=stable&domain=inspiredkindergartens.nz&im=1&hme=cbe7cb90d14413a5ea4",
+    "103 KB Script https://maps.googleapis.com/maps/api/js?key=AIzaSyBWzCGnYPiTXmVvBs4V-o2VhFjbi_WWR9k&callback=vueGoogleMapsInit",
+    "100 KB Script https://connect.facebook.net/en_US/fbevents.js"
+   ],
+   "failedRequests": [],
+   "consoleErrors": []
+  },
+  {
+   "url": "https://inspiredkindergartens.nz/information/faq-kindergarten",
+   "profile": "desktop",
+   "loaded": true,
+   "firstByteMs": 344,
+   "firstContentfulPaintMs": 508,
+   "largestContentfulPaintMs": 864,
+   "largestContentfulElement": "div.page-wrap https://inspiredkindergartens.nz/assets/background-images/information__FocusFillWyIwLjAwIiwiMC4wMCIsMTM2Niw3Njhd.jpg",
+   "cumulativeLayoutShift": 0.001,
+   "biggestShifts": [
+    {
+     "value": 0.001,
+     "node": "div.primary-navigation-wrap"
+    }
+   ],
+   "totalBlockingTimeMs": 18,
+   "domContentLoadedMs": 884,
+   "loadEventMs": 2143,
+   "domElements": 308,
+   "pageWiderThanScreen": false,
+   "scrollWidth": 1335,
+   "tapTargetsUnder24px": 11,
+   "smallestBodyFontPx": 16,
+   "requests": 42,
+   "transferKb": 2106,
+   "byType": {
+    "Document": {
+     "requests": 1,
+     "kb": 7
+    },
+    "Stylesheet": {
+     "requests": 4,
+     "kb": 16
+    },
+    "Script": {
+     "requests": 15,
+     "kb": 888
+    },
+    "Image": {
+     "requests": 10,
+     "kb": 1026
+    },
+    "Manifest": {
+     "requests": 1,
+     "kb": 1
+    },
+    "Font": {
+     "requests": 4,
+     "kb": 169
+    },
+    "Fetch": {
+     "requests": 5,
+     "kb": 0
+    },
+    "XHR": {
+     "requests": 2,
+     "kb": 0
+    }
+   },
+   "thirdPartyKb": {
+    "use.typekit.net": 170,
+    "unpkg.com": 15,
+    "cdnjs.cloudflare.com": 27,
+    "www.googletagmanager.com": 384,
+    "p.typekit.net": 0,
+    "connect.facebook.net": 242,
+    "maps.googleapis.com": 103,
+    "www.google-analytics.com": 20,
+    "snap.licdn.com": 21,
+    "www.google.com": 0,
+    "www.facebook.com": 0,
+    "px.ads.linkedin.com": 0,
+    "analytics.google.com": 0,
+    "googleads.g.doubleclick.net": 3,
+    "www.google.co.nz": 0
+   },
+   "largest": [
+    "957 KB Image https://inspiredkindergartens.nz/images/footer-bg.png",
+    "199 KB Script https://www.googletagmanager.com/gtag/js?id=G-0B5MBCVXYK&cx=c&gtm=4e6c91h2",
+    "185 KB Script https://www.googletagmanager.com/gtm.js?id=GTM-WCGG4VQ",
+    "109 KB Script https://connect.facebook.net/signals/config/1041134629392205?v=2.9.445&r=stable&domain=inspiredkindergartens.nz&hme=cbe7cb90d14413a5ea42d5ea",
+    "103 KB Script https://maps.googleapis.com/maps/api/js?key=AIzaSyBWzCGnYPiTXmVvBs4V-o2VhFjbi_WWR9k&callback=vueGoogleMapsInit",
+    "100 KB Script https://connect.facebook.net/en_US/fbevents.js"
+   ],
+   "failedRequests": [],
+   "consoleErrors": []
+  }
+ ]
+}

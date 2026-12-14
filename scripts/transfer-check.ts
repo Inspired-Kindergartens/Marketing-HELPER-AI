@@ -41,6 +41,8 @@ export const SETTINGS: Setting[] = [
   { key: "AI_CHAT_MODEL_FALLBACK", required: false, purpose: "Rollback model", source: "Set automatically by Update AI model" },
   { key: "AI_EMBED_MODEL", required: false, purpose: "Help-library embedding model", source: "Default nomic-embed-text" },
   { key: "OPENAI_API_KEY", required: false, purpose: "AI images: OpenAI image generation and speech-to-text", source: "platform.openai.com > API keys (the account needs credit)" },
+  { key: "WEBSITE_USER_NAME", required: false, purpose: "Website CMS login (inspiredkindergartens.nz/admin), used by scripts/website-cms.mts", source: "The website CMS account's email or user name" },
+  { key: "WEBSITE_PASSWORD", required: false, purpose: "Website CMS password", source: "The website CMS account's password" },
   { key: "AI_IMAGE_MODEL", required: false, purpose: "AI images: OpenAI image model", source: "Leave blank for the default in src/image-ai/config.ts" },
   { key: "AI_TRANSCRIBE_MODEL", required: false, purpose: "AI images: OpenAI speech-to-text model", source: "Leave blank for the default in src/image-ai/config.ts" },
   { key: "AI_TIMEOUT_MS", required: false, purpose: "AI request timeout", source: "Copy from current .env" },

@@ -27,3 +27,8 @@ backups
 # The original info sheet PDFs hold photos of real children and staff: never
 # in git. They travel in the backup (src/backup.ts).
 /docs/One Pager/
+# The website wiki's search index: rebuilt from website/wiki with
+# `npx tsx scripts/website-kb.mts index`.
+/website/rag/
+/website/pages/
+/website/cms/

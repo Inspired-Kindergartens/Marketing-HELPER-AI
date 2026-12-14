@@ -572,6 +572,21 @@ test("the editor offers indent controls so bullets can be nested", () => {
   assert.match(html, /data-wiki-cmd="outdent"/);
 });
 
+test("the editor has a hyperlink dialog that can edit or remove a link", () => {
+  const html = renderWikiRichText({ contentAttribute: "data-wiki-content", html: "<p></p>" });
+
+  assert.match(html, /<dialog[^>]*data-wiki-link-dialog/);
+  assert.match(html, /<form[^>]*data-wiki-link-form/);
+  assert.match(html, /<input[^>]*name="url"/);
+  assert.match(html, /data-wiki-link-remove hidden/);
+
+  // The link button and a click on a link both open the dialog, not a prompt.
+  const script = readFileSync(new URL("../src/ui/wiki-app-shell.ts", import.meta.url), "utf8");
+  assert.doesNotMatch(script, /window\.prompt\("Link URL"\)/);
+  assert.match(script, /openLinkDialog\(link\)/);
+  assert.match(script, /openLinkDialog\(linkAtSelection\(\)\)/);
+});
+
 test("nested lists survive sanitising, so indented bullets persist", () => {
   const nested = "<ul><li>Top<ul><li>Nested</li></ul></li><li>Second</li></ul>";
 

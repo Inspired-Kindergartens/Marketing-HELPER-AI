@@ -1,0 +1,3161 @@
+[
+ {
+  "url": "https://inspiredkindergartens.nz/images/inspired-kindergartens-logo.svg",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/svg+xml",
+  "bytes": 13266,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 87,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center",
+   "https://inspiredkindergartens.nz/information/enrolment-process",
+   "https://inspiredkindergartens.nz/information/how-much-will-it-cost-kindergarten",
+   "https://inspiredkindergartens.nz/information/kindergarten",
+   "https://inspiredkindergartens.nz/information/faq-kindergarten",
+   "https://inspiredkindergartens.nz/information/gosh-faq",
+   "https://inspiredkindergartens.nz/information/press-releases"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Papamoa-Kindergarten-Photo-1.jpg",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/jpeg",
+  "bytes": 1086624,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Waihi-Kindergarten-Photo-2.jpg",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/jpeg",
+  "bytes": 1999129,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/INS7970-Homepage-Map-Graphic-Update-2026-Feb-v2.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 594292,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/INS3984-Icons-100x100px1.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 2491,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/INS3984-Icons-100x100px2.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 3245,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/INS3984-Icons-100x100px3.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 2532,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/INS3984-Icons-100x100px4.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 2098,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/images/facebook-icon_white.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 2589,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 87,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center",
+   "https://inspiredkindergartens.nz/information/enrolment-process",
+   "https://inspiredkindergartens.nz/information/how-much-will-it-cost-kindergarten",
+   "https://inspiredkindergartens.nz/information/kindergarten",
+   "https://inspiredkindergartens.nz/information/faq-kindergarten",
+   "https://inspiredkindergartens.nz/information/gosh-faq",
+   "https://inspiredkindergartens.nz/information/press-releases"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/homebanners/ImInspired.jpg",
+  "kind": "background image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/jpeg",
+  "bytes": 516952,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/homebanners/homepage-banner-2026-12.mp4",
+  "kind": "video",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "video/mp4",
+  "bytes": 1339400,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/"
+  ]
+ },
+ {
+  "url": "https://unpkg.com/flickity@2/dist/flickity.pkgd.min.js",
+  "kind": "script",
+  "internal": false,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "https://unpkg.com/flickity@2.3.0/dist/flickity.pkgd.min.js",
+  "contentType": "text/javascript; charset=utf-8",
+  "bytes": 57654,
+  "contentEncoding": "gzip",
+  "cacheControl": "public, max-age=31536000",
+  "usedOnCount": 87,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center",
+   "https://inspiredkindergartens.nz/information/enrolment-process",
+   "https://inspiredkindergartens.nz/information/how-much-will-it-cost-kindergarten",
+   "https://inspiredkindergartens.nz/information/kindergarten",
+   "https://inspiredkindergartens.nz/information/faq-kindergarten",
+   "https://inspiredkindergartens.nz/information/gosh-faq",
+   "https://inspiredkindergartens.nz/information/press-releases"
+  ]
+ },
+ {
+  "url": "https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js",
+  "kind": "script",
+  "internal": false,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "application/javascript; charset=utf-8",
+  "bytes": 27192,
+  "contentEncoding": "br",
+  "cacheControl": "no-transform, public, s-maxage=30672000, max-age=30672000, immutable",
+  "usedOnCount": 87,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center",
+   "https://inspiredkindergartens.nz/information/enrolment-process",
+   "https://inspiredkindergartens.nz/information/how-much-will-it-cost-kindergarten",
+   "https://inspiredkindergartens.nz/information/kindergarten",
+   "https://inspiredkindergartens.nz/information/faq-kindergarten",
+   "https://inspiredkindergartens.nz/information/gosh-faq",
+   "https://inspiredkindergartens.nz/information/press-releases"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/js/object-assign-auto.min.js?m=1773196365",
+  "kind": "script",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/javascript",
+  "bytes": 1058,
+  "contentEncoding": "br",
+  "cacheControl": "",
+  "usedOnCount": 87,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center",
+   "https://inspiredkindergartens.nz/information/enrolment-process",
+   "https://inspiredkindergartens.nz/information/how-much-will-it-cost-kindergarten",
+   "https://inspiredkindergartens.nz/information/kindergarten",
+   "https://inspiredkindergartens.nz/information/faq-kindergarten",
+   "https://inspiredkindergartens.nz/information/gosh-faq",
+   "https://inspiredkindergartens.nz/information/press-releases"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/js/slick.min.js?m=1773196365",
+  "kind": "script",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/javascript",
+  "bytes": 41953,
+  "contentEncoding": "br",
+  "cacheControl": "",
+  "usedOnCount": 87,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center",
+   "https://inspiredkindergartens.nz/information/enrolment-process",
+   "https://inspiredkindergartens.nz/information/how-much-will-it-cost-kindergarten",
+   "https://inspiredkindergartens.nz/information/kindergarten",
+   "https://inspiredkindergartens.nz/information/faq-kindergarten",
+   "https://inspiredkindergartens.nz/information/gosh-faq",
+   "https://inspiredkindergartens.nz/information/press-releases"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/js/scripts.js?m=1773196365",
+  "kind": "script",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/javascript",
+  "bytes": 3167,
+  "contentEncoding": "br",
+  "cacheControl": "",
+  "usedOnCount": 87,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center",
+   "https://inspiredkindergartens.nz/information/enrolment-process",
+   "https://inspiredkindergartens.nz/information/how-much-will-it-cost-kindergarten",
+   "https://inspiredkindergartens.nz/information/kindergarten",
+   "https://inspiredkindergartens.nz/information/faq-kindergarten",
+   "https://inspiredkindergartens.nz/information/gosh-faq",
+   "https://inspiredkindergartens.nz/information/press-releases"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/js/app.js?m=1773196365",
+  "kind": "script",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/javascript",
+  "bytes": 207275,
+  "contentEncoding": "br",
+  "cacheControl": "",
+  "usedOnCount": 68,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center",
+   "https://inspiredkindergartens.nz/information/enrolment-process",
+   "https://inspiredkindergartens.nz/information/how-much-will-it-cost-kindergarten",
+   "https://inspiredkindergartens.nz/information/kindergarten",
+   "https://inspiredkindergartens.nz/information/faq-kindergarten",
+   "https://inspiredkindergartens.nz/information/gosh-faq",
+   "https://inspiredkindergartens.nz/information/press-releases"
+  ]
+ },
+ {
+  "url": "https://use.typekit.net/fin5hea.css",
+  "kind": "stylesheet",
+  "internal": false,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/css;charset=utf-8",
+  "bytes": 909,
+  "contentEncoding": "gzip",
+  "cacheControl": "private, max-age=600, stale-while-revalidate=604800",
+  "usedOnCount": 87,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center",
+   "https://inspiredkindergartens.nz/information/enrolment-process",
+   "https://inspiredkindergartens.nz/information/how-much-will-it-cost-kindergarten",
+   "https://inspiredkindergartens.nz/information/kindergarten",
+   "https://inspiredkindergartens.nz/information/faq-kindergarten",
+   "https://inspiredkindergartens.nz/information/gosh-faq",
+   "https://inspiredkindergartens.nz/information/press-releases"
+  ]
+ },
+ {
+  "url": "https://unpkg.com/flickity@2/dist/flickity.min.css",
+  "kind": "stylesheet",
+  "internal": false,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "https://unpkg.com/flickity@2.3.0/dist/flickity.min.css",
+  "contentType": "text/css; charset=utf-8",
+  "bytes": 1797,
+  "contentEncoding": "gzip",
+  "cacheControl": "public, max-age=31536000",
+  "usedOnCount": 87,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center",
+   "https://inspiredkindergartens.nz/information/enrolment-process",
+   "https://inspiredkindergartens.nz/information/how-much-will-it-cost-kindergarten",
+   "https://inspiredkindergartens.nz/information/kindergarten",
+   "https://inspiredkindergartens.nz/information/faq-kindergarten",
+   "https://inspiredkindergartens.nz/information/gosh-faq",
+   "https://inspiredkindergartens.nz/information/press-releases"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/css/stylesheet.css?m=1796767172",
+  "kind": "stylesheet",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/css",
+  "bytes": 77422,
+  "contentEncoding": "br",
+  "cacheControl": "",
+  "usedOnCount": 87,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center",
+   "https://inspiredkindergartens.nz/information/enrolment-process",
+   "https://inspiredkindergartens.nz/information/how-much-will-it-cost-kindergarten",
+   "https://inspiredkindergartens.nz/information/kindergarten",
+   "https://inspiredkindergartens.nz/information/faq-kindergarten",
+   "https://inspiredkindergartens.nz/information/gosh-faq",
+   "https://inspiredkindergartens.nz/information/press-releases"
+  ]
+ },
+ {
+  "url": "https://facebook.com/Inspiredkindergartens/?__tn__=CH-R",
+  "kind": "external link",
+  "internal": false,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "https://www.facebook.com/Inspiredkindergartens/?__tn__=CH-R",
+  "contentType": "text/html; charset=\"utf-8\"",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "private, no-cache, no-store, must-revalidate",
+  "usedOnCount": 87,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center",
+   "https://inspiredkindergartens.nz/information/enrolment-process",
+   "https://inspiredkindergartens.nz/information/how-much-will-it-cost-kindergarten",
+   "https://inspiredkindergartens.nz/information/kindergarten",
+   "https://inspiredkindergartens.nz/information/faq-kindergarten",
+   "https://inspiredkindergartens.nz/information/gosh-faq",
+   "https://inspiredkindergartens.nz/information/press-releases"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/background-images/service__FocusFillWyIwLjAwIiwiMC4wMCIsMTM2Niw3Njhd.jpg",
+  "kind": "background image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/jpeg",
+  "bytes": 33868,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 27,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/maungatapu-kindergarten",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/otumoetai-kindergarten",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/mount-maunganui/gwen-rogers-mount-maunganui-kindergarten",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/maungaarangi-kindergarten",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/tai-o-fenua"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Waihi-Kindergarten-Photo-1__FocusFillWyIwLjAwIiwiMC4wMCIsMTkyMCwxMDgwXQ.jpg",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/jpeg",
+  "bytes": 367504,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/information/enrolment-process"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/background-images/information__FocusFillWyIwLjAwIiwiMC4wMCIsMTM2Niw3Njhd.jpg",
+  "kind": "background image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/jpeg",
+  "bytes": 53760,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 8,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/information/enrolment-process",
+   "https://inspiredkindergartens.nz/information/how-much-will-it-cost-kindergarten",
+   "https://inspiredkindergartens.nz/information/kindergarten",
+   "https://inspiredkindergartens.nz/information/faq-kindergarten",
+   "https://inspiredkindergartens.nz/information/gosh-faq",
+   "https://inspiredkindergartens.nz/information/press-releases",
+   "https://inspiredkindergartens.nz/information/thames-coast-kindergarten-faq",
+   "https://inspiredkindergartens.nz/information/our-new-beginnings-fundraiser-for-gwen-rogers-kindergarten-is-underway"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Avenues-Kindergarten-Photo-2__FocusFillWyIwLjAwIiwiMC4wMCIsMTkyMCwxMDgwXQ.jpg",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/jpeg",
+  "bytes": 470812,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/information/how-much-will-it-cost-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Te-Puna-Kindergarten-Photo-2__FocusFillWyIwLjAwIiwiMC4wMCIsMTkyMCwxMDgwXQ.jpg",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/jpeg",
+  "bytes": 386553,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/information/kindergarten"
+  ]
+ },
+ {
+  "url": "http://parents.education.govt.nz/early-learning/early-childhood-education/20-hours-ece-2/",
+  "kind": "external link",
+  "internal": false,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "https://www.education.govt.nz/parents-and-caregivers",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "gzip",
+  "cacheControl": "s-maxage=600, stale-while-revalidate=86400",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/information/faq-kindergarten"
+  ]
+ },
+ {
+  "url": "https://www.plunket.org.nz/your-child/2-5-years/health-and-daily-care/toilet-training-your-child/",
+  "kind": "external link",
+  "internal": false,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "https://www.plunket.org.nz/caring-for-your-child/hygiene-and-daily-care/poos-nappies-and-toilet/toilet-learning-and-your-child/",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/information/faq-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Boy_balloon_logo__ResizedImageWzI1NiwzNzNd.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 48267,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/information/gosh-faq"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Press-Releases/Press-Release-Inspired-Kindergartens-Embraces-Thames-Coast-Kindergarten.docx.pdf",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "application/pdf",
+  "bytes": 132913,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/information/press-releases"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Press-Release-Inspired-Kindergartens-Reaffirms-Our-Commitment-to-Te-Tiriti-o-Waitangi.pdf",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "application/pdf",
+  "bytes": 134876,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/information/press-releases"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Press-Releases/Press-Release-Greerton-name-change-to-Maarawaewae-Inspired-Kindergartens.pdf",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "application/pdf",
+  "bytes": 197312,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/information/press-releases"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Te-Puna-Kindergarten-Photo-3__FocusFillWyIwLjAwIiwiMC4wMCIsMTkyMCwxMDgwXQ.jpg",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/jpeg",
+  "bytes": 315185,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/employment-and-careers/work-with-us"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/background-images/employment__FocusFillWyIwLjAwIiwiMC4wMCIsMTM2Niw3Njhd.jpg",
+  "kind": "background image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/jpeg",
+  "bytes": 44198,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 3,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/employment-and-careers/work-with-us",
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply",
+   "https://inspiredkindergartens.nz/employment-and-careers/vacancies"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Ladybug-icon-72.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 3950,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Dragonfly-icon-72-01.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 3201,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Bee-icon-73.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 3286,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Dragonfly-icon-72-02.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 3003,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Whakamarama-Kindergarten-Photo-3__FocusFillWyIwLjAwIiwiMC4wMCIsMTkyMCwxMDgwXQ.jpg",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/jpeg",
+  "bytes": 210517,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply"
+  ]
+ },
+ {
+  "url": "http://employment-and-careers/work-with-us/",
+  "kind": "external link",
+  "internal": false,
+  "status": 0,
+  "error": "Error: getaddrinfo ENOTFOUND employment-and-careers",
+  "redirectedTo": "",
+  "contentType": "",
+  "bytes": 0,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/employment-and-careers/vacancies"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/background-images/background__FocusFillWyIwLjAwIiwiMC4wMCIsMTM2Niw3Njhd.jpg",
+  "kind": "background image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/jpeg",
+  "bytes": 49544,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 10,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/about-us",
+   "https://inspiredkindergartens.nz/about-us/philosophy-and-values",
+   "https://inspiredkindergartens.nz/about-us/our-team",
+   "https://inspiredkindergartens.nz/about-us/annualreport2023",
+   "https://inspiredkindergartens.nz/about-us/privacy-policy",
+   "https://inspiredkindergartens.nz/training/training",
+   "https://inspiredkindergartens.nz/about-us/keynotes",
+   "https://inspiredkindergartens.nz/about-us/karakia"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/value-goal-images/values-manaakitanga-large__FocusFillWyIwLjAwIiwiMC4wMCIsNTAwLDUwMF0.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 339545,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/philosophy-and-values"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/value-goal-images/values-kaitiatanga-large__FocusFillWyIwLjAwIiwiMC4wMCIsNTAwLDUwMF0.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 331516,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/philosophy-and-values"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/value-goal-images/values-whakamana-large__FocusFillWyIwLjAwIiwiMC4wMCIsNTAwLDUwMF0.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 346224,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/philosophy-and-values"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/value-goal-images/values-whanaungatanga-large-v2__FocusFillWyIwLjAwIiwiMC4wMCIsNTAwLDUwMF0.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 309127,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/philosophy-and-values"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/get-in-touch?teamMemberId=4",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/our-team"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/get-in-touch?teamMemberId=15",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/our-team"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/get-in-touch?teamMemberId=6",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/our-team"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/get-in-touch?teamMemberId=7",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/our-team"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/get-in-touch?teamMemberId=8",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/our-team"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/get-in-touch?teamMemberId=9",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/our-team"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/get-in-touch?teamMemberId=10",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/our-team"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/get-in-touch?teamMemberId=11",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/our-team"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/get-in-touch?teamMemberId=12",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/our-team"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/get-in-touch?teamMemberId=13",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/our-team"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/get-in-touch?teamMemberId=14",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/our-team"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Whangamata-Kindergarten-Photo-1__FocusFillWyIwLjAwIiwiMC4wMCIsMTkyMCwxMDgwXQ.jpg",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/jpeg",
+  "bytes": 403789,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/annualreport2023"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Inspired-Kindergartens-Annual-Report-2022_SIGNED-COPY.pdf",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "application/pdf",
+  "bytes": 2292967,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/annualreport2023"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/2023+Annual-Report-151123_Web-Version.pdf",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "application/pdf",
+  "bytes": 422928,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/annualreport2023"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/2024+Annual_Report+201124.pdf",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "application/pdf",
+  "bytes": 1122325,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/annualreport2023"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/2025+Annual-Report.pdf",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "application/pdf",
+  "bytes": 693598,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/annualreport2023"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Annual-Report-2026.pdf",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "application/pdf",
+  "bytes": 1443398,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/annualreport2023"
+  ]
+ },
+ {
+  "url": "https://www.privacy.org.nz/",
+  "kind": "external link",
+  "internal": false,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "gzip",
+  "cacheControl": "public, must-revalidate, max-age=60",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/privacy-policy"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/background-images/contact__FocusFillWyIwLjAwIiwiMC4wMCIsMTM2Niw3Njhd.jpg",
+  "kind": "background image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/jpeg",
+  "bytes": 49544,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 9,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/contact-us/get-in-touch",
+   "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry",
+   "https://inspiredkindergartens.nz/contact-us/get-in-touch?teamMemberId=-1",
+   "https://inspiredkindergartens.nz/contact-us/get-in-touch?teamMemberId=1",
+   "https://inspiredkindergartens.nz/contact-us/get-in-touch?teamMemberId=3",
+   "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry?id=251",
+   "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry?id=252",
+   "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry?id=44"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/_resources/vendor/undefinedoffset/silverstripe-nocaptcha/javascript/NocaptchaField.js?m=1773196380",
+  "kind": "script",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/javascript",
+  "bytes": 3163,
+  "contentEncoding": "br",
+  "cacheControl": "",
+  "usedOnCount": 9,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/contact-us/get-in-touch",
+   "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry",
+   "https://inspiredkindergartens.nz/contact-us/get-in-touch?teamMemberId=-1",
+   "https://inspiredkindergartens.nz/contact-us/get-in-touch?teamMemberId=1",
+   "https://inspiredkindergartens.nz/contact-us/get-in-touch?teamMemberId=3",
+   "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry?id=251",
+   "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry?id=252",
+   "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry?id=44"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/banner-opeys.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 260684,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/banners/bannerZ-100-percent-trained-v2.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 249330,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 24,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/maungatapu-kindergarten",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/otumoetai-kindergarten",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/mount-maunganui/gwen-rogers-mount-maunganui-kindergarten",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/maungaarangi-kindergarten",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/tai-o-fenua",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/mount-maunganui/arataki-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/A-Matua-Icon-03.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 6235,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 2,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/A-Matua-Icon-01.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 5945,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 3,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/tai-o-fenua"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/A-Matua-Icon-02.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 5654,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 3,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/tai-o-fenua"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/A-Matua-Icon-04.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 6153,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 3,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/tai-o-fenua"
+  ]
+ },
+ {
+  "url": "https://maps.googleapis.com/maps/api/js?key=AIzaSyBWzCGnYPiTXmVvBs4V-o2VhFjbi_WWR9k&callback=initMap",
+  "kind": "script",
+  "internal": false,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/javascript; charset=UTF-8",
+  "bytes": 105690,
+  "contentEncoding": "gzip",
+  "cacheControl": "public, max-age=1800, stale-while-revalidate=12600",
+  "usedOnCount": 26,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/maungatapu-kindergarten",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/otumoetai-kindergarten",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/mount-maunganui/gwen-rogers-mount-maunganui-kindergarten",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/maungaarangi-kindergarten",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/tai-o-fenua",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/mount-maunganui/arataki-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/banner-maunganui.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 311332,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/pattern003B.png",
+  "kind": "background image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 186,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 19,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/hoursandfees-2",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/hoursandfees",
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply/how-to-apply-kindergarten-3",
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply/how-to-apply-kindergarten",
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply/how-to-apply-kindergarten-2",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/faqs-2",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-philosophy-2",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/js/elements.js?m=1773196365",
+  "kind": "script",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/javascript",
+  "bytes": 2903,
+  "contentEncoding": "br",
+  "cacheControl": "",
+  "usedOnCount": 19,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/hoursandfees-2",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/hoursandfees",
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply/how-to-apply-kindergarten-3",
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply/how-to-apply-kindergarten",
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply/how-to-apply-kindergarten-2",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/faqs-2",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-philosophy-2",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes"
+  ]
+ },
+ {
+  "url": "https://maps.googleapis.com/maps/api/js?key=AIzaSyBWzCGnYPiTXmVvBs4V-o2VhFjbi_WWR9k&callback=initializeMapElements",
+  "kind": "script",
+  "internal": false,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/javascript; charset=UTF-8",
+  "bytes": 105702,
+  "contentEncoding": "gzip",
+  "cacheControl": "public, max-age=1800, stale-while-revalidate=12600",
+  "usedOnCount": 19,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/hoursandfees-2",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/hoursandfees",
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply/how-to-apply-kindergarten-3",
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply/how-to-apply-kindergarten",
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply/how-to-apply-kindergarten-2",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/faqs-2",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-philosophy-2",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/css/elements.css?m=1773196365",
+  "kind": "stylesheet",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/css",
+  "bytes": 8775,
+  "contentEncoding": "br",
+  "cacheControl": "",
+  "usedOnCount": 19,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/hoursandfees-2",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/mount-maunganui/maunganui-all-day-kindergarten/hoursandfees",
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply/how-to-apply-kindergarten-3",
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply/how-to-apply-kindergarten",
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply/how-to-apply-kindergarten-2",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/faqs-2",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-philosophy-2",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes"
+  ]
+ },
+ {
+  "url": "https://www.workandincome.govt.nz/products/a-z-benefits/childcare-subsidy.html",
+  "kind": "external link",
+  "internal": false,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "gzip",
+  "cacheControl": "must-revalidate, max-age=60, s-maxage=120",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/hoursandfees-2"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Timeline-01-v2.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 1250444,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply/how-to-apply-kindergarten-3"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Guide-to-Support-Applicants-for-Teaching-Positions-v2.pdf",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "application/pdf",
+  "bytes": 707224,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply/how-to-apply-kindergarten-3"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Step-3-Information-to-prepare-for-your-online-application.pdf",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "application/pdf",
+  "bytes": 520089,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply/how-to-apply-kindergarten-3"
+  ]
+ },
+ {
+  "url": "https://teachingcouncil.nz/sites/default/files/Leadership_Capability_Framework.pdf",
+  "kind": "external link",
+  "internal": false,
+  "status": 404,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 895513,
+  "contentEncoding": "br",
+  "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply/how-to-apply-kindergarten-3"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Placeholder-Attachment-01.png",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 13616,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 2,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply/how-to-apply-kindergarten-3",
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply/placement-holder"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Step-4-Documents-to-prepare-for-your-online-application-ST.pdf",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "application/pdf",
+  "bytes": 704125,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply/how-to-apply-kindergarten-3"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.formstack.com/forms/senior_teacher_job_application_form",
+  "kind": "external link",
+  "internal": false,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/html; charset=UTF-8",
+  "bytes": 0,
+  "contentEncoding": "",
+  "cacheControl": "public, max-age=5, public",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply/how-to-apply-kindergarten-3"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Guide-to-Support-Applicants-for-Teaching-Positions2.pdf",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "application/pdf",
+  "bytes": 808126,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply/how-to-apply-kindergarten-3"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Supporting-Applicants-for-Teaching-Positions_15.10.20.pdf",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "application/pdf",
+  "bytes": 822037,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply/how-to-apply-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Step-3-Information-to-prepare-for-your-online-application_.pdf",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "application/pdf",
+  "bytes": 691513,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply/how-to-apply-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/TC-A3-of-Standards-and-focus-areas_m0xdnw.pdf",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "application/pdf",
+  "bytes": 66411,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply/how-to-apply-kindergarten"
+  ]
+ },
+ {
+  "url": "https://res.cloudinary.com/dwavcpl93/image/upload/s--JrQ_pxLS--/TC-A3-of-Standards-and-focus-areas_m0xdnw?_a=BAMAAAiu0",
+  "kind": "external link",
+  "internal": false,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "application/pdf",
+  "bytes": 66411,
+  "contentEncoding": "",
+  "cacheControl": "public, no-transform, max-age=2592000",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply/how-to-apply-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Leadership_Capability_Framework.pdf",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "application/pdf",
+  "bytes": 220958,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply/how-to-apply-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Placeholder-Attachment.pdf",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "application/pdf",
+  "bytes": 53978,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply/how-to-apply-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Step-4-Documents-to-prepare-for-your-online-application_-v2.pdf",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "application/pdf",
+  "bytes": 705407,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply/how-to-apply-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.formstack.com/forms/job_application_form",
+  "kind": "external link",
+  "internal": false,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/html; charset=UTF-8",
+  "bytes": 0,
+  "contentEncoding": "",
+  "cacheControl": "public, max-age=5, public",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply/how-to-apply-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Snail-stripA-02-v5.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 4809,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply/how-to-apply-kindergarten-2"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Timelime-working2-01.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 475343,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply/how-to-apply-kindergarten-2"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.formstack.com/forms/job_application_form_copy",
+  "kind": "external link",
+  "internal": false,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/html; charset=UTF-8",
+  "bytes": 0,
+  "contentEncoding": "",
+  "cacheControl": "public, max-age=5, public",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/employment-and-careers/how-to-apply/how-to-apply-kindergarten-2"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Icons-for-OPEYS-01-v3.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 120861,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Icons-for-OPEYS-02.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 169185,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Icons-for-OPEYS-03.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 110190,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Icons-for-OPEYS-04.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 137083,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/opeys-all-day-kindergarten/our-programmes"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/banner-maungatapu-v2.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 260702,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/maungatapu-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/banners/bannerZ-30-free-hours-v2.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 261136,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 21,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/maungatapu-kindergarten",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/otumoetai-kindergarten",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/mount-maunganui/gwen-rogers-mount-maunganui-kindergarten",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/maungaarangi-kindergarten",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/tai-o-fenua",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/mount-maunganui/arataki-kindergarten",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/matua-kindergarten",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/maarawaewae-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/banners/banner-otumoetai.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 918895,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/otumoetai-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry/?id=45",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry?id=45",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/otumoetai-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/banner-gwen-rogers.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 259282,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/mount-maunganui/gwen-rogers-mount-maunganui-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry/?id=47",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry?id=47",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/mount-maunganui/gwen-rogers-mount-maunganui-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/banners/banner-maungaarangi.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 960326,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/maungaarangi-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry/?id=43",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry?id=43",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/maungaarangi-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/banner-tai-o-fenua.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 242800,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/tai-o-fenua"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry/?id=290",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry?id=290",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/tai-o-fenua"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/banners/banner-arataki-v2.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 816284,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/mount-maunganui/arataki-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry/?id=32",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry?id=32",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/mount-maunganui/arataki-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/banners/banner-matua.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 263777,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/matua-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry/?id=176",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry?id=176",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/matua-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/banner-welcome-bay.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 987077,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/welcome-bay-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Welcome-Bay-Kindergarten-1-Pager-v6.pdf",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "application/pdf",
+  "bytes": 2968516,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/welcome-bay-kindergarten"
+  ]
+ },
+ {
+  "url": "https://www.facebook.com/welcomebay.kindergarten/",
+  "kind": "external link",
+  "internal": false,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/html; charset=\"utf-8\"",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "private, no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/welcome-bay-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry/?id=46",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry?id=46",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/welcome-bay-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/banner-maarawaewae.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 313228,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/maarawaewae-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry/?id=42",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry?id=42",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/maarawaewae-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/banners/banner-paengaroa.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 298294,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/te-puke/paengaroa-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/IMG-0358-v2__FocusFillWyIwLjAwIiwiMC4wMCIsODc1LDU4MF0.jpg",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/jpeg",
+  "bytes": 135047,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/te-puke/paengaroa-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry/?id=40",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry?id=40",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/te-puke/paengaroa-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/banners/banner-brookfield-v2.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 293336,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/brookfieldkindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry/?id=280",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry?id=280",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/brookfieldkindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/banners/banner-te-puke.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 913902,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/te-puke/te-puke-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry/?id=51",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry?id=51",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/te-puke/te-puke-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/banners/banner-te-puna.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 985556,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-west/te-puna-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Te-Puna-Kindergarten-Photo-2__FocusFillWyIwLjAwIiwiMC4wMCIsODc1LDU4MF0.jpg",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/jpeg",
+  "bytes": 112055,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-west/te-puna-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Te-Puna-Kindergarten-Photo-3__FocusFillWyIwLjAwIiwiMC4wMCIsODc1LDU4MF0.jpg",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/jpeg",
+  "bytes": 96723,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-west/te-puna-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/TePunaKindergarten23April2019-12__FocusFillWyIwLjAwIiwiMC4wMCIsODc1LDU4MF0.jpg",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/jpeg",
+  "bytes": 135178,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-west/te-puna-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Philosophy-PDF-5.pdf",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "application/pdf",
+  "bytes": 497770,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-west/te-puna-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry/?id=20",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry?id=20",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-west/te-puna-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/banners/banner-whakamarama.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 299666,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-west/whakamarama-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Whakamarama-Kindergarten-Photo-3__FocusFillWyIwLjAwIiwiMC4wMCIsODc1LDU4MF0.jpg",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/jpeg",
+  "bytes": 70101,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-west/whakamarama-kindergarten"
+  ]
+ },
+ {
+  "url": "https://www.ero.govt.nz/review-reports/whakamarama-and-districts-kindergarten-31-01-2019/",
+  "kind": "external link",
+  "internal": false,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "https://www.ero.govt.nz/review-reports",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-west/whakamarama-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry/?id=145",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry?id=145",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-west/whakamarama-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/banners/banner-katikati.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 308625,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-west/katikati-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/banners/bannerZ-28-free-hours.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 258361,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-west/katikati-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry/?id=313",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry?id=313",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-west/katikati-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Kati-KaiWay__ResizedImageWzMwMCwxNTFd.jpg",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/jpeg",
+  "bytes": 21546,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-west/katikati-kindergarten/katikaiway"
+  ]
+ },
+ {
+  "url": "https://www.facebook.com/profile.php?id=100064362922732",
+  "kind": "external link",
+  "internal": false,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "https://www.facebook.com/people/Kati-KaiWay/100064362922732/",
+  "contentType": "text/html; charset=\"utf-8\"",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "private, no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-west/katikati-kindergarten/katikaiway"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/banners/banner-avenues.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 942090,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/avenues-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Avenues-Kindergarten-Photo-2__FocusFillWyIwLjAwIiwiMC4wMCIsODc1LDU4MF0.jpg",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/jpeg",
+  "bytes": 157586,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/avenues-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry/?id=23",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry?id=23",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/tauranga-central/avenues-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/banners/banner-papamoa-coast.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 872837,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/papamoa/papamoa-coast-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry/?id=36",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry?id=36",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/papamoa/papamoa-coast-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/banners/banner-papamoa.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 969435,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/papamoa/papamoa-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Papamoa-Kindergarten-Photo-1__FocusFillWyIwLjAwIiwiMC4wMCIsODc1LDU4MF0.jpg",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/jpeg",
+  "bytes": 109133,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/papamoa/papamoa-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry/?id=48",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry?id=48",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/papamoa/papamoa-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/banners/banner-wairakei.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 289825,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/papamoa/wairakei-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry/?id=49",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry?id=49",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/papamoa/wairakei-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/banner-karamuramu.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 925424,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/murupara/karamuramu-kindergarten"
+  ]
+ },
+ {
+  "url": "https://enviroschools.org.nz/",
+  "kind": "external link",
+  "internal": false,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/html; charset=UTF-8",
+  "bytes": 0,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 2,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/murupara/karamuramu-kindergarten",
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/hauraki/waihi-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry/?id=58",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry?id=58",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/murupara/karamuramu-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/banners/banner-otamarakau.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 826199,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/pukehina-2/otamarakau-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry/?id=119",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry?id=119",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/pukehina-2/otamarakau-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.formstack.com/forms/persons_responsible_multiple_choice",
+  "kind": "external link",
+  "internal": false,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/html; charset=UTF-8",
+  "bytes": 0,
+  "contentEncoding": "",
+  "cacheControl": "public, max-age=5, public",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/training/training"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/background-images/drone-Karamuramu_Kindergarten-blur__FocusFillWyIwLjAwIiwiMC4wMCIsMTM2Niw3Njhd.png",
+  "kind": "background image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 609916,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/karamuramu/survey"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.formstack.com/forms/k_ramuramu_kindergarten_community_survey",
+  "kind": "external link",
+  "internal": false,
+  "status": 404,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/html; charset=UTF-8",
+  "bytes": 1005,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/karamuramu/survey"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/banners/banner-thames-coast-v2.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 274911,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/hauraki/thames-coast-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry/?id=475",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry?id=475",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/hauraki/thames-coast-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/banners/banner-waihi-v2.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 964598,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/hauraki/waihi-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Waihi-Kindergarten-Photo-1__FocusFillWyIwLjAwIiwiMC4wMCIsODc1LDU4MF0.jpg",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/jpeg",
+  "bytes": 110618,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/hauraki/waihi-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Waihi-Kindergarten-Photo-2__FocusFillWyIwLjAwIiwiMC4wMCIsODc1LDU4MF0.jpg",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/jpeg",
+  "bytes": 172374,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/hauraki/waihi-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry/?id=56",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry?id=56",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/hauraki/waihi-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/banners/banner-whangamata.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 841840,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/hauraki/whangamata-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/Whangamata-Kindergarten-Photo-1__FocusFillWyIwLjAwIiwiMC4wMCIsODc1LDU4MF0.jpg",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/jpeg",
+  "bytes": 134067,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/hauraki/whangamata-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry/?id=57",
+  "kind": "linked file or page",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "https://inspiredkindergartens.nz/contact-us/enrolment-enquiry?id=57",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "br",
+  "cacheControl": "no-cache, no-store, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/find-a-service/find-a-center/hauraki/whangamata-kindergarten"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/page-images/footer_banner-v3.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 598129,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 3,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/auaha-rere-conference-2025",
+   "https://inspiredkindergartens.nz/about-us/directions-baypark",
+   "https://inspiredkindergartens.nz/about-us/waiata"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/background-images/background_FocusFillWzEzNjYsNzY4LCJ5IiwyODdd.jpg",
+  "kind": "background image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/jpeg",
+  "bytes": 40274,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 3,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/auaha-rere-conference-2025",
+   "https://inspiredkindergartens.nz/about-us/directions-baypark",
+   "https://inspiredkindergartens.nz/about-us/waiata"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/tarsh.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 18768,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/keynotes"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/manu.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 21019,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/keynotes"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/lisa-v2.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 18623,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/keynotes"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/wendy-v2.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 20268,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/keynotes"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/alex-v2.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 21483,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/keynotes"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Mercury-Map__ResizedImageWzYwMCw0NjZd.jpg",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/jpeg",
+  "bytes": 79558,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/directions-baypark"
+  ]
+ },
+ {
+  "url": "https://www.google.com/maps/dir//Trustpower+Baypark+81+Truman+Lane,+Mount+Maunganui+3175/@-37.6849548,176.2256676,936m/data=!3m1!1e3!4m9!4m8!1m0!1m5!1m1!1s0x6d6dd8c29e404795:0x502c0c20a087e77a!2m2!1d176.2292081!2d-37.6854982!3e0?entry=ttu&g_ep=EgoyMDI1MDYxNy4wIKXMDSoASAFQAw%3D%3D",
+  "kind": "external link",
+  "internal": false,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/html; charset=ISO-8859-1",
+  "bytes": 0,
+  "contentEncoding": "",
+  "cacheControl": "private",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/directions-baypark"
+  ]
+ },
+ {
+  "url": "https://us02web.zoom.us/j/85448735132?pwd=ckVDNWF5ZDI2dFg1TVpVMTlUUk9PZz09Meeting",
+  "kind": "external link",
+  "internal": false,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/html;charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "gzip",
+  "cacheControl": "no-cache, no-store, must-revalidate, no-transform",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/news"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/title-v3.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 615074,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/national-senior-teachers-hui-2026"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/media-release-waterfront-side2.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 98739,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/national-senior-teachers-hui-2026"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/Uploads/keynote3-design.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 455703,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/national-senior-teachers-hui-2026"
+  ]
+ },
+ {
+  "url": "https://www.hotelarmitage.co.nz/",
+  "kind": "external link",
+  "internal": false,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "https://www.mercuretauranga.co.nz/",
+  "contentType": "text/html; charset=utf-8",
+  "bytes": 0,
+  "contentEncoding": "",
+  "cacheControl": "no-cache, must-revalidate",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/national-senior-teachers-hui-2026"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.formstack.com/forms/national_senior_teachers_conference_2026",
+  "kind": "external link",
+  "internal": false,
+  "status": 404,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "text/html; charset=UTF-8",
+  "bytes": 1005,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/about-us/national-senior-teachers-hui-2026"
+  ]
+ },
+ {
+  "url": "https://inspiredkindergartens.nz/assets/page-images/poster-website-v2__FocusFillWyIwLjAwIiwiMC4wMCIsMTkyMCwxMDgwXQ.png",
+  "kind": "image",
+  "internal": true,
+  "status": 200,
+  "error": "",
+  "redirectedTo": "",
+  "contentType": "image/png",
+  "bytes": 3120286,
+  "contentEncoding": "",
+  "cacheControl": "",
+  "usedOnCount": 1,
+  "usedOn": [
+   "https://inspiredkindergartens.nz/information/our-new-beginnings-fundraiser-for-gwen-rogers-kindergarten-is-underway"
+  ]
+ }
+]

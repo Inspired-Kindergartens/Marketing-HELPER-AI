@@ -29,5 +29,19 @@ export function renderWikiRichText(options: WikiRichTextOptions): string {
       ${options.trailingButtons ?? ""}
     </div>
     <div class="wiki-editor__content text-body rich-text rich-text--editable" ${options.contentAttribute} contenteditable="true">${options.html || "<p><br></p>"}</div>
+    <dialog class="wiki-modal text-body" data-wiki-link-dialog aria-label="Hyperlink">
+      <form class="wiki-modal__form flex flex-col gap-12" data-wiki-link-form>
+        <h2 class="wiki-modal__title text-strong" data-wiki-link-title>Add hyperlink</h2>
+        <label class="wiki-modal__field field-label">
+          <span>Link URL</span>
+          <input class="form-control" type="text" name="url" maxlength="2000" required autocomplete="off" />
+        </label>
+        <div class="wiki-modal__actions flex justify-end gap-8">
+          <button type="button" class="wiki-modal__remove button-md" data-wiki-link-remove hidden><i class="bi bi-trash ui-icon" aria-hidden="true"></i><span>Remove link</span></button>
+          <button type="button" class="wiki-modal__cancel button-md" data-wiki-link-cancel><span>Cancel</span></button>
+          <button type="submit" class="wiki-modal__submit button-md"><span>Save</span></button>
+        </div>
+      </form>
+    </dialog>
   `;
 }

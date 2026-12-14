@@ -552,6 +552,120 @@ function renderWikiScript(): string {
           });
         }
 
+        // --- Hyperlink dialog ----------------------------------------------
+        // One dialog adds a link and edits one. It opens from the toolbar
+        // button and from a click on a link in the editor.
+        var linkDialog = document.querySelector("[data-wiki-link-dialog]");
+        var linkTarget = null; // the link being edited, or null when adding one
+        var linkRange = null; // where the new link goes
+
+        function linkAtSelection() {
+          var selection = window.getSelection();
+          if (!content || !selection || !selection.rangeCount) return null;
+          var node = selection.anchorNode;
+          var element = node && node.nodeType === Node.ELEMENT_NODE ? node : node && node.parentElement;
+          var link = element && element.closest("a");
+          return link && content.contains(link) ? link : null;
+        }
+
+        function openLinkDialog(link) {
+          if (!linkDialog || !content) return;
+          var selection = window.getSelection();
+          linkTarget = link || null;
+          linkRange = null;
+          // The dialog takes focus, so the selection is kept for when it closes.
+          if (!linkTarget && selection && selection.rangeCount && content.contains(selection.anchorNode)) {
+            linkRange = selection.getRangeAt(0).cloneRange();
+          }
+          var title = linkDialog.querySelector("[data-wiki-link-title]");
+          var remove = linkDialog.querySelector("[data-wiki-link-remove]");
+          var input = linkDialog.querySelector('input[name="url"]');
+          if (title) title.textContent = linkTarget ? "Edit hyperlink" : "Add hyperlink";
+          if (remove) remove.hidden = !linkTarget;
+          if (input) input.value = linkTarget ? linkTarget.getAttribute("href") || "" : "";
+          openDialog("[data-wiki-link-dialog]");
+          if (input) {
+            input.focus();
+            input.select();
+          }
+        }
+
+        function closeLinkDialog() {
+          if (linkDialog) {
+            if (typeof linkDialog.close === "function") linkDialog.close();
+            else linkDialog.removeAttribute("open");
+          }
+          linkTarget = null;
+          linkRange = null;
+        }
+
+        // Puts the caret just after a node, so typing carries on from there.
+        function placeCaretAfter(node) {
+          if (!content || !node) return;
+          content.focus();
+          var caret = document.createRange();
+          caret.setStartAfter(node);
+          caret.collapse(true);
+          var selection = window.getSelection();
+          if (!selection) return;
+          selection.removeAllRanges();
+          selection.addRange(caret);
+        }
+
+        function linkChanged() {
+          contentChanged = true;
+          saveArticle(true);
+        }
+
+        function saveLink() {
+          if (!linkDialog || !content) return;
+          var input = linkDialog.querySelector('input[name="url"]');
+          var url = input ? input.value.trim() : "";
+          if (!url) return;
+          var target = linkTarget;
+          var range = linkRange;
+          // Close first: while the dialog is open the editor behind it can't
+          // take focus or commands.
+          closeLinkDialog();
+          if (target) {
+            target.setAttribute("href", url);
+            placeCaretAfter(target);
+          } else if (range && !range.collapsed) {
+            content.focus();
+            var selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            document.execCommand("createLink", false, url);
+            // Chrome leaves the new link selected, so the next key typed
+            // would overwrite it. Put the caret after it instead.
+            selection.collapseToEnd();
+          } else {
+            // Nothing was selected, so the address itself becomes the link text.
+            var anchor = document.createElement("a");
+            anchor.setAttribute("href", url);
+            anchor.textContent = url;
+            if (range) range.insertNode(anchor);
+            else (content.lastElementChild || content).appendChild(anchor);
+            placeCaretAfter(anchor);
+          }
+          linkChanged();
+        }
+
+        function removeLink() {
+          var target = linkTarget;
+          if (!target) return;
+          closeLinkDialog();
+          var parent = target.parentNode;
+          var last = null;
+          while (target.firstChild) {
+            last = target.firstChild;
+            parent.insertBefore(last, target);
+          }
+          parent.removeChild(target);
+          if (last) placeCaretAfter(last);
+          linkChanged();
+        }
+
         // Pressing a toolbar button must not take focus off the editor. Without
         // this the mousedown blurs the contenteditable, which drops the
         // selection; the click handler's focus() then puts the caret at the
@@ -566,13 +680,21 @@ function renderWikiScript(): string {
 
         // Links in an article. Browsers won't open a file:/// link from this
         // page, so a folder link asks the server to open it in Explorer. In
-        // the editor a plain click places the caret, so links open on
-        // Ctrl+click there.
+        // the editor a plain click opens the hyperlink dialog to edit or
+        // remove the link, so links open on Ctrl+click there.
         document.addEventListener("click", function(event) {
           var link = event.target instanceof Element ? event.target.closest("a[href]") : null;
           if (!link) return;
           var inEditor = !!link.closest("[contenteditable]");
-          if (inEditor && !(event.ctrlKey || event.metaKey)) return;
+          if (inEditor && !(event.ctrlKey || event.metaKey)) {
+            // Dragging across a link to select its text is not a click on it.
+            var clickSelection = window.getSelection();
+            if (content && content.contains(link) && (!clickSelection || clickSelection.isCollapsed)) {
+              event.preventDefault();
+              openLinkDialog(link);
+            }
+            return;
+          }
           var href = link.getAttribute("href") || "";
           if (/^file:/i.test(href)) {
             event.preventDefault();
@@ -594,9 +716,21 @@ function renderWikiScript(): string {
 
         document.addEventListener("click", function(event) {
           var el = event.target instanceof Element
-            ? event.target.closest("[data-wiki-action], [data-wiki-cmd], [data-wiki-save], [data-wiki-copy], [data-wiki-add], [data-wiki-create-cancel], [data-wiki-regenerate], [data-wiki-categories], [data-wiki-categories-close], [data-wiki-category-delete], [data-wiki-done-editing]")
+            ? event.target.closest("[data-wiki-action], [data-wiki-cmd], [data-wiki-save], [data-wiki-copy], [data-wiki-add], [data-wiki-create-cancel], [data-wiki-regenerate], [data-wiki-categories], [data-wiki-categories-close], [data-wiki-category-delete], [data-wiki-done-editing], [data-wiki-link-cancel], [data-wiki-link-remove]")
             : null;
           if (!el) return;
+
+          if (el.hasAttribute("data-wiki-link-cancel")) {
+            event.preventDefault();
+            closeLinkDialog();
+            return;
+          }
+
+          if (el.hasAttribute("data-wiki-link-remove")) {
+            event.preventDefault();
+            removeLink();
+            return;
+          }
 
           var cmd = el.getAttribute("data-wiki-cmd");
           if (cmd) {
@@ -605,14 +739,8 @@ function renderWikiScript(): string {
             // focused contenteditable is what collapses the caret to the start.
             if (content && document.activeElement !== content) content.focus();
             if (cmd === "createLink") {
-              var url = window.prompt("Link URL");
-              if (url) {
-                document.execCommand("createLink", false, url);
-                // Chrome leaves the new link selected, so the next key typed
-                // would overwrite it. Put the caret after it instead.
-                var linkSelection = window.getSelection();
-                if (linkSelection && linkSelection.rangeCount) linkSelection.collapseToEnd();
-              }
+              // With the caret in a link, the button edits that link.
+              openLinkDialog(linkAtSelection());
             } else {
               document.execCommand(cmd, false, el.getAttribute("data-wiki-value") || undefined);
             }
@@ -799,6 +927,12 @@ function renderWikiScript(): string {
           if (form.hasAttribute("data-wiki-edit")) {
             event.preventDefault();
             saveArticle(false);
+            return;
+          }
+
+          if (form.hasAttribute("data-wiki-link-form")) {
+            event.preventDefault();
+            saveLink();
             return;
           }
 

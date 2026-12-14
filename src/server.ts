@@ -314,6 +314,16 @@ import {
   type HelpGroundingOptions,
   type HelpKbConfig,
 } from "./storage/help-kb-store.js";
+import { syncWebsitePages } from "./website-kb/site-pages.js";
+import {
+  answerWebsitePageList,
+  buildWebsiteGrounding,
+  getWebsiteKbStatus,
+  indexWebsiteWiki,
+  markWebsitePagesRead,
+  type WebsiteGroundingOptions,
+  type WebsiteKbConfig,
+} from "./website-kb/store.js";
 import { renderSectorAppShell } from "./ui/sector-app-shell.js";
 import { BudgetRateError } from "./budget/exchange-rate.js";
 import { syncBudgetMetaSpend } from "./budget/meta-sync.js";
@@ -1754,8 +1764,22 @@ app.post<{ Params: { id: string }; Body: { prompt?: string } }>(
         }
       }
 
+      // "Which pages ..." about the website: the complete list of addresses is
+      // written out by the app, the same way a live Infocare answer is.
+      const pageList = streamInput.hasDocument ? null : await answerWebsitePageList(websiteKbConfig, prompt, app.log);
+      if (pageList) {
+        answer = pageList;
+        for (const chunk of answer.split(/(\s+)/).filter(Boolean)) {
+          writeEvent("chunk", { chunk });
+        }
+        const assistantMessage = await addGeneralChatMessage(conversationId, "assistant", answer);
+        writeEvent("saved", { role: "assistant", messageId: assistantMessage.id, messageCount: assistantMessage.messageCount });
+        writeEvent("done", { messageCount: assistantMessage.messageCount });
+        return;
+      }
+
       await announceModelLoad(writeEvent);
-      const wiki = streamInput.hasDocument ? null : await findHelpGrounding(prompt, undefined, GENERAL_CHAT_HELP_OPTIONS);
+      const wiki = streamInput.hasDocument ? null : await findKnowledgeGrounding(prompt, undefined, GENERAL_CHAT_HELP_OPTIONS, GENERAL_CHAT_WEBSITE_OPTIONS);
       const messages = await buildGeneralChatMessages(conversationId, centreReferences, joinGrounding(liveGrounding, await findBudgetGrounding(prompt), wiki?.text));
 
       for await (const chunk of streamLocalChat(aiConfig, messages)) {
@@ -2965,6 +2989,66 @@ function commsChatHelpOptions(hasLocalData: boolean): Omit<HelpGroundingOptions,
     ? { sources: COMMS_HELP_SOURCES, maxChunks: 2, charBudget: 2000 }
     : { sources: COMMS_HELP_SOURCES, maxChunks: 4, charBudget: 6000 };
 }
+// --- Website knowledge base (RAG) ------------------------------------------------
+// The wiki about the public website and the text of its live pages, held in
+// website/rag (its own SQLite file, not this app's database).
+
+const websiteKbConfig: WebsiteKbConfig = { ai: aiConfig, embedModel: env.AI_EMBED_MODEL, rootDir: process.cwd() };
+
+// General Chat has the room for a complete "which pages ..." list.
+const GENERAL_CHAT_WEBSITE_OPTIONS = { maxChunks: 4, charBudget: 7000 } as const;
+// The dashboard chat carries its own data, so it only takes the website when
+// the question names it, and the website shares the help excerpts' room.
+const DATA_CHAT_WEBSITE_OPTIONS = { maxChunks: 2, charBudget: 2000, requireTopic: true } as const;
+const HELP_OPTIONS_BESIDE_WEBSITE = { maxChunks: 1, charBudget: 1000 } as const;
+
+// Help and website knowledge for one chat question, as one grounding block.
+// When the question is about the website, the help excerpts shrink to make
+// room for it, so the prompt stays inside the chat model's window.
+async function findKnowledgeGrounding(
+  prompt: string,
+  history: AiChatHistoryMessageInput[] | undefined,
+  helpOptions: Omit<HelpGroundingOptions, "log">,
+  websiteOptions: Omit<WebsiteGroundingOptions, "log">,
+): Promise<HelpGrounding | null> {
+  // The website search uses the question alone: a "which pages ..." list is
+  // built from its words, and earlier turns would add words to match.
+  const website = await buildWebsiteGrounding(websiteKbConfig, prompt, { ...websiteOptions, log: app.log });
+  const help = await findHelpGrounding(prompt, history, website ? { ...helpOptions, ...HELP_OPTIONS_BESIDE_WEBSITE } : helpOptions);
+  const text = joinGrounding(website?.text, help?.text);
+  return text ? { text, sources: help?.sources ?? [] } : null;
+}
+
+// Re-reads the live website's pages and rebuilds the website index: shortly
+// after startup, then weekly. Read-only on the website, one page at a time.
+const WEBSITE_KB_STARTUP_DELAY_MS = 3 * 60_000;
+const WEBSITE_KB_CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000;
+const WEBSITE_PAGES_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+
+function startWebsiteKbSyncLoop() {
+  let running = false;
+  const run = async () => {
+    if (running) return;
+    running = true;
+    try {
+      const { pagesReadAt } = getWebsiteKbStatus(websiteKbConfig);
+      if (!pagesReadAt || Date.now() - Date.parse(pagesReadAt) > WEBSITE_PAGES_MAX_AGE_MS) {
+        const read = await syncWebsitePages(websiteKbConfig.rootDir, app.log);
+        // A failed read is tried again at the next check.
+        if (read.pages > 0 && read.failed === 0) markWebsitePagesRead(websiteKbConfig);
+      }
+      // Picks up wiki pages written or edited since the last run.
+      await indexWebsiteWiki(websiteKbConfig, app.log);
+    } catch (error) {
+      app.log.warn({ error: String(error) }, "Website knowledge base refresh failed");
+    } finally {
+      running = false;
+    }
+  };
+  setTimeout(() => void run(), WEBSITE_KB_STARTUP_DELAY_MS).unref();
+  setInterval(() => void run(), WEBSITE_KB_CHECK_INTERVAL_MS).unref();
+}
+
 function joinGrounding(...parts: Array<string | null | undefined>): string | null {
   const present = parts.map((part) => part?.trim()).filter((part): part is string => !!part);
   return present.length ? present.join("\n\n") : null;
@@ -5308,7 +5392,7 @@ app.post<{
     }
   }
 
-  const help = await findHelpGrounding(prompt, request.body?.messages, DATA_CHAT_HELP_OPTIONS);
+  const help = await findKnowledgeGrounding(prompt, request.body?.messages, DATA_CHAT_HELP_OPTIONS, DATA_CHAT_WEBSITE_OPTIONS);
   const latestSnapshotSet = await withRollSignals(await readLatestAnalyticsSnapshotSet());
   const latestRunDate = latestSnapshotSet ? new Date(latestSnapshotSet.runDate) : new Date();
   const windowStartDate = resolveWindowStartDate(latestRunDate, selectedWindowKey);
@@ -5491,7 +5575,7 @@ app.post<{
   await announceModelLoad(writeEvent);
 
   const prepared = await (async () => {
-    const help = await findHelpGrounding(prompt, request.body?.messages, DATA_CHAT_HELP_OPTIONS);
+    const help = await findKnowledgeGrounding(prompt, request.body?.messages, DATA_CHAT_HELP_OPTIONS, DATA_CHAT_WEBSITE_OPTIONS);
     const latestSnapshotSet = await withRollSignals(await readLatestAnalyticsSnapshotSet());
     const latestRunDate = latestSnapshotSet ? new Date(latestSnapshotSet.runDate) : new Date();
     const windowStartDate = resolveWindowStartDate(latestRunDate, selectedWindowKey);
@@ -6247,6 +6331,7 @@ async function start() {
   void ensureAiRunning(aiConfig, app.log, { loadModel: false });
   void startLandingIntelligenceFeedLoop(aiConfig, app.log);
   startHelpKbSyncLoop();
+  startWebsiteKbSyncLoop();
   startSectorSyncLoop();
   startRollHistorySyncLoop();
   startStaffListSyncLoop();
